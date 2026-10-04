@@ -44,6 +44,12 @@ rigorous number is reported in preference to the higher legacy one.
 - CRyPTIC-tier matched null: the 1.5 GB CRyPTIC mutation matrix is absent.
 - Clean homoplasy recompute: the 920 source assemblies are absent.
 
-## Cannot be done in-repo
+## Authorship
 
-- Co-author role statements (needs author input).
+Sole author: Aly Dhedhi (MIT CSAIL). All co-author credits and the corresponding-author
+address have been removed from `README.md`, `EXECUTIVE_SUMMARY.md`, `PAPER_OUTLINE.md`,
+`paper.tex`, `TB_slides.tex`, `TB_resistance_slides.tex`, `slides.html`, `viewer.html`.
+Affiliation is stated as the department rather than a lab name.
+
+`WEEKLY_UPDATES.md` still refers to a co-author review cycle. It is a dated project log,
+so those entries were left as written rather than rewritten; flag it if you want them changed.

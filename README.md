@@ -1,7 +1,7 @@
 # Forecasting Emerging Tuberculosis Drug Resistance
 
-Aly Dhedhi, Manolis Kellis
-Kellis Lab, MIT CSAIL
+Aly Dhedhi
+MIT CSAIL
 
 ---
 
