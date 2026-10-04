@@ -1,0 +1,522 @@
+MODEL 1
+REMARK VINA RESULT:    -5.251      0.000      0.000
+REMARK INTER + INTRA:          -6.686
+REMARK INTER:                  -6.479
+REMARK INTRA:                  -0.207
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      36.199  15.141  30.780  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      32.468  12.663  28.518  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      33.917  15.198  25.564  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      36.227  16.097  28.551  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      34.558  15.216  26.949  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      35.640  16.076  27.267  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      34.057  14.348  27.947  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      35.711  15.204  29.532  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      32.811  14.303  25.292  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      34.638  14.351  29.225  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      32.292  13.402  26.338  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      32.898  13.410  27.657  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      37.369  17.019  28.763  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      39.929  18.207  28.238  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      38.587  18.670  30.216  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      39.451  17.790  29.616  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      37.135  18.212  29.784  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      38.546  16.491  29.181  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      38.937  20.144  30.046  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      39.416  20.496  28.721  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      40.377  19.580  28.202  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      39.256  18.091  27.635  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      31.370  11.435  25.319  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      29.965  12.728  26.398  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      31.135  12.474  25.998  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      34.325  16.053  24.477  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      33.818  16.317  23.064  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      35.068  15.494  23.268  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      36.178  16.949  26.290  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      37.415  16.475  25.749  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -4.932      2.521      7.701
+REMARK INTER + INTRA:          -6.292
+REMARK INTER:                  -6.044
+REMARK INTRA:                  -0.248
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      33.893  13.065  29.413  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      37.127  16.894  29.638  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      35.538  17.154  25.809  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      33.675  14.049  27.207  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      35.069  16.041  26.742  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      34.102  15.083  26.345  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      35.616  15.962  28.044  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      34.233  14.002  28.515  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      36.532  18.105  26.263  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      35.193  14.946  28.915  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      37.100  18.016  27.621  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      36.657  16.963  28.516  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      32.640  13.119  26.694  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      30.313  12.322  25.213  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      31.496  10.881  26.780  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      30.595  11.906  26.645  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      32.916  11.569  26.903  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      31.371  13.262  27.149  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      31.350   9.749  25.769  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      31.055  10.188  24.417  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      30.045  11.193  24.354  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      31.024  12.789  24.888  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      37.739  20.094  28.638  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      39.363  18.853  27.842  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      38.134  19.046  28.052  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      35.072  17.319  24.455  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      35.406  18.264  23.307  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      34.122  18.451  24.079  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      33.521  15.138  25.055  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      34.090  14.182  24.153  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -4.864      1.720      2.298
+REMARK INTER + INTRA:          -6.208
+REMARK INTER:                  -6.154
+REMARK INTRA:                  -0.054
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      34.918  13.714  29.981  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      31.636  10.807  27.542  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      32.819  13.586  24.690  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      34.887  14.719  27.774  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      33.407  13.657  26.097  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      34.350  14.649  26.470  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      32.997  12.705  27.060  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      34.466  13.740  28.718  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      31.855  12.556  24.363  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      33.531  12.757  28.357  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      31.431  11.567  25.372  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      31.987  11.626  26.711  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      35.885  15.782  28.043  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      37.883  17.742  27.409  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      37.300  17.069  29.675  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      38.002  16.742  28.544  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      35.870  16.412  29.501  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      37.195  15.490  27.855  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      37.351  18.541  30.070  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      37.261  19.464  28.953  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      38.088  19.102  27.849  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      37.061  17.668  27.024  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      29.194  10.791  24.980  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      30.806   9.347  24.627  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      30.423  10.499  24.973  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      33.140  14.514  23.635  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      32.802  14.622  22.153  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      34.182  14.175  22.573  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      34.794  15.610  25.529  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      34.106  16.859  25.650  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:    -4.789      3.292      5.281
+REMARK INTER + INTRA:          -6.116
+REMARK INTER:                  -5.835
+REMARK INTRA:                  -0.280
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      31.799  14.696  27.677  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      29.218  11.195  25.175  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      33.061   9.634  25.398  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      33.496  13.017  27.250  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      32.766  10.995  26.022  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      33.767  11.754  26.681  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      31.454  11.517  25.941  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      32.164  13.511  27.165  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      32.003   8.901  24.733  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      31.167  12.766  26.512  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      30.637   9.452  24.650  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      30.348  10.744  25.244  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      34.613  13.709  27.936  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      36.967  13.943  29.563  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      35.693  15.840  28.722  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      35.760  14.857  29.675  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      34.871  15.220  27.520  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      34.591  13.771  29.290  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      37.018  16.517  28.390  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      38.151  15.612  28.319  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      38.199  14.676  29.394  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      36.853  13.374  28.861  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      29.424   8.759  22.699  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      28.826   7.843  24.599  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      29.560   8.637  23.949  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      34.362   9.013  25.396  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      34.933   7.707  24.858  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      34.690   7.861  26.341  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      35.089  11.258  26.794  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      35.982  11.844  25.842  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:    -4.762      2.842      7.622
+REMARK INTER + INTRA:          -6.082
+REMARK INTER:                  -5.773
+REMARK INTRA:                  -0.309
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      34.654  15.644  30.151  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      39.262  17.626  30.270  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      38.921  16.125  26.412  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      35.466  15.185  27.912  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      37.752  15.974  27.382  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      36.543  15.332  27.011  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      37.879  16.490  28.693  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      35.617  15.725  29.221  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      40.136  16.786  26.843  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      36.813  16.360  29.596  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      40.262  17.320  28.212  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      39.155  17.183  29.140  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      34.242  14.519  27.407  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      32.094  13.988  25.577  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      32.260  13.025  27.807  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      31.918  14.134  27.078  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      33.792  13.198  28.164  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      33.096  15.242  27.358  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      31.826  11.691  27.208  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      31.985  11.603  25.768  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      31.526  12.761  25.073  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      32.981  14.020  25.372  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      41.668  19.255  28.405  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      42.495  17.367  29.152  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      41.556  18.014  28.611  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      38.917  15.619  25.062  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      39.892  15.662  23.892  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      38.664  16.540  23.873  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      36.374  14.816  25.703  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      36.581  13.401  25.637  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:    -4.702      3.012      8.134
+REMARK INTER + INTRA:          -6.008
+REMARK INTER:                  -5.727
+REMARK INTRA:                  -0.281
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      32.244  11.292  27.752  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      35.376  14.464  30.057  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      35.205  15.886  26.158  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      32.838  12.816  25.961  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      34.396  14.651  26.542  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      33.581  13.964  25.607  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      34.460  14.176  27.873  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      32.913  12.368  27.310  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      36.026  16.548  27.151  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      33.720  13.042  28.242  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      36.091  16.047  28.537  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      35.321  14.874  28.911  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      32.001  12.194  24.908  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      30.040  12.101  22.813  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      31.089  10.134  23.792  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      30.124  11.095  23.946  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      32.393  10.719  24.471  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      30.666  12.098  25.127  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      31.226   9.568  22.382  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      31.113  10.559  21.327  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      30.031  11.468  21.514  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      30.744  12.677  22.865  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      36.409  17.589  30.347  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      38.206  16.588  29.587  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      36.960  16.785  29.543  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      35.239  16.447  24.830  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      35.853  17.690  24.199  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      34.366  17.639  24.453  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      33.479  14.418  24.269  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      34.333  13.696  23.375  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:    -4.627      3.101      8.086
+REMARK INTER + INTRA:          -5.916
+REMARK INTER:                  -5.742
+REMARK INTRA:                  -0.175
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      37.709  11.946  26.569  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      41.630  14.880  27.661  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      38.336  17.213  28.637  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      36.630  13.964  27.371  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      38.122  15.807  28.085  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      36.826  15.263  27.890  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      39.251  15.020  27.757  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      37.784  13.192  27.062  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      39.680  17.723  28.813  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      39.071  13.724  27.250  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      40.853  16.898  28.467  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      40.659  15.558  27.945  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      35.232  13.490  27.233  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      32.612  12.717  28.117  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      33.416  12.460  25.833  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      33.432  11.942  27.102  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      34.635  13.467  25.762  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      34.928  12.255  27.701  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      32.059  12.967  25.353  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      31.296  13.679  26.362  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      31.289  13.030  27.632  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      33.047  13.487  28.334  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      42.835  17.249  29.774  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      42.805  18.159  27.779  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      42.244  17.477  28.681  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      37.264  18.114  28.983  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      37.176  19.582  29.383  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      37.001  18.510  30.432  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      35.672  16.015  28.220  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      35.033  15.547  29.412  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:    -4.610      3.161      4.948
+REMARK INTER + INTRA:          -5.895
+REMARK INTER:                  -5.621
+REMARK INTRA:                  -0.273
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      32.510  11.170  27.402  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      30.026  11.097  23.043  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      32.668  14.275  22.633  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      33.512  13.030  26.211  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      32.659  13.469  23.929  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      33.527  13.771  25.009  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      31.756  12.388  24.057  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      32.602  11.940  26.307  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      31.757  13.929  21.561  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      31.737  11.637  25.242  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      30.816  12.801  21.702  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      30.803  12.028  22.931  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      34.482  13.418  27.263  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      37.053  14.051  28.373  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      35.022  13.784  29.691  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      36.040  13.137  29.038  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      33.870  13.966  28.622  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      35.371  12.486  27.687  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      35.439  15.014  30.489  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      36.429  15.847  29.830  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      37.501  15.106  29.251  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      36.686  14.415  27.623  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      30.355  11.852  19.547  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      28.669  12.799  20.580  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      29.887  12.473  20.543  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      33.524  15.411  22.396  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      33.748  16.369  21.233  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      34.769  15.294  21.522  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      34.455  14.836  24.911  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      33.979  16.040  25.522  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:    -4.532      2.790      8.092
+REMARK INTER + INTRA:          -5.799
+REMARK INTER:                  -5.513
+REMARK INTRA:                  -0.286
+REMARK UNBOUND:                -0.207
+REMARK  Name = data/pdb/MFX_raw.pdb
+REMARK  5 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: O01_2  and  C13_21
+REMARK    2  A    between atoms: O01_2  and  C_29
+REMARK    3  A    between atoms: N01_6  and  C11_19
+REMARK    4  A    between atoms: N_8  and  C06_14
+REMARK    5  A    between atoms: C18_26  and  C20_28
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  F   MFX G 101      33.616  17.191  25.687  0.00  0.00    +0.000 F 
+ATOM      2  O02 MFX G 101      38.050  18.783  27.414  0.00  0.00    +0.000 OA
+ATOM      3  N   MFX G 101      38.134  14.684  28.078  0.00  0.00    +0.000 N 
+ATOM      4  C11 MFX G 101      34.631  15.131  26.466  0.00  0.00    +0.000 A 
+ATOM      5  C12 MFX G 101      36.902  15.314  27.435  0.00  0.00    +0.000 A 
+ATOM      6  C13 MFX G 101      35.774  14.544  27.053  0.00  0.00    +0.000 A 
+ATOM      7  C14 MFX G 101      36.885  16.711  27.212  0.00  0.00    +0.000 A 
+ATOM      8  C15 MFX G 101      34.647  16.536  26.243  0.00  0.00    +0.000 A 
+ATOM      9  C16 MFX G 101      39.258  15.516  28.453  0.00  0.00    +0.000 A 
+ATOM     10  C17 MFX G 101      35.760  17.306  26.620  0.00  0.00    +0.000 A 
+ATOM     11  C18 MFX G 101      39.233  16.972  28.220  0.00  0.00    +0.000 A 
+ATOM     12  C19 MFX G 101      38.067  17.580  27.606  0.00  0.00    +0.000 A 
+ENDROOT
+BRANCH   4  13
+ATOM     13  N01 MFX G 101      33.521  14.225  26.084  0.00  0.00    +0.000 N 
+ATOM     14  N02 MFX G 101      32.279  11.962  24.828  0.00  0.00    +0.000 NA
+ATOM     15  C01 MFX G 101      31.055  13.758  25.926  0.00  0.00    +0.000 C 
+ATOM     16  C02 MFX G 101      31.718  13.372  24.790  0.00  0.00    +0.000 C 
+ATOM     17  C03 MFX G 101      32.148  14.425  26.857  0.00  0.00    +0.000 C 
+ATOM     18  C04 MFX G 101      33.134  14.202  24.785  0.00  0.00    +0.000 C 
+ATOM     19  C05 MFX G 101      30.157  12.695  26.550  0.00  0.00    +0.000 C 
+ATOM     20  C07 MFX G 101      30.719  11.357  26.542  0.00  0.00    +0.000 C 
+ATOM     21  C10 MFX G 101      31.312  10.997  25.296  0.00  0.00    +0.000 C 
+ATOM     22 HN02 MFX G 101      33.014  11.943  25.366  0.00  0.00    +0.000 HD
+ENDBRANCH   4  13
+BRANCH  11  25
+ATOM     23  O03 MFX G 101      41.367  17.978  27.778  0.00  0.00    +0.000 OA
+ATOM     24  O   MFX G 101      40.522  18.313  29.774  0.00  0.00    +0.000 OA
+ATOM     25  C20 MFX G 101      40.445  17.800  28.623  0.00  0.00    +0.000 C 
+ENDBRANCH  11  25
+BRANCH   3  26
+ATOM     26  C06 MFX G 101      38.256  13.278  28.376  0.00  0.00    +0.000 C 
+ATOM     27  C08 MFX G 101      39.335  12.397  28.994  0.00  0.00    +0.000 C 
+ATOM     28  C09 MFX G 101      39.100  12.355  27.503  0.00  0.00    +0.000 C 
+ENDBRANCH   3  26
+BRANCH   6  29
+ATOM     29  O01 MFX G 101      35.760  13.141  27.247  0.00  0.00    +0.000 OA
+ATOM     30  C   MFX G 101      35.071  12.756  28.441  0.00  0.00    +0.000 C 
+ENDBRANCH   6  29
+TORSDOF 4
+ENDMDL

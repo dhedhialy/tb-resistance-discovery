@@ -1,0 +1,242 @@
+{
+  "exhaustiveness": 8,
+  "n_resistant": 17,
+  "n_control": 11,
+  "mean_ddg_resistant": 0.08835294117647059,
+  "mean_ddg_control": -0.006636363636363632,
+  "auroc": 0.5,
+  "ci95": [
+    0.2789115646258503,
+    0.7239716198979591
+  ],
+  "ddg_separates_above_chance": false,
+  "control_selection": "Same codon as a WHO-listed resistance codon, BLOSUM62 >= 0, and absent from the pinned WHO mutation catalogue. Absence from the catalogue is not proof of non-resistance; rpoB I491V/L430M/V170I are low-frequency resistance variants in the literature, which biases this test against detecting separation (conservative). No WHO 'not associated with resistance' grade is available in the repo.",
+  "power_caveat": "n=17/11; the bootstrap CI includes 0.5, so this is 'no detectable separation at this sample size', NOT proof of no signal.",
+  "verdict": "no detectable separation between known-resistant and matched control substitutions at n=17/11 (CI includes 0.5); docking cannot be called structural support and is illustration only",
+  "table": [
+    {
+      "gene": "gyrA",
+      "mutation": "D94G",
+      "class": "resistant",
+      "wt": -5.269,
+      "mutant": -5.473,
+      "ddg": -0.204
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "D94Y",
+      "class": "resistant",
+      "wt": -5.269,
+      "mutant": -5.145,
+      "ddg": 0.124
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "D94N",
+      "class": "resistant",
+      "wt": -5.269,
+      "mutant": -5.673,
+      "ddg": -0.404
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "A90V",
+      "class": "resistant",
+      "wt": -5.269,
+      "mutant": -5.589,
+      "ddg": -0.32
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "S91P",
+      "class": "resistant",
+      "wt": -5.269,
+      "mutant": -5.129,
+      "ddg": 0.14
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "S450L",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -10.106,
+      "ddg": -0.259
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "S450W",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -10.028,
+      "ddg": -0.181
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "D435V",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.734,
+      "ddg": 0.113
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "D435Y",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.688,
+      "ddg": 0.159
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "H445Y",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.926,
+      "ddg": -0.079
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "H445D",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.706,
+      "ddg": 0.141
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "I491F",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.818,
+      "ddg": 0.029
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "L430P",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.77,
+      "ddg": 0.077
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "V170F",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.871,
+      "ddg": -0.024
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "L452P",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -9.675,
+      "ddg": 0.172
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "L452M",
+      "class": "resistant",
+      "wt": -9.847,
+      "mutant": -7.838,
+      "ddg": 2.009
+    },
+    {
+      "gene": "gyrB",
+      "mutation": "N538D",
+      "class": "resistant",
+      "wt": -7.071,
+      "mutant": -7.062,
+      "ddg": 0.009
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "D94E",
+      "class": "control",
+      "wt": -5.269,
+      "mutant": -5.766,
+      "ddg": -0.497
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "S91T",
+      "class": "control",
+      "wt": -5.269,
+      "mutant": -5.129,
+      "ddg": 0.14
+    },
+    {
+      "gene": "gyrA",
+      "mutation": "A90S",
+      "class": "control",
+      "wt": -5.269,
+      "mutant": -5.251,
+      "ddg": 0.018
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "D435E",
+      "class": "control",
+      "wt": -9.847,
+      "mutant": -10.067,
+      "ddg": -0.22
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "H445N",
+      "class": "control",
+      "wt": -9.847,
+      "mutant": -9.669,
+      "ddg": 0.178
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "S450T",
+      "class": "control",
+      "wt": -9.847,
+      "mutant": -9.967,
+      "ddg": -0.12
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "I491V",
+      "class": "control",
+      "wt": -9.847,
+      "mutant": -9.562,
+      "ddg": 0.285
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "L430M",
+      "class": "control",
+      "wt": -9.847,
+      "mutant": -9.76,
+      "ddg": 0.087
+    },
+    {
+      "gene": "rpoB",
+      "mutation": "V170I",
+      "class": "control",
+      "wt": -9.847,
+      "mutant": -9.843,
+      "ddg": 0.004
+    },
+    {
+      "gene": "gyrB",
+      "mutation": "Q538E",
+      "class": "control",
+      "wt": -7.071,
+      "mutant": -7.045,
+      "ddg": 0.026
+    },
+    {
+      "gene": "gyrB",
+      "mutation": "Q538K",
+      "class": "control",
+      "wt": -7.071,
+      "mutant": -7.045,
+      "ddg": 0.026
+    }
+  ]
+}

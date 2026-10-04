@@ -1,0 +1,1143 @@
+MODEL 1
+REMARK VINA RESULT:    -9.734      0.000      0.000
+REMARK INTER + INTRA:         -16.784
+REMARK INTER:                 -14.855
+REMARK INTRA:                  -1.929
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     166.282 164.607  20.909  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     165.477 164.727  19.773  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     164.194 165.277  19.820  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     163.698 165.744  21.066  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     164.043 166.101  23.572  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     164.849 166.027  24.710  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     166.167 165.441  24.614  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     166.627 164.982  23.382  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     165.790 165.089  22.182  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     164.531 165.651  22.266  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     162.853 166.859  24.002  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     162.817 166.983  25.396  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     162.689 168.402  25.785  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     167.032 165.332  25.845  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     166.860 164.844  17.533  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     167.298 164.089  16.262  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     166.403 162.946  15.718  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     165.440 162.125  16.591  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     165.696 160.795  16.938  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     164.549 159.858  17.321  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     164.263 159.836  18.843  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     163.090 158.919  19.307  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     162.765 159.076  20.821  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     162.017 160.385  21.185  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     161.625 160.630  22.674  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     161.667 162.136  23.058  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     161.542 162.512  24.546  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     162.127 163.912  24.845  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     161.759 164.736  25.933  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     167.503 165.031  15.101  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     163.349 160.242  16.502  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     163.331 157.465  18.952  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     160.759 160.455  20.369  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     162.967 162.696  22.567  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     165.993 164.192  18.512  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     164.174 166.556  25.822  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     161.767 166.175  25.873  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     167.238 165.983  17.731  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     161.546 161.127  26.508  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     162.150 161.547  25.324  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     167.538 164.042  20.785  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     168.189 164.739  20.607  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     167.878 164.425  23.283  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     168.059 163.797  22.613  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     161.710 167.015  23.205  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     161.073 166.313  23.411  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     163.908 158.949  21.573  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     164.674 158.865  20.985  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     165.426 159.484  19.492  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     165.970 158.936  18.905  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     162.439 166.300  21.116  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     161.826 165.676  21.536  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     163.633 165.904  18.501  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     164.416 166.987  17.829  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     164.183 167.889  18.245  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     162.438 169.159  13.734  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     164.168 169.178  15.418  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     164.792 167.824  15.526  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     162.674 166.936  16.184  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     162.059 168.297  16.090  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     164.083 166.995  16.458  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     162.758 169.120  15.148  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     160.394 160.096  22.942  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     160.239 159.002  23.762  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     161.463 158.259  24.213  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     159.130 158.528  23.977  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -9.183      1.448      2.043
+REMARK INTER + INTRA:         -15.944
+REMARK INTER:                 -13.337
+REMARK INTRA:                  -2.607
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     166.442 164.680  20.972  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     165.668 164.837  19.819  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     164.390 165.398  19.846  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     163.867 165.841  21.090  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     164.151 166.134  23.612  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     164.927 166.024  24.767  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     166.241 165.427  24.691  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     166.728 164.993  23.461  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     165.923 165.137  22.243  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     164.668 165.710  22.308  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     162.957 166.894  24.029  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     162.887 166.985  25.425  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     162.764 168.395  25.845  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     167.072 165.279  25.941  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     167.110 164.992  17.618  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     167.573 164.264  16.341  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     166.681 163.143  15.747  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     165.688 162.312  16.575  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     165.921 160.971  16.896  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     164.755 160.038  17.226  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     164.430 159.982  18.740  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     163.236 159.067  19.151  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     162.874 159.191  20.660  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     162.129 160.499  21.036  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     161.702 160.712  22.520  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     161.749 162.208  22.942  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     161.590 162.549  24.434  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     162.181 163.936  24.783  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     161.793 164.737  25.880  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     167.817 165.231  15.209  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     163.581 160.454  16.386  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     163.471 157.619  18.767  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     160.894 160.601  20.191  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     163.067 162.766  22.497  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     166.211 164.327  18.558  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     164.228 166.534  25.875  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     161.817 166.177  25.855  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     167.494 166.122  17.854  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     161.535 161.125  26.367  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     162.168 161.559  25.204  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     167.695 164.105  20.866  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     167.941 163.708  21.716  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     167.975 164.425  23.381  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     168.725 164.898  23.682  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     161.837 167.082  23.208  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     161.982 167.850  22.634  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     163.995 159.034  21.438  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     164.599 158.406  21.011  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     165.572 159.602  19.409  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     165.522 158.658  19.623  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     162.613 166.409  21.121  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     162.081 166.059  20.388  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     163.869 166.063  18.528  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     162.410 165.981  18.209  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     161.883 166.573  18.851  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     159.396 162.100  17.088  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     161.091 163.649  16.339  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     162.225 163.676  17.313  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     160.721 164.470  18.991  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     159.594 164.456  18.007  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     161.997 164.639  18.353  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     159.814 163.485  16.978  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     160.460 160.185  22.744  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     160.288 158.942  23.308  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     161.440 158.315  24.037  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     159.287 158.276  23.072  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -7.377      3.636     10.095
+REMARK INTER + INTRA:         -13.187
+REMARK INTER:                 -11.020
+REMARK INTRA:                  -2.166
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     163.305 159.205  20.202  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     162.186 159.776  20.813  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     161.127 160.317  20.080  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     161.186 160.268  18.662  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     162.441 159.607  16.537  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     163.532 159.003  15.910  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     164.609 158.465  16.710  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     164.532 158.533  18.100  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     163.370 159.141  18.757  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     162.336 159.654  17.998  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     161.498 159.913  15.445  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     162.115 159.760  14.197  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     161.332 158.846  13.342  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     165.804 157.836  16.038  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     161.747 158.848  23.240  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     161.827 159.138  24.752  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     161.772 160.609  25.241  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     162.200 161.811  24.385  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     163.378 162.523  24.632  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     163.524 163.971  24.160  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     164.158 164.091  22.751  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     164.317 165.538  22.193  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     164.810 165.563  20.716  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     163.731 165.174  19.673  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     164.116 165.188  18.163  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     163.371 164.092  17.350  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     163.824 163.823  15.903  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     163.411 162.415  15.414  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     163.232 162.039  14.063  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     160.742 158.416  25.513  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     162.173 164.623  24.255  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     165.205 166.393  23.076  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     162.552 166.085  19.847  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     163.498 162.801  18.101  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     162.174 159.858  22.275  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     163.380 159.050  14.514  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     162.282 161.043  13.639  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     161.332 157.776  22.842  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     165.723 164.656  14.692  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     165.189 164.001  15.800  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     164.319 158.699  20.995  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     164.651 157.874  20.608  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     165.551 158.024  18.866  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     165.924 158.542  19.552  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     160.338 160.680  15.619  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     159.754 160.242  16.257  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     165.928 164.779  20.570  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     165.994 164.166  21.319  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     165.379 163.454  22.776  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     165.804 163.604  23.634  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     160.139 160.788  17.934  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     160.478 161.185  17.116  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     159.727 160.375  20.777  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     159.026 159.091  21.090  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     159.557 158.570  21.787  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     157.400 155.112  18.459  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     156.840 157.141  19.642  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     157.700 158.266  19.164  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     159.625 157.079  19.934  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     158.757 155.964  20.426  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     158.929 158.335  19.902  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     157.538 155.885  19.679  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     163.897 166.425  17.621  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     164.930 167.221  17.184  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     164.669 168.195  16.071  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     166.080 167.023  17.556  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:    -7.173      3.191      9.404
+REMARK INTER + INTRA:         -12.876
+REMARK INTER:                 -10.258
+REMARK INTRA:                  -2.618
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     163.280 159.187  20.180  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     162.169 159.765  20.799  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     161.100 160.297  20.074  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     161.140 160.231  18.656  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     162.367 159.544  16.523  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     163.450 158.932  15.889  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     164.537 158.405  16.682  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     164.478 158.489  18.071  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     163.326 159.106  18.736  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     162.281 159.609  17.985  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     161.410 159.836  15.439  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     162.010 159.668  14.186  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     161.216 158.743  13.352  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     165.723 157.768  16.001  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     161.761 158.867  23.243  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     161.861 159.176  24.751  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     161.813 160.652  25.222  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     162.230 161.844  24.346  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     163.410 162.559  24.568  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     163.549 164.001  24.076  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     164.164 164.104  22.658  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     164.316 165.544  22.081  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     164.789 165.551  20.597  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     163.697 165.149  19.573  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     164.062 165.144  18.058  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     163.307 164.038  17.268  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     163.740 163.752  15.819  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     163.321 162.338  15.353  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     163.124 161.945  14.009  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     160.787 158.463  25.535  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     162.200 164.654  24.182  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     165.215 166.410  22.941  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     162.519 166.062  19.751  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     163.444 162.757  18.033  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     162.176 159.865  22.260  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     163.279 158.962  14.495  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     162.169 160.944  13.610  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     161.342 157.790  22.864  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     165.623 164.561  14.567  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     165.104 163.929  15.696  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     164.303 158.691  20.966  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     164.385 157.734  20.825  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     165.507 157.990  18.830  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     166.231 157.564  18.415  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     160.252 160.605  15.620  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     159.629 160.124  16.187  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     165.906 164.765  20.446  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     165.705 163.860  20.729  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     165.386 163.468  22.675  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     166.078 164.090  22.405  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     160.083 160.741  17.936  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     159.252 160.370  18.273  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     159.709 160.364  20.789  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     158.778 161.483  20.447  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     158.407 161.348  19.506  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     159.129 166.417  21.413  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     158.806 164.187  22.281  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     159.872 163.277  21.763  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     159.091 163.680  19.541  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     158.015 164.577  20.068  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     159.498 162.696  20.505  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     158.396 165.169  21.315  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     163.835 166.375  17.504  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     164.863 167.173  17.059  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     164.614 168.090  15.897  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     166.006 167.017  17.472  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:    -7.171      4.037      8.850
+REMARK INTER + INTRA:         -12.873
+REMARK INTER:                 -10.795
+REMARK INTRA:                  -2.077
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     162.371 157.709  18.473  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     161.008 158.005  18.561  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     160.473 159.210  18.102  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     161.346 160.161  17.509  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     163.707 160.831  16.800  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     165.065 160.535  16.667  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     165.575 159.278  17.166  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     164.699 158.365  17.750  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     163.268 158.667  17.862  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     162.774 159.864  17.384  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     163.526 162.105  16.078  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     164.763 162.686  15.773  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     164.856 162.974  14.328  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     167.046 158.964  17.050  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     159.486 155.855  18.645  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     158.610 154.944  19.528  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     157.941 155.540  20.794  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     158.486 156.757  21.558  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     159.099 156.641  22.809  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     159.145 157.834  23.765  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     160.423 158.694  23.605  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     160.529 159.943  24.533  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     161.759 160.838  24.200  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     161.605 161.686  22.910  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     162.773 162.633  22.499  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     162.915 162.764  20.956  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     164.164 163.467  20.396  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     164.454 163.065  18.931  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     165.178 163.841  17.998  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     157.492 154.312  18.736  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     157.878 158.621  23.577  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     160.516 159.563  26.001  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     160.367 162.523  23.038  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     162.885 161.383  20.375  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     160.139 157.029  19.220  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     165.738 161.599  16.044  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     164.912 163.829  16.583  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     159.642 155.601  17.466  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     166.237 164.170  21.385  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     165.252 163.201  21.205  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     162.827 156.497  18.960  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     162.470 155.776  18.418  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     165.176 157.170  18.227  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     164.703 156.708  18.891  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     162.336 162.845  16.109  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     161.721 162.498  15.444  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     162.904 160.080  24.146  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     162.668 159.144  24.056  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     161.515 157.874  23.786  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     161.737 157.441  22.947  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     160.822 161.346  17.042  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     160.974 161.412  16.085  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     158.962 159.217  17.696  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     158.538 158.439  16.491  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     158.688 157.443  16.653  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     159.663 158.465  11.578  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     158.084 159.042  13.312  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     158.779 159.772  14.415  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     160.128 157.839  14.801  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     159.417 157.107  13.707  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     159.311 158.864  15.389  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     158.899 158.013  12.726  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     162.622 163.863  23.078  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     163.270 164.203  24.242  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     162.458 164.389  25.492  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     164.451 164.529  24.235  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:    -6.947      3.751      8.768
+REMARK INTER + INTRA:         -12.531
+REMARK INTER:                 -10.084
+REMARK INTRA:                  -2.447
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     162.374 157.705  18.491  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     161.013 158.007  18.587  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     160.479 159.212  18.125  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     161.352 160.157  17.522  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     163.711 160.814  16.793  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     165.066 160.512  16.652  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     165.575 159.255  17.154  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     164.700 158.349  17.749  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     163.271 158.656  17.869  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     162.778 159.854  17.388  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     163.529 162.084  16.065  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     164.766 162.659  15.749  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     164.850 162.940  14.302  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     167.044 158.935  17.029  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     159.484 155.864  18.693  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     158.611 154.960  19.587  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     157.952 155.565  20.854  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     158.507 156.784  21.608  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     159.128 156.672  22.855  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     159.185 157.870  23.805  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     160.466 158.724  23.632  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     160.582 159.978  24.552  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     161.813 160.866  24.205  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     161.654 161.708  22.913  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     162.822 162.649  22.488  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     162.954 162.772  20.944  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     164.202 163.467  20.372  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     164.480 163.056  18.906  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     165.201 163.824  17.965  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     157.485 154.328  18.806  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     157.920 158.661  23.622  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     160.578 159.606  26.022  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     160.420 162.551  23.044  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     162.915 161.387  20.371  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     160.145 157.038  19.258  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     165.739 161.570  16.018  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     164.925 163.806  16.551  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     159.631 155.602  17.514  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     166.278 164.171  21.352  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     165.294 163.201  21.174  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     162.829 156.495  18.981  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     163.084 156.598  19.912  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     165.175 157.154  18.229  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     164.606 156.413  18.285  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     162.342 162.830  16.101  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     162.350 163.483  15.384  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     162.955 160.104  24.148  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     163.297 160.102  23.240  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     161.556 157.902  23.809  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     162.145 157.976  23.043  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     160.829 161.341  17.052  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     160.028 161.159  16.536  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     158.966 159.222  17.729  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     158.141 160.423  18.071  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     158.507 161.241  17.584  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     156.590 162.620  22.333  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     156.082 161.120  20.510  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     157.187 160.128  20.340  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     158.683 161.927  19.856  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     157.569 162.913  20.011  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     158.209 160.629  19.465  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     156.557 162.421  20.897  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     162.680 163.883  23.062  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     163.339 164.228  24.218  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     162.551 164.345  25.491  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     164.503 164.611  24.190  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:    -6.943      2.592      4.098
+REMARK INTER + INTRA:         -12.524
+REMARK INTER:                 -10.571
+REMARK INTRA:                  -1.953
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     165.493 165.276  17.862  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     164.394 165.595  17.061  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     163.102 165.720  17.578  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     162.906 165.531  18.973  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     163.876 164.996  21.274  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     164.970 164.718  22.096  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     166.287 164.588  21.513  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     166.452 164.770  20.142  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     165.306 165.092  19.285  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     164.046 165.220  19.836  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     162.746 165.186  22.202  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     163.083 164.761  23.493  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     162.835 165.837  24.473  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     167.469 164.260  22.392  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     165.052 166.915  14.877  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     165.234 166.843  13.348  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     164.427 165.793  12.541  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     163.899 164.478  13.136  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     164.460 163.237  12.820  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     163.640 161.954  12.967  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     163.801 161.284  14.355  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     162.975 159.982  14.586  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     163.068 159.463  16.051  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     162.244 160.284  17.077  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     162.252 159.835  18.569  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     162.148 161.036  19.551  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     162.386 160.775  21.049  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     162.789 162.061  21.810  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     162.609 162.282  23.194  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     164.945 168.170  12.692  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     162.212 162.282  12.633  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     163.346 158.891  13.600  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     160.815 160.316  16.621  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     163.145 162.068  19.117  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     164.616 165.735  15.621  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     164.557 164.586  23.432  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     162.360 163.582  23.761  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     165.274 167.951  15.473  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     163.111 158.735  22.088  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     163.340 159.790  21.206  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     166.740 165.160  17.274  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     166.683 165.419  16.341  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     167.699 164.648  19.582  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     167.883 163.941  18.996  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     161.416 165.318  21.780  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     160.862 164.675  22.250  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     164.380 159.373  16.447  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     164.855 160.175  16.178  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     165.141 161.040  14.558  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     165.644 161.855  14.409  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     161.637 165.667  19.491  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     161.462 166.603  19.677  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     162.096 166.623  16.789  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     161.788 167.987  17.318  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     162.391 168.193  18.115  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     157.462 170.393  18.268  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     159.090 169.696  16.626  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     159.380 168.238  16.781  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     160.203 168.668  18.982  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     159.925 170.129  18.815  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     160.437 168.013  17.726  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     158.860 170.353  17.884  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     161.253 158.930  18.804  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     161.509 157.586  18.948  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     162.928 157.107  18.850  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     160.595 156.770  18.973  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:    -6.790      4.587     10.487
+REMARK INTER + INTRA:         -12.292
+REMARK INTER:                  -9.847
+REMARK INTRA:                  -2.445
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     163.043 159.762  15.762  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     162.502 160.430  16.863  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     161.409 161.292  16.752  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     160.818 161.482  15.474  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     160.784 160.965  12.972  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     161.286 160.273  11.868  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     162.425 159.398  12.031  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     162.991 159.236  13.293  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     162.443 159.940  14.457  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     161.352 160.775  14.309  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     159.570 161.640  12.475  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     159.507 161.587  11.078  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     158.219 161.014  10.639  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     162.989 158.670  10.836  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     162.958 159.199  19.148  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     163.772 159.197  20.458  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     164.323 160.540  21.003  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     164.623 161.763  20.122  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     165.928 162.169  19.827  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     166.220 163.618  19.432  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     166.171 163.853  17.901  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     166.436 165.314  17.424  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     166.212 165.497  15.894  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     164.723 165.522  15.462  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     164.388 165.722  13.953  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     163.105 164.958  13.523  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     162.783 164.862  12.021  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     161.847 163.673  11.699  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     160.997 163.583  10.573  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     162.991 158.586  21.595  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     165.272 164.501  20.194  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     167.811 165.805  17.834  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     164.024 166.607  16.228  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     163.212 163.557  14.044  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     163.160 160.255  18.159  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     160.549 160.593  10.715  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     159.736 162.888  10.587  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     162.148 158.319  18.928  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     164.098 165.505  10.117  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     163.955 164.776  11.296  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     164.133 158.932  15.950  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     164.207 158.703  16.890  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     164.073 158.407  13.455  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     164.939 158.734  13.314  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     158.850 162.582  13.223  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     158.714 162.245  14.123  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     166.904 164.543  15.189  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     167.538 164.103  15.777  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     167.065 162.990  17.308  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     167.600 163.474  16.660  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     159.732 162.320  15.360  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     159.275 162.376  16.215  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     160.531 161.508  18.029  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     159.696 162.745  18.127  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     159.087 162.815  17.312  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     161.127 167.193  20.017  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     160.827 164.824  20.380  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     161.466 164.052  19.271  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     159.968 165.092  17.728  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     159.322 165.850  18.845  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     160.557 163.862  18.176  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     160.233 166.053  19.931  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     164.282 167.054  13.656  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     165.134 167.673  12.772  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     166.537 167.155  12.639  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     164.827 168.731  12.236  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:    -6.741      2.851      4.385
+REMARK INTER + INTRA:         -12.217
+REMARK INTER:                  -9.662
+REMARK INTRA:                  -2.555
+REMARK UNBOUND:                -1.929
+REMARK  Name = data/pdb/RFP_crystal_pose.pdb
+REMARK  22 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_48
+REMARK    2  A    between atoms: C3_3  and  C43_43
+REMARK    3  A    between atoms: C4_4  and  O12_59
+REMARK    4  A    between atoms: C7_7  and  C14_14
+REMARK    5  A    between atoms: C8_8  and  O2_49
+REMARK    6  A    between atoms: C11_11  and  O4_51
+REMARK    7  A    between atoms: C12_12  and  C13_13
+REMARK    8  A    between atoms: C16_16  and  C30_30
+REMARK    9  A    between atoms: C20_20  and  C31_31
+REMARK   10  A    between atoms: C21_21  and  O10_57
+REMARK   11  A    between atoms: C22_22  and  C32_32
+REMARK   12  A    between atoms: C23_23  and  O9_56
+REMARK   13  A    between atoms: C24_24  and  C33_33
+REMARK   14  A    between atoms: C25_25  and  O7_54
+REMARK   15  A    between atoms: C26_26  and  C34_34
+REMARK   16  A    between atoms: C27_27  and  O6_53
+REMARK   17  A    between atoms: C35_35  and  C36_36
+REMARK   18  A    between atoms: C35_35  and  O7_54
+REMARK   19  A    between atoms: C37_37  and  O6_53
+REMARK   20  A    between atoms: C38_38  and  N4_47
+REMARK   21  A    between atoms: C43_43  and  N2_45
+REMARK   22  A    between atoms: N2_45  and  N3_46
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  RFP C1201     165.437 165.190  17.756  0.00  0.00    +0.000 C 
+ATOM      2  C2  RFP C1201     164.328 165.485  16.958  0.00  0.00    +0.000 C 
+ATOM      3  C3  RFP C1201     163.037 165.592  17.479  0.00  0.00    +0.000 C 
+ATOM      4  C4  RFP C1201     162.850 165.411  18.876  0.00  0.00    +0.000 C 
+ATOM      5  C5  RFP C1201     163.839 164.910  21.177  0.00  0.00    +0.000 A 
+ATOM      6  C6  RFP C1201     164.941 164.657  21.996  0.00  0.00    +0.000 A 
+ATOM      7  C7  RFP C1201     166.258 164.545  21.409  0.00  0.00    +0.000 A 
+ATOM      8  C8  RFP C1201     166.414 164.718  20.035  0.00  0.00    +0.000 A 
+ATOM      9  C9  RFP C1201     165.258 165.014  19.181  0.00  0.00    +0.000 A 
+ATOM     10  C10 RFP C1201     163.999 165.126  19.737  0.00  0.00    +0.000 A 
+ATOM     11  C11 RFP C1201     162.710 165.089  22.109  0.00  0.00    +0.000 C 
+ATOM     12  C12 RFP C1201     163.060 164.680  23.401  0.00  0.00    +0.000 C 
+ATOM     13  C13 RFP C1201     162.798 165.759  24.374  0.00  0.00    +0.000 C 
+ATOM     14  C14 RFP C1201     167.448 164.243  22.285  0.00  0.00    +0.000 C 
+ATOM     15  C15 RFP C1201     164.955 166.798  14.760  0.00  0.00    +0.000 C 
+ATOM     16  C16 RFP C1201     165.132 166.717  13.231  0.00  0.00    +0.000 C 
+ATOM     17  C17 RFP C1201     164.339 165.648  12.436  0.00  0.00    +0.000 C 
+ATOM     18  C18 RFP C1201     163.836 164.329  13.043  0.00  0.00    +0.000 C 
+ATOM     19  C19 RFP C1201     164.416 163.095  12.735  0.00  0.00    +0.000 C 
+ATOM     20  C20 RFP C1201     163.618 161.800  12.896  0.00  0.00    +0.000 C 
+ATOM     21  C21 RFP C1201     163.796 161.143  14.287  0.00  0.00    +0.000 C 
+ATOM     22  C22 RFP C1201     162.993 159.829  14.533  0.00  0.00    +0.000 C 
+ATOM     23  C23 RFP C1201     163.101 159.323  16.002  0.00  0.00    +0.000 C 
+ATOM     24  C24 RFP C1201     162.268 160.139  17.024  0.00  0.00    +0.000 C 
+ATOM     25  C25 RFP C1201     162.289 159.702  18.520  0.00  0.00    +0.000 C 
+ATOM     26  C26 RFP C1201     162.170 160.909  19.493  0.00  0.00    +0.000 C 
+ATOM     27  C27 RFP C1201     162.418 160.664  20.992  0.00  0.00    +0.000 C 
+ATOM     28  C28 RFP C1201     162.803 161.962  21.740  0.00  0.00    +0.000 C 
+ATOM     29  C29 RFP C1201     162.625 162.191  23.124  0.00  0.00    +0.000 C 
+ATOM     30  C30 RFP C1201     164.818 168.034  12.566  0.00  0.00    +0.000 C 
+ATOM     31  C31 RFP C1201     162.183 162.101  12.566  0.00  0.00    +0.000 C 
+ATOM     32  C32 RFP C1201     163.378 158.737  13.553  0.00  0.00    +0.000 C 
+ATOM     33  C33 RFP C1201     160.836 160.143  16.575  0.00  0.00    +0.000 C 
+ATOM     34  C34 RFP C1201     163.148 161.953  19.046  0.00  0.00    +0.000 C 
+ATOM     35  N1  RFP C1201     164.542 165.617  15.515  0.00  0.00    +0.000 NA
+ATOM     36  O3  RFP C1201     164.536 164.529  23.335  0.00  0.00    +0.000 OA
+ATOM     37  O5  RFP C1201     162.357 163.491  23.682  0.00  0.00    +0.000 OA
+ATOM     38  O11 RFP C1201     165.163 167.842  15.347  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH  27  40
+ATOM     39  C37 RFP C1201     163.158 158.613  22.000  0.00  0.00    +0.000 C 
+ATOM     40  O6  RFP C1201     163.390 159.695  21.152  0.00  0.00    +0.000 OA
+ENDBRANCH  27  40
+BRANCH   1  41
+ATOM     41  O1  RFP C1201     166.682 165.090  17.164  0.00  0.00    +0.000 OA
+ATOM     42  H   RFP C1201     166.578 164.850  16.229  0.00  0.00    +0.000 HD
+ENDBRANCH   1  41
+BRANCH   8  43
+ATOM     43  O2  RFP C1201     167.660 164.613  19.471  0.00  0.00    +0.000 OA
+ATOM     44  H   RFP C1201     168.140 163.812  19.541  0.00  0.00    +0.000 HD
+ENDBRANCH   8  43
+BRANCH  11  45
+ATOM     45  O4  RFP C1201     161.376 165.195  21.691  0.00  0.00    +0.000 OA
+ATOM     46  H   RFP C1201     160.835 165.537  22.420  0.00  0.00    +0.000 HD
+ENDBRANCH  11  45
+BRANCH  23  47
+ATOM     47  O9  RFP C1201     164.416 159.258  16.392  0.00  0.00    +0.000 OA
+ATOM     48  H   RFP C1201     164.493 158.692  17.176  0.00  0.00    +0.000 HD
+ENDBRANCH  23  47
+BRANCH  21  49
+ATOM     49  O10 RFP C1201     165.141 160.923  14.487  0.00  0.00    +0.000 OA
+ATOM     50  H   RFP C1201     165.269 160.050  14.890  0.00  0.00    +0.000 HD
+ENDBRANCH  21  49
+BRANCH   4  51
+ATOM     51  O12 RFP C1201     161.582 165.530  19.398  0.00  0.00    +0.000 OA
+ATOM     52  H   RFP C1201     161.338 164.705  19.849  0.00  0.00    +0.000 HD
+ENDBRANCH   4  51
+BRANCH   3  53
+ATOM     53  C43 RFP C1201     162.013 166.472  16.688  0.00  0.00    +0.000 C 
+BRANCH  53  54
+ATOM     54  N2  RFP C1201     160.567 166.092  16.716  0.00  0.00    +0.000 NA
+ATOM     55  H   RFP C1201     160.181 166.273  17.644  0.00  0.00    +0.000 HD
+BRANCH  54  61
+ATOM     56  C38 RFP C1201     158.196 162.151  14.655  0.00  0.00    +0.000 C 
+ATOM     57  C39 RFP C1201     159.368 164.235  14.311  0.00  0.00    +0.000 C 
+ATOM     58  C40 RFP C1201     160.650 164.233  15.078  0.00  0.00    +0.000 C 
+ATOM     59  C41 RFP C1201     159.400 164.035  17.104  0.00  0.00    +0.000 C 
+ATOM     60  C42 RFP C1201     158.119 164.054  16.331  0.00  0.00    +0.000 C 
+ATOM     61  N3  RFP C1201     160.460 164.718  16.416  0.00  0.00    +0.000 NA
+ATOM     62  N4  RFP C1201     158.306 163.556  15.001  0.00  0.00    +0.000 NA
+ENDBRANCH  54  61
+ENDBRANCH  53  54
+ENDBRANCH   3  53
+BRANCH  25  63
+ATOM     63  O7  RFP C1201     161.307 158.782  18.767  0.00  0.00    +0.000 OA
+BRANCH  63  64
+ATOM     64  C35 RFP C1201     161.553 157.429  18.736  0.00  0.00    +0.000 C 
+ATOM     65  C36 RFP C1201     160.389 156.487  18.629  0.00  0.00    +0.000 C 
+ATOM     66  O8  RFP C1201     162.670 156.986  18.975  0.00  0.00    +0.000 OA
+ENDBRANCH  63  64
+ENDBRANCH  25  63
+TORSDOF 12
+ENDMDL
