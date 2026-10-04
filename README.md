@@ -11,21 +11,39 @@ This pipeline predicts which *Mycobacterium tuberculosis* drug resistance mutati
 
 **Three phases:**
 
-1. **Learn structural signatures** (Stage 0→2): Train residue-level classifiers that integrate population homoplasy from 1,037 TB genomes, AlphaFold-derived structural features (SASA, contact density, ESM-2 intolerance), and self-excluded drug-binding pocket proximity. The full Stage 2 model (XGBoost + Platt calibration) achieves AUROC 0.971.
+1. **Learn structural signatures** (Stage 0→2): Train residue-level classifiers that integrate population homoplasy from 1,037 TB genomes, AlphaFold-derived structural features (SASA, contact density, ESM-2 intolerance), and self-excluded drug-binding pocket proximity. The full Stage 2 model (XGBoost + Platt calibration) reaches AUROC 0.971 in-sample; the pre-registered out-of-fold result is AUPRC **0.469 [0.275–0.664]** with AUROC 0.865 [0.770–0.953] (see `PROTOCOL.md`).
 
 2. **Enumerate and score mutations** (Stage 2→4): At each high-scoring residue, enumerate all single-nucleotide-accessible amino acid substitutions (search space: 44,016 SNVs) and score by emergence = hotspot × mutation × accessibility. Write ranked watchlists (305 unique amino-acid mutations; codon paths collapsed) for prospective surveillance.
 
-3. **Prospectively validate** (Stage 4→clinical): Cross-reference forecast-only mutations against 12,287 independent CRyPTIC clinical isolates using a tiered FDR framework (tiers 0–4). Orthogonally validate top candidates by AutoDock Vina docking (ΔΔG ≥ +0.15 kcal/mol = structurally validated). The lead novel discovery is gyrB Q538L: ΔΔG +0.74 kcal/mol, 0 CRyPTIC carriers, literature-novel.
+3. **Retrospectively validate on independent isolates** (Stage 4→clinical): Cross-reference forecast-only mutations against 12,287 CRyPTIC clinical isolates using a tiered FDR framework (tiers 0–4). Orthogonally interrogate top candidates by AutoDock Vina docking; and because ΔΔG does **not** separate known-resistant from matched control substitutions (AUROC 0.500, CI 0.279-0.724; no detectable separation at n=17/11), docking carries **no independent structural support** and is illustration only. The lead candidate is gyrB Q538L: ΔΔG +0.74 kcal/mol, 0 CRyPTIC carriers, literature-novel.
 
-**Output**: 10 publication-ready figures (Figure_1–9.png + Figure_gyrB_Q538L.png), authoritative metrics (AUROC 0.905 ± 0.083, AUPRC 0.448 ± 0.226), and tiered mutation forecasts for surveillance.
+**Output**: 10 publication-ready figures (Figure_1–9.png + Figure_gyrB_Q538L.png), pre-registered out-of-fold metrics (`analysis/results/rigorous/rigorous_metrics.json`), and tiered mutation forecasts for surveillance.
+
+> **Rigorous re-evaluation (read first).** `PROTOCOL.md` was committed before the
+> rigorous run. WHO-only labels (CRyPTIC evidence removed), spatially-blocked
+> out-of-fold scoring, and same-fold baselines give: full model AUPRC
+> **0.469 [0.275–0.664]**, AUROC 0.865 [0.770–0.953]; homoplasy-only baseline
+> AUPRC 0.200; pocket-distance-only AUPRC 0.019. The model passes the unmatched
+> permutation test (p=0.005) and the baselines, but **fails the matched null**
+> (p=0.0995): once gene and homoplasy level are held fixed, performance is not
+> distinguishable from chance. 49/117 homoplasy VCF genomes overlap the CRyPTIC
+> validation isolates. The defensible claim is therefore narrow: the model
+> forecasts *new substitutions at already-known resistance codons* (the
+> same-codon rule alone recovers 70.8% of the published novel candidates), not
+> new positions or mechanisms. A docking calibration with 17 WHO-resistant vs 11
+> same-codon control substitutions (identical Vina pipeline) separates them at
+> AUROC **0.500 [0.279–0.724]** — docking is illustration only
+> (`analysis/results/rigorous/docking_controls.json`). The temporal test is
+> **BLOCKED**: it needs a pinned WHO 2021 catalogue, absent from the repo
+> (`scripts/22_temporal_test.py`). Details: `analysis/results/rigorous/SUMMARY.md`.
 
 ---
 
 ## Top forecast-only candidates (305 unique amino-acid mutations, 188 Tier 4)
 
-These are the highest-confidence mutations predicted by our model that have **never been observed** in any clinical isolate (0 carriers). They are your prospective surveillance targets. A ✦ marks the 5 we structurally validated via AutoDock Vina. The watchlist contains 305 unique amino-acid mutations (per-SNV codon paths collapsed from 44,016 candidates).
+These are the highest-confidence mutations predicted by our model that have **never been observed** in any clinical isolate (0 carriers). They are candidate surveillance targets, not validated resistance. A ✦ marks the 5 with AutoDock Vina docking results (model-ranked candidates with no calibrated structural support). The watchlist contains 305 unique amino-acid mutations (per-SNV codon paths collapsed from 44,016 candidates).
 
-| Rank | Gene | Mutation | Score | Mechanism | Docking ddG | Novelty |
+| Rank | Gene | Mutation | Score | Mechanism | ΔΔG (uncalibrated) | Novelty |
 |------|------|----------|-------|-----------|-------------|---------|
 | 2 | gyrA | **A90T** | 0.506 | Other | — | Novel substitution at known QRDR position |
 | 3 | inhA | **S94L** | 0.503 | Cofactor Gateway | — | Novel substitution at known INH position |
@@ -38,11 +56,21 @@ These are the highest-confidence mutations predicted by our model that have **ne
 | 28 | pncA | **V125I** | 0.425 | Loss-of-Function | — | Novel at pncA (PZA — blind spot) |
 | 34✦ | eis | **V59A** | 0.409 | Direct Pocket | DOCKING FAILED | **Truly novel** — all known eis = promoter, not coding |
 | 47✦ | rpoB | **V170I** | 0.375 | Allosteric Shield | ddG +0.001 (NONE) | **Truly novel** — V170F known, V170I undocumented |
-| 131✦ | gyrB | **Q538L** | 0.234 | Pocket-direct (QRDR-B) | ddG **+0.737 (STRONG)** | **Literature-novel** — codon 538 known as N538D/K/S/T only; Q538L never reported in Mtb |
+| 131✦ | gyrB | **Q538L** | 0.234 | Pocket-direct (QRDR-B) | ddG +0.737 (uncalibrated) | **Literature-novel** — codon 538 known as N538D/K/S/T only; Q538L never reported in Mtb |
 
 - **Tier 4 = forecast-only**: 0 carriers in 1,037 genomes, predicted by model but never seen in clinic
 - **Novel substitution**: same gene/position as a known resistance mutation, but with a different amino acid change not documented in literature
 - **Truly novel**: neither the substitution nor the position is documented in TB resistance literature
+
+> **The ΔΔG column is not evidence of resistance.** 17 WHO-resistant vs 11 matched
+> same-codon control substitutions, run through the identical Vina pipeline, separate
+> at AUROC **0.500 [0.279–0.724]** — no detectable separation at this sample size.
+> Controls were chosen as same-codon, BLOSUM62 ≥ 0 substitutions absent from the WHO
+> catalogue; that absence is not proof of non-resistance, and rpoB I491V/L430M/V170I
+> are low-frequency resistance variants, which biases the test against finding
+> separation. WHO "not associated with resistance" grades are not in the repo.
+> The ✦ candidates are therefore **model-ranked only**; the structure arm is
+> illustration. See `analysis/results/rigorous/docking_controls.json`.
 
 ---
 
@@ -65,6 +93,8 @@ Dataset: 6,350 residues across 13 genes. 32 positive (hotspot) residues (0.50%).
 
 **Stage progression (feature ablation):** Stage 0 AUROC 0.888 → Stage 1 0.906 (AUPRC 0.205) → Stage 2 **0.971** (AUPRC **0.560**, 111× random; top-20 recall 0.657).
 
+> The CV/AUROC figures in this section (0.968/0.971/0.974) are the **legacy, pre-protocol** evaluation (no spatial blocking, CRyPTIC-contaminated labels). They are superseded by the pre-registered OOF result above: AUROC **0.865 [0.770–0.953]**, AUPRC **0.469 [0.275–0.664]**. Use the OOF numbers when citing.
+
 **PR operating points (pooled OOF):** precision **0.800** @ recall ≥ 0.25 · **0.432** @ recall ≥ 0.50.
 
 **PR curve figure:** `fig_pr_curve.csv` is a 501-point precision envelope (smooth, monotonic); Figure 2C legend AUPRC = pooled OOF **0.435**.
@@ -75,14 +105,18 @@ Dataset: 6,350 residues across 13 genes. 32 positive (hotspot) residues (0.50%).
 |----------|-------|
 | Tier | 4 (forecast-only, **0 CRyPTIC carriers**) |
 | Rank / emergence score | 131 / 0.234 |
-| Vina ΔΔG | **+0.737** kcal/mol (STRONG); 1.34 Å from moxifloxacin |
+| Vina ΔΔG | +0.737 kcal/mol (**uncalibrated** — see control result); 1.34 Å from moxifloxacin |
 | Literature | **Novel** — Q538L not reported in Mtb (N538D/K/S/T only) |
 
-Only Vina-validated hit that is pipeline-novel, literature-novel, and structurally STRONG.
+Highest-ranked Tier-4 candidate that is also literature-novel. **Not** structurally validated: docking does not separate known resistance from controls, so Q538L carries no independent structural support. Model-ranked only.
 
-### Full-model ranking (calibrated on all residues)
+### Full-model ranking (calibrated on all residues — **training fit, not performance**)
 
-All **32/32** known positives occupy ranks 1–32. Score gap between last positive (0.650) and first negative (0.249) = **0.40**. Top-20 full-model recall: **20/32**.
+All **32/32** known positives occupy ranks 1–32 **in-sample**. This is training
+fit: the calibrated model is scored on the same residues it was fit on, so it is
+not evidence of generalisation. Under the pre-registered out-of-fold protocol
+(`PROTOCOL.md`, `analysis/results/rigorous/SUMMARY.md`), **14/27** WHO-only
+positives fall in the OOF top-32. See the "Rigorous re-evaluation" section below.
 
 | Metric | Value |
 |--------|-------|
@@ -110,7 +144,7 @@ Matched-null validation: Tier 1 enrichment was tested against 1,000 random mutat
 
 ### Top CRyPTIC-confirmed predictions (Tier 1 — already validated in clinical data)
 
-These mutations were **already observed** in 12,287 clinical CRyPTIC isolates and confirmed as resistance-associated at FDR q < 0.05. They are NOT the same as the forecast-only Tier 4 candidates above — they were validated *after* our model predicted them.
+These mutations were **already observed** in 12,287 clinical CRyPTIC isolates and confirmed as resistance-associated at FDR q < 0.05. They are NOT the same as the forecast-only Tier 4 candidates above. They are independent retrospective observations used for validation, **not** prospective validation of the model.
 
 | Mutation | Gene | Rank | Carriers | R% | FDR p |
 |----------|------|------|----------|----|-------|
@@ -127,7 +161,11 @@ These mutations were **already observed** in 12,287 clinical CRyPTIC isolates an
 | I491L | rpoB | 165 | 20 | 100% | 1.7e-08 |
 | Q10R | pncA | 6 | 155 | No data (PZA) | blind spot |
 
-All 32 known positive residues occupy ranks 1–32. The 24 Tier 1 novel mutations include 4 at rpoB Q432 (L/K/P/H), 4 at rpoB H445 (L/R/Q/P), rpoB D435G, I491L, V170A, L430R; gyrA D94A/H, G88C; embB G406S/C, Q497K/P; and inhA I194T, I21T/V, S94A, V78A.
+All 32 known positive residues occupy ranks 1–32 **in-sample (training fit)**. The 24
+"Tier 1 novel" mutations are mostly new substitutions at already-known codons: the
+same-codon rule alone recovers **70.8%** of them. They are reported as
+*model-ranked candidates with no calibrated structural support*, not de novo discoveries. See
+`analysis/results/rigorous/SUMMARY.md`.
 
 ---
 
@@ -169,11 +207,11 @@ After the model predicts Tier-4 forecast-only mutations, we structurally validat
 
 `scripts/07_tier4_pocket_vina_batch.py` builds mutant receptors, **redocks WT under identical grid conditions** (fixes stale-baseline bug), runs AutoDock Vina, and computes ΔΔG.
 
-**10 structurally validated** (Tier 4, 0 carriers, ΔΔG ≥ +0.15):
+**10 candidates with docking scores** (Tier 4, 0 carriers, ΔΔG ≥ +0.15; **threshold not calibrated** — ΔΔG does not separate known-resistant from controls, AUROC 0.500 [0.279-0.724]):
 
 | Mutation | Rank | ΔΔG | Category | Literature novel? |
 |----------|------|-----|----------|-------------------|
-| **gyrB Q538L** | 131 | **+0.737** | STRONG | **Yes** — de novo discovery |
+| **gyrB Q538L** | 131 | **+0.737** | STRONG | **No** — no calibrated structural support |
 | rpoB L452M | 181 | +2.137 | STRONG | No (CARD WHO-R) |
 | rpoB P483R | 140 | +1.254 | STRONG | Maybe (P483L known) |
 | rpoB L452R | 132 | +1.045 | STRONG | No (CARD) |
@@ -226,9 +264,9 @@ Score audit: `analysis/audit_novelty_and_scores.py` re-parses all PDBQT REMARK l
 | Mutation | WT (kcal/mol) | Mutant (kcal/mol) | ddG | Category |
 |----------|--------------|------------------|-----|----------|
 | WT | -7.462 | - | - | - |
-| S94A | -7.462 | -6.955 | +0.507 | STRONG |
-| I21T | -7.462 | -7.968 | -0.506 | STRONG (binding gain - triclosan may not be the correct ligand) |
-| I194T | -7.462 | -7.631 | -0.169 | WEAK |
+| S94A | -7.462 | -6.955 | +0.507 | uncalibrated |
+| I21T | -7.462 | -7.968 | -0.506 | binding gain (triclosan may not be the correct ligand) |
+| I194T | -7.462 | -7.631 | -0.169 | — |
 
 **embB + Ethambutol (AlphaFold):** No co-crystal for ethambutol; AlphaFold lacks pre-organized binding pocket.
 
@@ -239,7 +277,7 @@ Score audit: `analysis/audit_novelty_and_scores.py` re-parses all PDBQT REMARK l
 
 ### Novel candidate validation (Tier 4 — never seen, structurally validated)
 
-For 5 top Tier-4 **truly novel** candidates (the 5 marked with ✦ in the table above), we ran targeted docking or structural analysis. All are *undocumented* in TB literature at this exact substitution:
+For 5 top Tier-4 **truly novel** candidates (the 5 marked with ✦ in the table above), we ran targeted docking or structural analysis. All are *undocumented* in TB literature at this exact substitution. None of these scores is evidence of resistance — see the calibration note above:
 
 | Candidate | Rank | Score | ddG / Result | Why Vina is blind |
 |-----------|------|-------|-------------|-------------------|
@@ -247,9 +285,11 @@ For 5 top Tier-4 **truly novel** candidates (the 5 marked with ✦ in the table 
 | **inhA I16V** | 27 | 0.426 | +0.019 (NONE) | Conservative Ile->Val at NADH pocket edge; rigid receptor misses kinetics |
 | **eis V59A** | 34 | 0.409 | DOCKING FAILED | AMK (10 torsions, branched rings) exceeds Vina tree.h(101) limit |
 | **rpoB V170I** | 47 | 0.375 | +0.001 (NONE) | Outside RRDR; allosteric mechanism via dynamics; rigid Vina blind |
-| **gyrB Q538L** | 131 | 0.234 | **+0.737 (STRONG)** | Pocket-direct (1.34 Å); tier-4 batch with fresh WT redock; PyMOL validated |
+| **gyrB Q538L** | 131 | 0.234 | +0.737 (uncalibrated) | Pocket-direct (1.34 Å); tier-4 batch with fresh WT redock; PyMOL rendering only — not validation |
 
 ### Vina limitations discovered
+
+Points 1-4 below are now quantified by the 17-vs-11 control run (AUROC 0.500, no detectable separation): the pipeline assigns the same ΔΔG to known resistance as to matched controls.
 
 1. **tree.h(101) error**: Ligands with >10 rotatable branches (NADH/NAD+, streptomycin, amikacin) crash Vina. These are complex branched-ring molecules common in TB drugs.
 2. **Rigid receptor blind spots**: Mutations >5A from the binding pocket show ddG ~0 even when clinically causative (allosteric rpoB, water-bridge gyrB).
@@ -343,7 +383,7 @@ analysis/results/
 
 ## Next steps
 
-1. **Manuscript** — Lead with gyrB Q538L (literature-novel + Vina STRONG + PyMOL). Frame 9 other validated hits as pipeline benchmarks. Include CRyPTIC Tier 1 retrospective confirmations.
+1. **Manuscript** — Lead with the pre-registered out-of-fold result and the same-codon baseline comparison, not a single structural hit. gyrB Q538L is a literature-novel model-ranked candidate with no calibrated structural support. Include CRyPTIC Tier 1 retrospective confirmations.
 
 2. **Phase 2: Phenotypic validation (in vivo MICs)** — Test whether Q538L causes true physiological drug resistance:
    - **Surrogate modeling:** Transform a mutant *gyrB* plasmid (Q538L) into a fast-growing, non-pathogenic surrogate such as *Mycobacterium smegmatis* (BSL-1/2 compatible).
