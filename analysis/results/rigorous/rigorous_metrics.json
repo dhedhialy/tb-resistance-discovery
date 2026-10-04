@@ -216,6 +216,25 @@
     ],
     "random_auprc": 0.004251968503937008
   },
+  "same_codon_position_tautology": {
+    "model": "same_codon_position_tautology",
+    "pooled_auroc": 1.0,
+    "pooled_auprc": 1.0,
+    "fold_auroc_mean": 1.0,
+    "fold_auroc_std": 0.0,
+    "fold_auprc_mean": 1.0,
+    "fold_auprc_std": 0.0,
+    "auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "auprc_ci95": [
+      1.0,
+      1.0
+    ],
+    "random_auprc": 0.004251968503937008,
+    "note": "TAUTOLOGY, not a baseline: labels are positions, so scoring 1 at every WHO-listed codon reproduces the label definition. AUPRC 1.0 by construction. Excluded from the baseline comparison."
+  },
   "permutation_test": {
     "kind": "permutation",
     "n_permutations": 200,
