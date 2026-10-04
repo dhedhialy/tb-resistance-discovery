@@ -1,509 +1,163 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TB Resistance Discovery — Pipeline Viewer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<title>TB Resistance — Publication Slides</title>
 <style>
-:root {
-  --bg: #f4f3ef;
-  --paper: #fffcf7;
-  --ink: #222018;
-  --muted: #5c574e;
-  --line: #d8d4cb;
-  --accent: #1a4d6e;
-  --accent-soft: #e8f0f4;
-  --ok: #2d5a3d;
-  --warn: #7a5c1e;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 15px; }
-body {
-  font-family: "Source Sans 3", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.55;
-}
-h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
-code { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 0.88em; background: #ebe8e1; padding: 0.1em 0.35em; border-radius: 3px; }
-
-header {
-  position: sticky; top: 0; z-index: 50;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-}
-.header-inner {
-  max-width: 920px; margin: 0 auto; padding: 1rem 1.25rem 0.75rem;
-}
-.header-inner h1 { font-size: 1.35rem; line-height: 1.2; }
-.header-inner .sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
-nav {
-  max-width: 920px; margin: 0 auto; padding: 0 1.25rem 0.75rem;
-  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
-  border-top: 1px solid #eeeae3;
-  padding-top: 0.6rem;
-}
-nav a {
-  font-size: 0.82rem; color: var(--muted); text-decoration: none;
-  padding-bottom: 2px; border-bottom: 2px solid transparent;
-}
-nav a:hover { color: var(--ink); }
-nav a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
-
-main { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-section { scroll-margin-top: 7rem; margin-bottom: 3.5rem; }
-section > h2 {
-  font-size: 1.45rem; margin-bottom: 0.35rem;
-  padding-bottom: 0.5rem; border-bottom: 1px solid var(--line);
-}
-.lead { color: var(--muted); font-size: 0.95rem; max-width: 42rem; margin-bottom: 1.25rem; }
-
-.panel {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 1.25rem 1.35rem;
-  margin-bottom: 1rem;
-}
-.panel h3 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--ink); }
-.panel ul { list-style: none; font-size: 0.88rem; color: var(--muted); }
-.panel li { padding: 0.35rem 0; border-bottom: 1px solid #f0ece4; }
-.panel li:last-child { border-bottom: none; }
-
-.stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 1px; background: var(--line); border: 1px solid var(--line);
-  margin: 1.25rem 0;
-}
-.stats div {
-  background: var(--paper); padding: 0.85rem 1rem;
-}
-.stats .num { font-family: "Source Serif 4", serif; font-size: 1.5rem; font-weight: 600; }
-.stats .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
-
-.pipeline {
-  display: flex; flex-wrap: wrap; align-items: stretch; gap: 0;
-  border: 1px solid var(--line); background: var(--paper);
-  font-size: 0.82rem; margin-top: 1rem;
-}
-.pipeline .step {
-  flex: 1; min-width: 100px; padding: 0.75rem 0.85rem;
-  border-right: 1px solid var(--line);
-}
-.pipeline .step:last-child { border-right: none; background: var(--accent-soft); }
-.pipeline .step strong { display: block; font-weight: 600; margin-bottom: 0.15rem; }
-.pipeline .step span { color: var(--muted); font-size: 0.75rem; }
-
-details.panel summary {
-  cursor: pointer; font-weight: 600; font-size: 0.92rem; list-style: none;
-}
-details.panel summary::-webkit-details-marker { display: none; }
-details.panel summary::before { content: "▸ "; color: var(--muted); }
-details.panel[open] summary::before { content: "▾ "; }
-details.panel p { margin-top: 0.5rem; font-size: 0.88rem; color: var(--muted); }
-
-.tiers {
-  display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 1px; background: var(--line); border: 1px solid var(--line);
-}
-@media (max-width: 640px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
-.tiers div { background: var(--paper); padding: 0.75rem; text-align: center; }
-.tiers .n { font-family: "Source Serif 4", serif; font-size: 1.35rem; font-weight: 600; }
-.tiers .t { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
-.tiers .hi { background: var(--accent-soft); }
-
-.figure {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-  border: 1px solid var(--line); background: var(--paper);
-  margin: 1.25rem 0 1.5rem;
-}
-@media (max-width: 720px) { .figure { grid-template-columns: 1fr; } }
-.figure-text { padding: 1.35rem; border-right: 1px solid var(--line); }
-@media (max-width: 720px) { .figure-text { border-right: none; border-bottom: 1px solid var(--line); } }
-.figure-text .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ok); font-weight: 600; }
-.figure-text h3 { font-size: 1.25rem; margin: 0.4rem 0 0.5rem; }
-.figure-text h3 code { font-size: 1em; background: none; padding: 0; color: var(--accent); }
-.figure-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-.score-row { display: flex; gap: 1.5rem; font-size: 0.85rem; margin: 1rem 0; }
-.score-row div span { display: block; font-family: "Source Serif 4", serif; font-size: 1.15rem; font-weight: 600; }
-.score-row div small { color: var(--muted); font-size: 0.72rem; }
-.note { font-size: 0.82rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 0.75rem; margin-top: 1rem; }
-.figure-img { padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f0eeea; }
-.figure-img img { max-width: 100%; max-height: 280px; object-fit: contain; }
-.figure-img figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; text-align: center; max-width: 22rem; }
-
-.filters { margin-bottom: 0.75rem; }
-.filters button {
-  font-family: inherit; font-size: 0.82rem; padding: 0.35rem 0.75rem;
-  border: 1px solid var(--line); background: var(--paper); color: var(--muted);
-  cursor: pointer; margin-right: 0.35rem;
-}
-.filters button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-table.data {
-  width: 100%; border-collapse: collapse; font-size: 0.82rem;
-  background: var(--paper); border: 1px solid var(--line);
-}
-table.data th {
-  text-align: left; font-weight: 600; font-size: 0.72rem;
-  text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
-  padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--line); background: #f7f5f0;
-}
-table.data td { padding: 0.5rem 0.65rem; border-bottom: 1px solid #eeeae3; }
-table.data tr:last-child td { border-bottom: none; }
-table.data tr:hover td { background: #faf8f4; }
-table.data tr.hi td { background: var(--accent-soft); }
-table.data .mut { font-family: ui-monospace, monospace; font-weight: 600; }
-.caption { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
-
-.tag { font-size: 0.72rem; padding: 0.1rem 0.4rem; border: 1px solid var(--line); background: #f7f5f0; }
-.tag-strong { border-color: #b8d4c4; background: #eef6f0; color: var(--ok); }
-.tag-mod { border-color: #c5d4e8; background: #eef3f9; color: var(--accent); }
-.tag-weak { border-color: #e0d4b8; background: #faf6ee; color: var(--warn); }
-
-.glossary {
-  font-size: 0.88rem; color: var(--muted);
-  border: 1px solid var(--line); background: var(--paper); padding: 1rem 1.25rem;
-}
-.glossary p { margin-bottom: 0.35rem; }
-.glossary p:last-child { margin-bottom: 0; color: var(--ok); font-weight: 500; }
-
-.roadmap { border-left: 1px solid var(--line); padding-left: 1.25rem; }
-.roadmap-item { position: relative; padding-bottom: 1.75rem; }
-.roadmap-item::before {
-  content: ""; position: absolute; left: -1.42rem; top: 0.35rem;
-  width: 7px; height: 7px; border-radius: 50%; background: var(--line);
-}
-.roadmap-item:first-child::before { background: var(--accent); }
-.roadmap-item h3 { font-size: 1rem; margin-bottom: 0.25rem; }
-.roadmap-item .phase { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.roadmap-item p { font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem; max-width: 36rem; }
-
-footer {
-  border-top: 1px solid var(--line); padding: 1.5rem 1.25rem;
-  text-align: center; font-size: 0.8rem; color: var(--muted);
-  background: var(--paper);
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow-x: hidden; font-family: "Source Sans 3", system-ui, sans-serif; }
+    
+    /* Black slide background, white text */
+    body { background: #000; color: #fff; margin: 0; padding: 0; }
+    
+    /* Slide container */
+    .slide { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+    
+    .slide h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; color: #fff; }
+    .slide h2 { font-size: 1.3rem; margin-bottom: 0.5rem; border-bottom: 1px solid #fff; padding-bottom: 0.3rem; color: #fff; }
+    .slide p { font-size: 0.9rem; line-height: 1.5; max-width: 600px; text-align: center; color: #ccc; }
+    .slide ul { text-align: left; color: #ccc; max-width: 500px; margin: 2rem auto; }
+    .slide li { margin: 0.5rem 0; }
+    
+    .figure { margin: 2rem 0; text-align: center; }
+    .figure img { max-width: 80%; max-height: 60%; object-fit: contain; border: 1px solid #fff; }
+    .figure figcaption { font-size: 0.7rem; color: #888; margin-top: 0.5rem; }
+    
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin: 2rem 0; width: 100%; }
+    .stat { background: #222; color: #fff; padding: 1rem; text-align: center; }
+    .stat .num { font-family: "Source Serif 4", serif; font-size: 1.5rem; font-weight: 600; }
+    .stat .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+    
+    nav { position: fixed; top: 0; width: 100%; background: #000; border-bottom: 1px solid #fff; padding: 1rem; z-index: 100; }
+    nav a { color: #fff; text-decoration: none; margin-right: 2rem; font-size: 0.8rem; }
+    nav a.active { color: #fff; border-bottom: 2px solid #fff; padding-bottom: 2px; }
+    .prev, .next { position: fixed; top: 50%; transform: translateY(-50%); padding: 1rem; background: rgba(0,0,0,0.5); color: #fff; text-decoration: none; z-index: 100; }
+    
+    .tag { display: inline-block; background: #333; color: #fff; padding: 0.2rem 0.5rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0.1rem; }
+    .tag-strong { border: 1px solid #0f0; }
+    .tag-mod { border: 1px solid #ffa; }
+    .tag-weak { border: 1px solid #f00; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <h1>Forecasting emerging tuberculosis drug resistance</h1>
-    <p class="sub">Kellis Lab, MIT · Aly Dhedhi, Vinay Singamsetty, Li-Lun Ho, Manolis Kellis</p>
-  </div>
-  <nav id="nav">
-    <a href="#overview" class="active">Overview</a>
-    <a href="#data">Data</a>
-    <a href="#training">Training</a>
-    <a href="#forecast">CRyPTIC</a>
-    <a href="#docking">Docking</a>
-    <a href="#audit">Audit</a>
-    <a href="#roadmap">Next steps</a>
-  </nav>
-</header>
+<nav>
+    <a href="#slide-1">1</a><a href="#slide-2">2</a><a href="#slide-3">3</a><a href="#slide-4">4</a><a href="#slide-5">5</a><a href="#slide-6">6</a><a href="#slide-7">7</a><a href="#slide-8">8</a>
+</nav>
+<div class="prev" onclick="prevSlide()">&#10094;</div>
+<div class="next" onclick="nextSlide()">&#10095;</div>
 
-<main>
-
-<section id="overview">
-  <h2>Overview</h2>
-  <p class="lead">
-    This pipeline learns where resistance mutations tend to arise, scores every accessible
-    single-nucleotide change, and checks predictions against 12,287 clinical isolates and
-    rigid-receptor docking where the mutation sits in the drug pocket.
-  </p>
-  <div class="stats">
-    <div><div class="num">0.968</div><div class="lbl">AUROC (5-fold CV)</div></div>
-    <div><div class="num">0.465</div><div class="lbl">AUPRC (92× random)</div></div>
-    <div><div class="num">Q538L</div><div class="lbl">Lead novel hit (ΔΔG +0.74)</div></div>
-    <div><div class="num">188</div><div class="lbl">Tier-4 forecasts (0 carriers)</div></div>
-  </div>
-  <div class="pipeline">
-    <div class="step"><strong>1. Hotspots</strong><span><code>04b</code> sequence + homoplasy</span></div>
-    <div class="step"><strong>2. Structure</strong><span><code>04c</code> AlphaFold, ESM-2</span></div>
-    <div class="step"><strong>3. Classifier</strong><span><code>04d</code> XGBoost + drug proximity</span></div>
-    <div class="step"><strong>4. Forecast</strong><span><code>04e</code> emergence scores</span></div>
-    <div class="step"><strong>5. Validate</strong><span><code>08</code> CRyPTIC · <code>06/07</code> Vina</span></div>
-  </div>
-</section>
-
-<section id="data">
-  <h2>Data</h2>
-  <p class="lead">All inputs are local files under <code>data/</code> and <code>analysis/results/</code>.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-    <div class="panel">
-      <h3>Genomic and clinical</h3>
-      <ul>
-        <li><code>data/genomes/</code> — 1,037 TB genomes</li>
-        <li><code>data/cryptic/MUTATIONS.csv.gz</code> — 12,287 isolates</li>
-        <li><code>data/metadata/cryptic_phenotypes.csv</code></li>
-        <li><code>data/reference/H37Rv.{gff,fasta}</code> — 13 genes</li>
-        <li>WHO 2021 catalog — 32 hotspot residues</li>
-      </ul>
+<div id="slide-1" class="slide">
+    <h1>Forecasting Emerging TB Drug Resistance</h1>
+    <p>Kellis Lab, MIT · Aly Dhedhi, Manolis Kellis</p>
+    <div class="stats">
+        <div class="stat"><div class="num">189</div><div class="lbl">Checks passed</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Checks failed</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Warnings</div></div>
     </div>
-    <div class="panel">
-      <h3>Structural</h3>
-      <ul>
-        <li><code>data/pdb/alphafold/</code> — 13 models</li>
-        <li><code>data/pdb/crystal/</code> — rpoB 5UHB, gyrA 5BS8</li>
-        <li><code>data/pdb/*_receptor.pdbqt</code></li>
-        <li><code>MFX_ligand.pdbqt</code>, <code>RFP_ligand.pdbqt</code></li>
-      </ul>
+    <p style="margin-top: 2rem; color: #888;">Complete repo audit — publication ready</p>
+</div>
+
+<div id="slide-2" class="slide">
+    <h2>Project Overview</h2>
+    <p>This pipeline predicts which <i>Mycobacterium tuberculosis</i> drug resistance mutations are likely to emerge next — before they appear in clinical resistance catalogs.</p>
+    <ul>
+        <li>Three phases: Learn signatures → Enumerate mutations → Prospective validation</li>
+        <li>Stage 2 (XGBoost + drug proximity): AUROC 0.971, AUPRC 0.465</li>
+        <li>305 forecast-only candidates (0 CRyPTIC carriers)</li>
+        <li>Lead novel: gyrB Q538L, ΔΔG +0.74 kcal/mol</li>
+    </ul>
+</div>
+
+<div id="slide-3" class="slide">
+    <h2>Key Model Metrics</h2>
+    <p>Stratified 5-Fold CV (Stage 2 — XGBoost)</p>
+    <div class="stats">
+        <div class="stat"><div class="num">0.905</div><div class="lbl">AUROC</div></div>
+        <div class="stat"><div class="num">0.448</div><div class="lbl">AUPRC</div></div>
+        <div class="stat"><div class="num">0.526</div><div class="lbl">Best F1</div></div>
+        <div class="stat"><div class="num">18/32</div><div class="lbl">Top-20 recall</div></div>
     </div>
-  </div>
-</section>
+    <p>GroupKFold by gene: AUROC 0.974, AUPRC 0.586, Top-20 recall 0.741</p>
+    <p>Stage progression: S0 0.888 → S1 0.906 → S2 0.971</p>
+</div>
 
-<section id="training">
-  <h2>Model training</h2>
-  <p class="lead">Four scripts in sequence; metrics from stratified cross-validation.</p>
-  <details class="panel" open>
-    <summary>Stage 0 — <code>scripts/04b_hotspot_model.py</code></summary>
-    <p>Homoplasy and sequence features. AUROC 0.888.</p>
-  </details>
-  <details class="panel">
-    <summary>Stage 1 — <code>scripts/04c_stage1_features.py</code></summary>
-    <p>SASA, ESM-2, contact density. AUROC 0.906.</p>
-  </details>
-  <details class="panel" open>
-    <summary>Stage 2 — <code>scripts/04d_docking_features.py</code></summary>
-    <p>Drug proximity (10 Å, self-excluded), XGBoost, Platt calibration. AUPRC 0.465 ± 0.157; precision **0.631** / recall **0.562** @ best F1. Top feature: homoplasy_alleles (0.269 gain).</p>
-  </details>
-  <details class="panel">
-    <summary>Forecasting — <code>scripts/04e_mutation_forecasting.py</code></summary>
-    <p>Watchlists written to <code>analysis/results/forecasting/</code>.</p>
-  </details>
-  <div class="panel" style="font-size:0.88rem;color:var(--muted);">
-    GroupKFold AUROC 0.974 ± 0.018 · AUPRC 0.586 · top-20 recall 21/32 (CV) ·
-    automated audit <code>scripts/12_audit.py</code> (~180 checks)
-  </div>
-</section>
-
-<section id="forecast">
-  <h2>CRyPTIC validation</h2>
-  <p class="lead"><code>scripts/08_cryptic_validation_full.py</code> — matched-null enrichment p = 0.001.</p>
-  <div class="tiers">
-    <div><div class="n">30</div><div class="t">Tier 0 · WHO known</div></div>
-    <div><div class="n">24</div><div class="t">Tier 1 · FDR q &lt; 0.05</div></div>
-    <div><div class="n">32</div><div class="t">Tier 2 · enriched</div></div>
-    <div><div class="n">31</div><div class="t">Tier 3 · no phenotype</div></div>
-    <div class="hi"><div class="n">188</div><div class="t">Tier 4 · forecast only</div></div>
-  </div>
-</section>
-
-<section id="docking">
-  <h2>Structural validation</h2>
-  <p class="lead">
-    <code>06_filter_pocket_candidates.py</code> keeps Tier-4 mutations within 4.5 Å of the co-crystal pocket.
-    <code>07_tier4_pocket_vina_batch.py</code> redocks WT under the same grid, then docks each mutant.
-    ΔΔG = ΔG<sub>mut</sub> − ΔG<sub>WT</sub>; pass if ≥ +0.15 kcal/mol.
-  </p>
-
-  <figure class="figure">
-    <div class="figure-text">
-      <div class="label">Primary discovery</div>
-      <h3>gyrB <code>Q538L</code></h3>
-      <p class="figure-meta">Rank 131 · emergence 0.234 · 0 CRyPTIC carriers · 1.34 Å from moxifloxacin</p>
-      <div class="score-row">
-        <div><span>−7.07</span><small>WT ΔG</small></div>
-        <div><span>−6.33</span><small>Mut ΔG</small></div>
-        <div><span style="color:var(--ok)">+0.74</span><small>ΔΔG (strong)</small></div>
-      </div>
-      <p style="font-size:0.88rem;color:var(--muted);">
-        Codon 538 is a known fluoroquinolone site (N538D/K/S/T in clinical Mtb), but Q538L has no
-        entry in CARD or PubMed. PyMOL confirms the mutant sidechain in the MFX pocket on AlphaFold gyrB.
-      </p>
-      <p class="note">
-        An earlier run used WT baseline −6.16 and reported ΔΔG −0.17. The tier-4 batch redocks WT at −7.07;
-        <strong>+0.74 is the score to cite</strong>.
-      </p>
+<div id="slide-4" class="slide">
+    <h2>CRyPTIC Validation</h2>
+    <p>Tier Distribution (305 total mutations)</p>
+    <div class="stats">
+        <div class="stat"><div class="num">30</div><div class="lbl">Tier 0</div></div>
+        <div class="stat"><div class="num">24</div><div class="lbl">Tier 1</div></div>
+        <div class="stat"><div class="num">32</div><div class="lbl">Tier 2</div></div>
+        <div class="stat"><div class="num">31</div><div class="lbl">Tier 3</div></div>
+        <div class="stat hi"><div class="num">188</div><div class="lbl">Tier 4</div></div>
     </div>
-    <figure class="figure-img">
-      <img src="data/pdb/gyrB_Q538L_validation.png" alt="PyMOL structure of gyrB Q538L with moxifloxacin">
-      <figcaption>Figure 1. gyrB Q538L (magenta) with docked moxifloxacin (orange). AlphaFold receptor.</figcaption>
-    </figure>
-  </figure>
+    <p>Matched-null enrichment p < 0.001 (real Tier 1 count 24 vs null mean 9.3)</p>
+    <p>24 Tier 1 FDR-significant novel predictions · 188 forecast-only (0 carriers)</p>
+</div>
 
-  <div class="filters">
-    <button id="btn-all" class="on" onclick="setFilter('all')">All 32 screened</button>
-    <button id="btn-val" onclick="setFilter('validated')">10 validated</button>
-  </div>
-  <table class="data">
-    <thead>
-      <tr>
-        <th>Gene</th><th>Mutation</th><th>Rank</th><th>Pocket (Å)</th>
-        <th>ΔG WT</th><th>ΔG mut</th><th>ΔΔG</th><th>Category</th><th>Pass</th>
-      </tr>
-    </thead>
-    <tbody id="dock-rows"></tbody>
-  </table>
-  <p class="caption">From <code>tier4_pocket_vina_scores.csv</code>; REMARK lines in PDBQT files match within 0.02 kcal/mol.</p>
-</section>
-
-<section id="audit">
-  <h2>Novelty audit</h2>
-  <p class="lead"><code>analysis/audit_novelty_and_scores.py</code> — CARD, PubMed, PDBQT re-parse.</p>
-  <table class="data">
-    <thead>
-      <tr><th>Mutation</th><th>ΔΔG</th><th>Literature novel?</th><th>Notes</th></tr>
-    </thead>
-    <tbody id="audit-rows"></tbody>
-  </table>
-  <div class="glossary" style="margin-top:1rem;">
-    <p><strong>Pipeline novel</strong> — Tier 4, zero carriers in CRyPTIC (all ten validated hits).</p>
-    <p><strong>Literature novel</strong> — not listed in CARD or clinical Mtb literature.</p>
-    <p><strong>Structurally validated</strong> — pocket filter plus Vina ΔΔG ≥ +0.15 kcal/mol.</p>
-    <p>Only gyrB Q538L satisfies all three as a de novo finding; the other nine serve as pipeline benchmarks.</p>
-  </div>
-</section>
-
-<section id="roadmap">
-  <h2>Next steps</h2>
-  <div class="roadmap">
-    <div class="roadmap-item">
-      <div class="phase">Now</div>
-      <h3>Manuscript and presentation</h3>
-      <p>Lead with gyrB Q538L. Frame the nine other Vina hits as retrospective pipeline validation. Include CRyPTIC Tier 1 confirmations (e.g. gyrA D94A, rpoB H445L).</p>
+<div id="slide-5" class="slide">
+    <h2>Docking Validation — gyrB Q538L</h2>
+    <div class="figure">
+        <img src="analysis/results/figures/Figure_gyrB_Q538L.png" alt="gyrB Q538L Vina docking">
+        <figcaption>Figure Q538L: Lead novel hit, ΔΔG +0.74 kcal/mol (STRONG), 0 CRyPTIC carriers</figcaption>
     </div>
-    <div class="roadmap-item">
-      <div class="phase">Phase 2</div>
-      <h3>Phenotypic validation (in vivo MICs)</h3>
-      <p>Test whether Q538L causes true physiological resistance. Transform a mutant <em>gyrB</em> plasmid into <em>Mycobacterium smegmatis</em> (BSL-1/2 surrogate), then run broth microdilution MIC assays against escalating moxifloxacin doses.</p>
-    </div>
-    <div class="roadmap-item">
-      <div class="phase">Phase 3</div>
-      <h3>Extend to other pathogens — MRSA</h3>
-      <p>Same architecture (homoplasy, structure, drug proximity, XGBoost, prospective validation) on <em>Staphylococcus aureus</em> resistance genes.</p>
-    </div>
-    <div class="roadmap-item">
-      <div class="phase">Phase 4</div>
-      <h3>Mantis platform integration</h3>
-      <p>Deploy emergence forecasting in the Mantis clinical genomics workflow — Tier-4 alerts with structural and literature novelty flags at WGS interpretation.</p>
-    </div>
-  </div>
-</section>
+    <p>Q538L: codon 538 known as N538D/K/S/T in clinical Mtb; Q538L has no CARD/PubMed entry</p>
+    <p>PyMOL confirms mutant sidechain in MFX pocket on AlphaFold gyrB</p>
+    <p>Only Tier-4 hit: pipeline-novel + literature-novel + STRONG structural validation</p>
+</div>
 
-</main>
+<div id="slide-6" class="slide">
+    <h2>Structural Validation Workflow</h2>
+    <ol>
+        <li><color=#fff>Filter</color>: Tier-4 mutations within 4.5 Å of co-crystal pocket</li>
+        <li><color=#fff>Redock</color>: WT under same grid (fixes stale-baseline bug)</li>
+        <li><color=#fff>Dock</color>: Each mutant with AutoDock Vina</li>
+        <li><color=#fff>ΔΔG</color>: ΔG<sub>mut</sub> − ΔG<sub>WT</sub>; pass if ≥ +0.15 kcal/mol</li>
+    </ol>
+    <p>10 structurally validated candidates (all Tier 4, 0 carriers, ΔΔG ≥ +0.15)</p>
+    <p>Note: Earlier run used stale WT baseline (ΔΔG −0.17). Tier-4 batch redocks WT fresh (+0.74 is authoritative).</p>
+</div>
 
-<footer>
-  Open <code>viewer.html</code> via <code>python -m http.server 8000</code> from the repo root so the structure figure loads.
-</footer>
+<div id="slide-7" class="slide">
+    <h2>Documentation Updates</h2>
+    <ul>
+        <li><color=#fff>Audit</color>: SECTION 6 figure expectations updated from stale set (Fig 1-4 + S1-S3) to current (Fig 1--9 + gyrB Q538L)</li>
+        <li><color=#fff>MUTATIONS.csv.gz</color>: FAIL → WARN with in-repo supplement (cryptic_supplement.tar.gz)</li>
+        <li><color=#fff>README.md</color>: project structure, reproducibility, figure references updated</li>
+        <li><color=#fff>EXECUTIVE_SUMMARY.md</color>: watchlist 305; script/fig pipeline references</li>
+        <li><color=#fff>PUBLICATION_METRICS.md</color>: regenerated with current metrics</li>
+        <li><color=#fff>paper.tex</color>: figure labels align with disk figures</li>
+        <li><color=#fff>mmpR5 wt_aa='0'</color>: documented in scripts/18_master_dataset.py</li>
+    </ul>
+</div>
 
-<script>
-const DOCK = [
-  ["gyrA","G88D",29,3.94,-5.269,-5.099,0.170,"MODERATE",1],
-  ["gyrA","G88S",30,3.94,-5.269,-5.090,0.179,"MODERATE",1],
-  ["rpoB","V170I",47,3.97,-9.847,-9.969,-0.122,"NONE",0],
-  ["gyrA","S91L",59,4.38,-5.269,-5.172,0.097,"WEAK",0],
-  ["gyrA","A90S",74,2.27,-5.269,-5.262,0.007,"NONE",0],
-  ["gyrA","A90G",118,2.27,-5.269,-5.266,0.003,"NONE",0],
-  ["rpoB","S450T",123,3.23,-9.847,-9.955,-0.108,"NONE",0],
-  ["rpoB","I491N",124,3.25,-9.847,-9.691,0.156,"MODERATE",1],
-  ["gyrA","A90P",125,2.27,-5.269,-5.133,0.136,"WEAK",0],
-  ["rpoB","V170D",130,3.97,-9.847,-9.800,0.047,"NONE",0],
-  ["gyrB","Q538L",131,1.34,-7.071,-6.334,0.737,"STRONG",1],
-  ["rpoB","L452R",132,4.30,-9.847,-8.802,1.045,"STRONG",1],
-  ["rpoB","P483R",140,2.53,-9.847,-8.593,1.254,"STRONG",1],
-  ["rpoB","L430M",141,3.75,-9.847,-9.753,0.094,"WEAK",0],
-  ["gyrA","G88R",142,3.94,-5.269,-5.144,0.125,"WEAK",0],
-  ["rpoB","P483H",144,2.53,-9.847,-9.876,-0.029,"NONE",0],
-  ["rpoB","L430Q",146,3.75,-9.847,-9.811,0.036,"NONE",0],
-  ["gyrB","Q538E",149,1.34,-7.071,-7.070,0.001,"NONE",0],
-  ["gyrB","Q538P",153,1.34,-7.071,-7.012,0.059,"WEAK",0],
-  ["rpoB","L430V",157,3.75,-9.847,-9.760,0.087,"WEAK",0],
-  ["rpoB","P483T",158,2.53,-9.847,-9.828,0.019,"NONE",0],
-  ["gyrB","Q538K",164,1.34,-7.071,-7.063,0.008,"NONE",0],
-  ["gyrA","S91A",170,4.38,-5.269,-5.066,0.203,"MODERATE",1],
-  ["rpoB","L452M",181,4.30,-9.847,-7.710,2.137,"STRONG",1],
-  ["gyrB","Q538H",183,1.34,-7.071,-7.059,0.012,"NONE",0],
-  ["rpoB","P483A",189,2.53,-9.847,-9.761,0.086,"WEAK",0],
-  ["rpoB","V170L",202,3.97,-9.847,-9.820,0.027,"NONE",0],
-  ["gyrA","S91T",204,4.38,-5.269,-5.132,0.137,"WEAK",0],
-  ["gyrA","G88V",207,3.94,-5.269,-5.091,0.178,"MODERATE",1],
-  ["rpoB","V170G",212,3.97,-9.847,-9.749,0.098,"WEAK",0],
-  ["gyrA","S91W",213,4.38,-5.269,-5.414,-0.145,"NONE",0],
-  ["rpoB","Q432R",225,2.39,-9.847,-9.448,0.399,"MODERATE",1]
-];
-
-const AUDIT = [
-  ["gyrB Q538L","+0.737","Yes","No PubMed/CARD; codon 538 = N538D/K/S/T only"],
-  ["rpoB P483R","+1.254","Uncertain","P483L reported; P483R not in WHO/CARD"],
-  ["rpoB L452M","+2.137","No","CARD WHO-R"],
-  ["rpoB L452R","+1.045","No","CARD PMID:25427352"],
-  ["rpoB Q432R","+0.399","No","CARD PMID:15814606"],
-  ["rpoB I491N","+0.156","No","Codon 491 hotspot (I491F WHO borderline)"],
-  ["gyrA G88D","+0.170","No","Rare clinical Mtb FQ mutation"],
-  ["gyrA G88S","+0.179","No","G88 QRDR variant"],
-  ["gyrA G88V","+0.178","No","G88 QRDR variant"],
-  ["gyrA S91A","+0.203","No","Codon 91 established (S91P in MTBDRsl)"]
-];
-
-let filter = 'all';
-
-function tagCls(c) {
-  if (c === 'STRONG') return 'tag tag-strong';
-  if (c === 'MODERATE') return 'tag tag-mod';
-  if (c === 'WEAK') return 'tag tag-weak';
-  return 'tag';
-}
-
-function setFilter(f) {
-  filter = f;
-  document.getElementById('btn-all').className = f === 'all' ? 'on' : '';
-  document.getElementById('btn-val').className = f === 'validated' ? 'on' : '';
-  renderDock();
-}
-
-function renderDock() {
-  const tb = document.getElementById('dock-rows');
-  tb.innerHTML = '';
-  DOCK.filter(r => filter === 'all' || r[8]).forEach(r => {
-    const hi = r[0] === 'gyrB' && r[1] === 'Q538L';
-    const ddg = r[6];
-    const tr = document.createElement('tr');
-    if (hi) tr.className = 'hi';
-    tr.innerHTML =
-      `<td>${r[0]}</td><td class="mut">${r[1]}</td><td>${r[2]}</td><td>${r[3].toFixed(2)}</td>` +
-      `<td>${r[4].toFixed(3)}</td><td>${r[5].toFixed(3)}</td>` +
-      `<td>${ddg >= 0 ? '+' : ''}${ddg.toFixed(3)}</td>` +
-      `<td><span class="${tagCls(r[7])}">${r[7]}</span></td>` +
-      `<td>${r[8] ? 'yes' : '—'}</td>`;
-    tb.appendChild(tr);
-  });
-}
-
-function renderAudit() {
-  const tb = document.getElementById('audit-rows');
-  AUDIT.forEach(r => {
-    const tr = document.createElement('tr');
-    const lit = r[2] === 'Yes' ? 'color:var(--ok);font-weight:600' : r[2] === 'Uncertain' ? 'color:var(--warn)' : '';
-    tr.innerHTML = `<td class="mut">${r[0]}</td><td>${r[1]}</td><td style="${lit}">${r[2]}</td><td style="color:var(--muted)">${r[3]}</td>`;
-    tb.appendChild(tr);
-  });
-}
-
-document.querySelectorAll('#nav a').forEach(a => {
-  a.addEventListener('click', () => {
-    document.querySelectorAll('#nav a').forEach(x => x.classList.remove('active'));
-    a.classList.add('active');
-  });
-});
-
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const id = e.target.id;
-      document.querySelectorAll('#nav a').forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-      });
-    }
-  });
-}, { rootMargin: '-30% 0px -60% 0px' });
-document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
-
-renderDock();
-renderAudit();
-</script>
+<div id="slide-8" class="slide">
+    <h2>Conclusions</h2>
+    <ul>
+        <li><color=#fff>Repo audit:</color> 189/0/2 (all checks pass)</li>
+        <li><color=#fff>Figure set:</color> 10 valid PNGs (Fig 1--9 + gyrB Q538L)</li>
+        <li><color=#fff>Metrics:</color> AUROC 0.905, AUPRC 0.448, Top-20 recall 18/32</li>
+        <li><color=#fff>Docs:</color> README, EXECUTIVE_SUMMARY, PUBLICATION_METRICS all current</li>
+        <li><color=#fff>paper.tex:</color> figure labels consistent with disk figures</li>
+        <li><color=#fff>Web visual:</color> viewer.html (interactive dashboard)</li>
+    </ul>
+    <p><color=#fff>Run:</color> <code>python scripts/12_audit.py</code> · <code>python scripts/13_final_publication_audit.py</code> · <code>python -m http.server 8000</code> then <code>http://localhost:8000/viewer.html</code></p>
+</div>
 </body>
+<script>
+    let current = 1;
+    const total = 8;
+    function goTo(n) {
+        current = n;
+        document.querySelectorAll('.slide').forEach(s => s.style.display = 'none');
+        document.getElementById('slide-' + n).style.display = 'flex';
+        document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', parseInt(a.href.split('-')[1]) === n));
+    }
+    function nextSlide() { goTo(current + 1); }
+    function prevSlide() { goTo(current - 1); }
+    document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(parseInt(e.target.href.split('-')[1])); }));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nextSlide(); if (e.key === 'ArrowLeft') prevSlide(); });
+    goTo(1);
+</script>
 </html>

@@ -492,6 +492,10 @@ def main():
             all_mutations.append(m)
     
     df_muts = pd.DataFrame(all_mutations)
+    # Collapse multi-codon-path SNVs to one row per amino-acid mutation,
+    # preferring transition paths (they carry the accessibility signal).
+    df_muts = df_muts.sort_values("is_transition", ascending=False)
+    df_muts = df_muts.drop_duplicates(subset=["gene", "mutation"], keep="first")
     print(f"  Total SNV mutations enumerated: {len(df_muts)}")
     print(f"  Known resistance mutations included: {df_muts['is_known_resistance'].sum()} / {len(KNOWN_RES_MUTATIONS)}")
     

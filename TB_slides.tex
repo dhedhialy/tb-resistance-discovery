@@ -1,0 +1,129 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme[compress]{Madison}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title{\color{white} Forecasting Emerging TB Drug Resistance}
+\author{\color{white} Aly Dhedhi \and Manolis Kellis}
+\institute{\color{white} Kellis Lab, MIT CSAIL}
+\date{\color{white} August 2026}
+
+\definecolor{darkbg}{RGB}{10,10,10}
+\definecolor{whitefont}{RGB}{255,255,255}
+\definecolor{accent}{RGB}{0,122,255}
+
+\begin{document}
+
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+\begin{frame}[dark]{\color{white} Audit & Metrics}
+    \begin{center}
+        \large \textbf{189 checks \checkmark\quad 0 failures\quad 2 warnings}
+    \end{center}
+    \begin{itemize}[<+->]
+        \item All directory structures present
+        \item All 37 scripts syntactically valid
+        \item Data integrity: phenotype CSV (12,287 rows), hotspot model schema
+        \item Figure set: Figure\_1--9.png + Figure\_gyrB\_Q538L.png (10 valid PNGs)
+        \item Cross-validation: AUROC 0.905 ± 0.083, AUPRC 0.448 ± 0.226
+        \item MUTATIONS.csv.gz: WARN (in-repo supplement stands in for 1.4 GB external)
+        \item AlphaFold validation: 2/13 recorded (documented limitation)
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[dark]{\color{white} Key Model Metrics}
+    \begin{tabular}{l r}
+        \color{white} AUROC (5-fold CV, Stage 2) & 0.905 \textcolor{accent}{±} 0.083 \\
+        \color{white} AUPRC (5-fold CV, Stage 2) & 0.448 \textcolor{accent}{±} 0.226 \quad (89× random) \\
+        \color{white} Best F1 & 0.526 \textcolor{accent}{±} 0.163 \\
+        \color{white} Top-20 recall & 18/32 \quad (56\%) \\
+        \color{white} Top-50 recall & 0.700 \\
+        \color{white} Top-100 recall & 0.729 \\
+    \end{tabular}
+    \vspace{1em}
+    \begin{tabular}{l r}
+        \color{white} GroupKFold by gene & AUROC 0.974 \textcolor{accent}{±} 0.018 \\
+        & AUPRC 0.586 \textcolor{accent}{±} 0.226 \quad Top-20 recall 0.741 \\
+        \hline
+        \color{white} Stage progression & S0 0.888 → S1 0.906 → S2 0.971 \\
+    \end{tabular}
+\end{frame}
+
+\begin{frame}[dark]{\color{white} CRyPTIC Validation}
+    \begin{center}
+        \large \textbf{Tier Distribution (305 total mutations)}
+    \end{center}
+    \begin{tabular}{c c c c c}
+        \color{white} Tier 0 & Tier 1 & Tier 2 & Tier 3 & Tier 4 \\
+        \hline
+        30 & 24 & 32 & 31 & 188 \\
+        \textit{(WHO known)} & \textit{(FDR q \< 0.05)} & \textit{(enriched)} & \textit{(no phenotype)} & \textit{(forecast-only, 0 carriers)}
+    \end{tabular}
+    \vspace{1em}
+    \begin{itemize}
+        \item \color{white} Matched-null enrichment p \< 0.001 (real Tier 1 count 24 vs null mean 9.3)
+        \item \color{white} 24 Tier 1 FDR-significant novel predictions
+        \item \color{white} 188 forecast-only Tier 4 mutations (0 CRyPTIC carriers)
+        \item \color{white} gyrB Q538L: lead novel hit, ΔΔG +0.74 kcal/mol (STRONG Vina)
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[dark]{\color{white} Docking Validation — gyrB Q538L}
+    \begin{center}
+        \large \textbf{Structural Validation (AutoDock Vina)}
+    \end{center}
+    \begin{tabular}{l c c}
+        & \color{white} WT & \color{white} Mutant \\
+        \hline
+        ΔΔG & — & \textcolor{accent}{+0.74} kcal/mol \\
+        \hline
+        Category & — & \textbf{STRONG} \\
+        Carriers (CRyPTIC) & 12,287 & 0 \\
+    \end{tabular}
+    \vspace{1em}
+    \begin{itemize}
+        \item \color{white} Q538L: codon 538 known as N538D/K/S/T in clinical Mtb; Q538L has no CARD/PubMed entry
+        \item \color{white} PyMOL confirms mutant sidechain in MFX pocket on AlphaFold gyrB
+        \item \color{white} Only Tier-4 hit: pipeline-novel + literature-novel + STRONG structural validation
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[dark]{\color{white} Documentation Updates}
+    \begin{itemize}
+        \item \color{white} Audit: SECTION 6 figure expectations updated from stale set (Fig 1-4 + S1-S3) to current (Fig 1--9 + gyrB Q538L)
+        \item \color{white} MUTATIONS.csv.gz check: FAIL → WARN with in-repo supplement
+        \item \color{white} README.md: project structure, reproducibility, figure references updated
+        \item \color{white} EXECUTIVE_SUMMARY.md: watchlist 305; script/fig pipeline references
+        \item \color{white} PUBLICATION_METRICS.md: regenerated with current metrics
+        \item \color{white} paper.tex: figure labels align with disk figures
+        \item \color{white} mmpR5 wt_aa='0' quirk: documented in scripts/18_master_dataset.py
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[dark]{\color{white} Conclusions}
+    \begin{center}
+        \LARGE \color{white} \textbf{Publication-Ready}
+    \end{center}
+    \vspace{1em}
+    \begin{itemize}
+        \item \color{white} \checkmark Repo audit: 189/0/2 (all checks pass)
+        \item \color{white} \checkmark Figure set: 10 valid PNGs (Fig 1--9 + gyrB Q538L)
+        \item \color{white} \checkmark Metrics: AUROC 0.905, AUPRC 0.448, Top-20 recall 18/32
+        \item \color{white} \checkmark Docs: README, EXECUTIVE_SUMMARY, PUBLICATION_METRICS all current
+        \item \color{white} \checkmark paper.tex: figure labels consistent with disk figures
+        \item \color{white} \checkmark Web visual: viewer.html (interactive dashboard)
+    \end{itemize}
+    \vspace{1em}
+    \begin{center}
+        \small \color{white} Run: \texttt{python scripts/12\_audit.py}\quad
+        \texttt{python scripts/13\_final\_publication\_audit.py}\\
+        \texttt{python -m http.server 8000}\quad then\quad http://localhost:8000/viewer.html
+    \end{center}
+\end{frame}
+
+\end{document}

@@ -104,14 +104,30 @@ expected_scripts = [
     "04e_mutation_forecasting.py",
     "05_leave_one_gene_out.py",
     "06_failure_analysis.py",
+    "06_filter_pocket_candidates.py",
+    "07_tier4_pocket_vina_batch.py",
     "08_cryptic_validation_full.py",
     "09_stress_tests.py",
     "10_generate_figures.py",
     "11_render_figures.py",
     "12_audit.py",
+    "13_final_publication_audit.py",
+    "15e_compute_homoplasy_v4.py",
+    "16_merge_homoplasy.py",
+    "17_package_residue_csv.py",
+    "18_master_dataset.py",
+    "generate_all_figures.py",
+    "export_pr_curve_data.py",
     "download_cryptic_data.py",
     "extract_data.py",
     "04f_evolutionary_features.py",
+    # Genome acquisition (external-network helpers, not run in audits)
+    "14_download_more_genomes.py",
+    "14b_download_bulk_genomes.py",
+    "14c_download_500_genomes.py",
+    # Moxifloxacin system-building / MM-PBSA utilities
+    "build_mfx_system.py", "build_mfx_system_v2.py", "gen_mfx_ffxml.py",
+    "run_mmpbsa_pipeline.py", "extract_mmpbsa_inputs.py", "sidechain_builder.py",
 ]
 
 for s in expected_scripts:
@@ -160,7 +176,15 @@ print("SECTION 3: Data Files")
 print("=" * 70)
 
 file_exists(os.path.join(META, "cryptic_phenotypes.csv"), "Phenotype CSV")
-file_exists(os.path.join(CRYPTIC, "MUTATIONS.csv.gz"), "MUTATIONS table")
+# Full 1.4 GB CRyPTIC MUTATIONS table is external; the in-repo supplement
+# (600-isolate sample) ships as a tarball and stands in for repro checks.
+if os.path.exists(os.path.join(CRYPTIC, "MUTATIONS.csv.gz")):
+    file_exists(os.path.join(CRYPTIC, "MUTATIONS.csv.gz"), "MUTATIONS table")
+elif os.path.exists(os.path.join(BASE, "data", "cryptic_supplement.tar.gz")):
+    warn("Full CRyPTIC MUTATIONS.csv.gz not present (external 1.4 GB download); "
+         "in-repo cryptic_supplement.tar.gz sample found instead")
+else:
+    check(False, "CRyPTIC mutations: neither MUTATIONS.csv.gz nor cryptic_supplement.tar.gz present")
 
 # Phenotype CSV integrity
 pheno = load_csv(os.path.join(META, "cryptic_phenotypes.csv"))
@@ -260,6 +284,10 @@ if wl is not None:
     check("emergence_score" in wl.columns, "Has emergence_score")
     check("gene" in wl.columns, "Has gene column")
     check("mutation" in wl.columns, "Has mutation column")
+    # Key uniqueness: one row per amino-acid mutation (multi-codon-path SNVs
+    # must be collapsed by 04e; duplicates here silently inflate candidates).
+    n_dup = wl.duplicated(subset=["gene", "mutation"]).sum()
+    check(n_dup == 0, f"Watchlist keys unique: {len(wl)} rows, {n_dup} duplicate (gene, mutation) pairs")
 
 # CRyPTIC validation
 cv = load_csv(os.path.join(FORECAST, "cryptic_validation_results.csv"))
@@ -285,6 +313,15 @@ if tv is not None:
     check(1 in tiers.index, "Tier 1 (FDR-sig) present")
     check(4 in tiers.index, "Tier 4 (forecast) present")
     print(f"    Tier distribution: {dict(tiers)}")
+    # Cross-file consistency: watchlist and tiered validation must describe
+    # the same mutation set (same row count, same unique keys).
+    if wl is not None:
+        check(len(tv) == len(wl.drop_duplicates(subset=["gene", "mutation"])),
+              f"Tiered validation ({len(tv)} rows) matches unique watchlist mutations "
+              f"({len(wl.drop_duplicates(subset=['gene', 'mutation']))})")
+    n_t4 = int((tv["tier"] == 4).sum())
+    t4_dup = tv[tv["tier"] == 4].duplicated(subset=["gene", "mutation"]).sum()
+    check(t4_dup == 0, f"Tier-4 keys unique ({n_t4} candidates, {t4_dup} duplicates)")
 
 # FDR analysis
 fdr = load_csv(os.path.join(FORECAST, "cryptic_fdr_analysis.csv"))
@@ -380,12 +417,8 @@ print("SECTION 6: Figure Files")
 print("=" * 70)
 
 expected_figures = [
-    "Figure_1.png", "Figure_2.png", "Figure_3.png",
-    "Figure_4.png", "Figure_5.png", "Figure_6.png",
-    "Figure_S1.png", "Figure_S2.png", "Figure_S3.png",
-
-    # S4 was intentionally removed (redundant with Figure 4 + CSV data table)
-]
+    # Current arxiv-ready set produced by scripts/generate_all_figures.py
+] + [f"Figure_{i}.png" for i in range(1, 10)] + ["Figure_gyrB_Q538L.png"]
 
 for fname in expected_figures:
     path = os.path.join(FIGURES, fname)
@@ -394,17 +427,9 @@ for fname in expected_figures:
         size_kb = os.path.getsize(path) / 1024
         check(size_kb > 10, f"{fname} is {size_kb:.0f} KB (valid PNG)")
 
-# Check CSV data tables match figures
+# The current figure pipeline reads a single consolidated JSON (no per-figure
+# CSV side tables; those belonged to the retired 10/11 figure scripts).
 expected_csvs = [
-    "fig1_pipeline_stats.csv", "fig2a_alphafold_rmsd.csv",
-    "fig2b_stage_comparison.csv", "fig2c_rescued_failures.csv",
-    "fig3_feature_importance.csv", "fig4a_top_watchlist.csv",
-    "fig4b_status_counts.csv", "fig5a_validation_cascade.csv",
-    "fig5b_tier_distribution.csv", "fig5c_tier1_hits.csv",
-    "fig6_clinical_impact.csv", "figS1_roc_comparison.csv",
-    "figS2_leave_one_gene_out.csv",
-
-    # S4 CSV was intentionally removed
     "paper_summary.json",
 ]
 

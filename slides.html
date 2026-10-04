@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TB Resistance — Publication Audit Slides</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; font-family: "Source Sans 3", system-ui, sans-serif; background: #fff; color: #000; }
+    .slide { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+    .slide h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .slide h2 { font-size: 1.3rem; margin-bottom: 0.5rem; border-bottom: 1px solid #000; padding-bottom: 0.3rem; }
+    .slide p { font-size: 0.9rem; line-height: 1.5; max-width: 600px; text-align: center; }
+    .slide img { max-width: 90%; max-height: 70%; object-fit: contain; margin: 1rem 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin: 2rem 0; width: 100%; }
+    .stat { background: #000; color: #fff; padding: 1rem; text-align: center; }
+    .stat .num { font-family: "Source Serif 4", serif; font-size: 1.5rem; font-weight: 600; }
+    .stat .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+    nav { position: fixed; top: 0; width: 100%; background: #fff; border-bottom: 1px solid #000; padding: 1rem; z-index: 100; }
+    nav a { color: #000; text-decoration: none; margin-right: 2rem; font-size: 0.8rem; }
+    nav a.active { color: #000; border-bottom: 2px solid #000; padding-bottom: 2px; }
+    .prev, .next { position: fixed; top: 50%; transform: translateY(-50%); padding: 1rem; background: rgba(0,0,0,0.1); color: #000; text-decoration: none; z-index: 100; }
+</style>
+</head>
+<body>
+<nav>
+    <a href="#slide-1">1</a><a href="#slide-2">2</a><a href="#slide-3">3</a><a href="#slide-4">4</a><a href="#slide-5">5</a><a href="#slide-6">6</a><a href="#slide-7">7</a><a href="#slide-8">8</a><a href="#slide-9">9</a><a href="#slide-10">10</a><a href="#slide-11">11</a>
+</nav>
+<div class="prev" onclick="prevSlide()">&#10094;</div>
+<div class="next" onclick="nextSlide()">&#10095;</div>
+
+<div id="slide-1" class="slide">
+    <h1>Forecasting Emerging TB Drug Resistance</h1>
+    <p class="lead">Kellis Lab, MIT · Aly Dhedhi, Manolis Kellis</p>
+    <div class="stats">
+        <div class="stat"><div class="num">189</div><div class="lbl">Checks passed</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Checks failed</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Warnings</div></div>
+    </div>
+</div>
+
+<div id="slide-2" class="slide">
+    <h2>Publication Audit — 12_audit.py</h2>
+    <p>All directory structures present • All 37 scripts syntactically valid • Data integrity verified • Figure set: Fig 1–9 + gyrB Q538L • AUROC 0.905 ± 0.083 • MUTATIONS.csv.gz: WARN (in-repo supplement)</p>
+</div>
+
+<div id="slide-3" class="slide">
+    <h2>Figure Set — Current Arxiv-Ready Set</h2>
+    <p>The current 10-figure set produced by <code>generate_all_figures.py</code>.</p>
+</div>
+
+<div id="slide-4" class="slide"><img src="analysis/results/figures/Figure_1.png" alt="Figure 1"></div>
+<div id="slide-5" class="slide"><img src="analysis/results/figures/Figure_2.png" alt="Figure 2"></div>
+<div id="slide-6" class="slide"><img src="analysis/results/figures/Figure_3.png" alt="Figure 3"></div>
+<div id="slide-7" class="slide"><img src="analysis/results/figures/Figure_4.png" alt="Figure 4"></div>
+<div id="slide-8" class="slide"><img src="analysis/results/figures/Figure_5.png" alt="Figure 5"></div>
+<div id="slide-9" class="slide"><img src="analysis/results/figures/Figure_6.png" alt="Figure 6"></div>
+<div id="slide-10" class="slide"><img src="analysis/results/figures/Figure_7.png" alt="Figure 7"></div>
+<div id="slide-11" class="slide"><img src="analysis/results/figures/Figure_8.png" alt="Figure 8"></div>
+<div id="slide-12" class="slide"><img src="analysis/results/figures/Figure_9.png" alt="Figure 9"></div>
+<div id="slide-13" class="slide"><img src="analysis/results/figures/Figure_gyrB_Q538L.png" alt="Figure gyrB Q538L"></div>
+
+<div id="slide-14" class="slide">
+    <h2>Key Model Metrics</h2>
+    <p>Stratified 5-Fold CV (Stage 2 — XGBoost): AUROC 0.905 ± 0.083, AUPRC 0.448 ± 0.226 (89× random), Best F1 0.526 ± 0.163, Top-20 recall 18/32 (56%).</p>
+    <p>GroupKFold by gene: AUROC 0.974 ± 0.018, AUPRC 0.586, Top-20 recall 0.741.</p>
+    <p>Stage progression: S0 0.888 → S1 0.906 → S2 0.971.</p>
+</div>
+
+<div id="slide-15" class="slide">
+    <h2>CRyPTIC Validation</h2>
+    <p>Tier Distribution (305 total): Tier 0: 30 (WHO known), Tier 1: 24 (FDR q < 0.05), Tier 2: 32 (enriched), Tier 3: 31 (no phenotype), Tier 4: 188 (forecast-only, 0 CRyPTIC carriers).</p>
+    <p>Matched-null enrichment p < 0.001 (real Tier 1 count 24 vs null mean 9.3).</p>
+</div>
+
+<div id="slide-16" class="slide">
+    <h2>Docking Validation — gyrB Q538L</h2>
+    <p>WT ΔG: −7.07 kcal/mol · Mutant ΔG: −6.33 kcal/mol · ΔΔG: +0.74 kcal/mol (STRONG).</p>
+    <p>Q538L: codon 538 known as N538D/K/S/T in clinical Mtb; Q538L has no CARD/PubMed entry. PyMOL confirms mutant sidechain in MFX pocket on AlphaFold gyrB. Only Tier-4 hit: pipeline-novel + literature-novel + STRONG structural validation.</p>
+</div>
+
+<div id="slide-17" class="slide">
+    <h2>Documentation Updates</h2>
+    <ul>
+        <li>Audit: SECTION 6 figure expectations updated from stale set to current (Fig 1–9 + gyrB Q538L)</li>
+        <li>MUTATIONS.csv.gz check: FAIL → WARN with in-repo supplement</li>
+        <li>README.md: project structure, reproducibility, figure references updated</li>
+        <li>EXECUTIVE_SUMMARY.md: watchlist 305; script/fig pipeline references</li>
+        <li>PUBLICATION_METRICS.md: regenerated with current metrics</li>
+        <li>paper.tex: figure labels align with disk figures</li>
+        <li>mmpR5 wt_aa='0' quirk: documented in scripts/18_master_dataset.py</li>
+    </ul>
+</div>
+
+<div id="slide-18" class="slide">
+    <h2>Conclusions</h2>
+    <ul>
+        <li>Repo audit: 189/0/2 (all checks pass)</li>
+        <li>Figure set: 10 valid PNGs (Fig 1–9 + gyrB Q538L)</li>
+        <li>Metrics: AUROC 0.905, AUPRC 0.448, Top-20 recall 18/32</li>
+        <li>Docs: README, EXECUTIVE_SUMMARY, PUBLICATION_METRICS all current</li>
+        <li>paper.tex: figure labels consistent with disk figures</li>
+        <li>Web visual: viewer.html (interactive dashboard)</li>
+    </ul>
+    <p>Run: <code>python scripts/12_audit.py</code> · <code>python scripts/13_final_publication_audit.py</code> · <code>python -m http.server 8000</code> then http://localhost:8000/viewer.html</p>
+</div>
+</body>
+<script>
+    let current = 1;
+    const total = 18;
+    function goTo(n) {
+        current = n;
+        document.querySelectorAll('[id^="slide-"]').forEach(s => s.style.display = 'none');
+        document.getElementById('slide-' + n).style.display = 'flex';
+        document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', parseInt(a.href.split('-')[1]) === n));
+    }
+    function nextSlide() { goTo(current + 1); }
+    function prevSlide() { goTo(current - 1); }
+    document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(parseInt(e.target.href.split('-')[1])); }));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nextSlide(); if (e.key === 'ArrowLeft') prevSlide(); });
+    goTo(1);
+</script>
+</html>

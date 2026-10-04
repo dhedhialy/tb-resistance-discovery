@@ -1,7 +1,7 @@
 # Executive Summary — TB Resistance Emergence Forecasting Pipeline
 
 **Project:** Forecasting Emerging Tuberculosis Drug Resistance  
-**Authors:** Aly Dhedhi, Vinay Singamsetty, Li-Lun Ho, Manolis Kellis (Kellis Lab, MIT)  
+**Authors:** Aly Dhedhi, Manolis Kellis (Kellis Lab, MIT)  
 **Repository:** `tb-resistance-discovery`  
 **Last updated:** June 2026  
 
@@ -230,7 +230,7 @@ All 32 positives occupy ranks 1–32. Score gap between last positive (0.650) an
 
 | Metric | Value |
 |--------|-------|
-| Total watchlist mutations | ~330 |
+| Total watchlist mutations | **305** (unique amino-acid mutations; per-SNV codon paths collapsed) |
 | Tier-4 forecast-only | **188** |
 | Known resistance in top-20 | 8/33 |
 | Known resistance in top-50 | 16/33 |
@@ -304,8 +304,7 @@ ANALYSIS & FIGURES
 ├── analysis/esm2_baseline.py
 ├── analysis/validate_novel_docking.py
 ├── analysis/audit_novelty_and_scores.py
-├── 10_generate_figures.py
-├── 11_render_figures.py
+├── generate_all_figures.py      → Figure_1–9 + gyrB validation figure
 └── 12_audit.py                  → ~180 automated checks
 ```
 
@@ -458,7 +457,7 @@ Merges assembly homoplasy into master feature table.
 - Fitness cost (Grantham distance, hydrophobicity shift)
 - Evolutionary accessibility (single-nucleotide reachable from WT codon)  
 **Mechanism tags:** Direct Pocket, Cofactor Gateway, Charge Reversal, Allosteric Shield, Loss-of-Function, Other  
-**Output:** `forecasting/emergence_watchlist.csv` (~330 mutations ranked)
+**Output:** `forecasting/emergence_watchlist.csv` (305 unique amino-acid mutations, ranked)
 
 #### `scripts/04f_evolutionary_features.py` — Stage 4 (blocked)
 **Purpose:** Shannon entropy from UniProt homolog MSA per residue.  
@@ -504,13 +503,12 @@ FDR analysis (Benjamini-Hochberg), tier assignment, leakage checks.
 
 ### Figures and audit
 
-#### `scripts/10_generate_figures.py`
-Generates all paper figure data tables from result CSVs/JSONs.  
-**Output:** `analysis/results/figures/fig*.csv`, `paper_summary.json`
+#### `scripts/generate_all_figures.py`
+Generates the current arxiv-ready figure set from `paper_summary.json` + result files.  
+**Output:** `Figure_1.png` … `Figure_9.png`, `Figure_gyrB_Q538L.png`
 
-#### `scripts/11_render_figures.py`
-Renders publication PNGs with matplotlib/seaborn.  
-**Output:** `Figure_1.png` … `Figure_S3.png`
+*(Legacy `10_generate_figures.py` / `11_render_figures.py` produced the retired
+Figure_1–4 + S1–S3 set and are kept only for provenance.)*
 
 #### `scripts/12_audit.py`
 ~180 automated checks: file existence, syntax, CRyPTIC integrity, model schema, figure completeness, package availability, claim consistency, leakage controls, statistical rigor.  
@@ -557,7 +555,7 @@ Manual gyrB + MFX OpenMM system via Python API (all bonded/nonbonded forces). Fo
 | Script | Purpose |
 |--------|---------|
 | `dump_all_results.py` | Comprehensive stdout dump of all pipeline metrics |
-| `dump_watchlist.py` | Full watchlist with tier labels (330 mutations) |
+| `dump_watchlist.py` | Full watchlist with tier labels (305 mutations) |
 | `detail_results.py` | CRyPTIC validation breakdown |
 | `detail2.py` | FDR-significant novel hits with correct columns |
 | `build_tiered_map.py` | Merge watchlist + validation + FDR → `tiered_mutation_map.csv` |
@@ -734,7 +732,7 @@ Pattern: `{gene}_{MUTATION}.pdbqt` (receptor) + `{gene}_{MUTATION}_docked.pdbqt`
 
 | File | Description |
 |------|-------------|
-| `emergence_watchlist.csv` | **Primary:** ~330 ranked mutations |
+| `emergence_watchlist.csv` | **Primary:** 305 ranked mutations (unique AA substitutions) |
 | `cryptic_validation_results.csv` | CRyPTIC cross-reference |
 | `cryptic_tiered_validation.csv` | Tiers 0–4 |
 | `cryptic_fdr_analysis.csv` | Benjamini-Hochberg q-values |
@@ -1013,8 +1011,7 @@ python analysis/esm2_baseline.py
 python analysis/audit_novelty_and_scores.py
 
 # 7. Figures + audit
-python scripts/10_generate_figures.py
-python scripts/11_render_figures.py
+python scripts/generate_all_figures.py
 python scripts/12_audit.py
 
 # 8. Viewer

@@ -1,23 +1,29 @@
 # Forecasting Emerging Tuberculosis Drug Resistance
 
-Aly Dhedhi, Vinay Singamsetty, Li-Lun Ho, Manolis Kellis
+Aly Dhedhi, Manolis Kellis
 Kellis Lab, MIT CSAIL
 
 ---
 
 ## What this project does
 
-This pipeline predicts which M. tuberculosis drug resistance mutations are likely to emerge next -- before they appear in clinical resistance catalogs. It works in three phases:
+This pipeline predicts which *Mycobacterium tuberculosis* drug resistance mutations are likely to emerge next -- before they appear in clinical resistance catalogs.
 
-1. Learn structural signatures of known resistance hotspots across 13 TB resistance genes
-2. Enumerate all single-nucleotide accessible mutations at the most hotspot-like residues
-3. Score mutations by P(emergence) = P(hotspot) x fitness x accessibility, then prospectively validate against 12,287 independent CRyPTIC clinical isolates
+**Three phases:**
+
+1. **Learn structural signatures** (Stage 0→2): Train residue-level classifiers that integrate population homoplasy from 1,037 TB genomes, AlphaFold-derived structural features (SASA, contact density, ESM-2 intolerance), and self-excluded drug-binding pocket proximity. The full Stage 2 model (XGBoost + Platt calibration) achieves AUROC 0.971.
+
+2. **Enumerate and score mutations** (Stage 2→4): At each high-scoring residue, enumerate all single-nucleotide-accessible amino acid substitutions (search space: 44,016 SNVs) and score by emergence = hotspot × mutation × accessibility. Write ranked watchlists (305 unique amino-acid mutations; codon paths collapsed) for prospective surveillance.
+
+3. **Prospectively validate** (Stage 4→clinical): Cross-reference forecast-only mutations against 12,287 independent CRyPTIC clinical isolates using a tiered FDR framework (tiers 0–4). Orthogonally validate top candidates by AutoDock Vina docking (ΔΔG ≥ +0.15 kcal/mol = structurally validated). The lead novel discovery is gyrB Q538L: ΔΔG +0.74 kcal/mol, 0 CRyPTIC carriers, literature-novel.
+
+**Output**: 10 publication-ready figures (Figure_1–9.png + Figure_gyrB_Q538L.png), authoritative metrics (AUROC 0.905 ± 0.083, AUPRC 0.448 ± 0.226), and tiered mutation forecasts for surveillance.
 
 ---
 
-## Top forecast-only candidates (188 Tier 4 mutations)
+## Top forecast-only candidates (305 unique amino-acid mutations, 188 Tier 4)
 
-These are the highest-confidence mutations predicted by our model that have **never been observed** in any clinical isolate (0 carriers). They are your prospective surveillance targets. A ✦ marks the 5 we structurally validated via AutoDock Vina.
+These are the highest-confidence mutations predicted by our model that have **never been observed** in any clinical isolate (0 carriers). They are your prospective surveillance targets. A ✦ marks the 5 we structurally validated via AutoDock Vina. The watchlist contains 305 unique amino-acid mutations (per-SNV codon paths collapsed from 44,016 candidates).
 
 | Rank | Gene | Mutation | Score | Mechanism | Docking ddG | Novelty |
 |------|------|----------|-------|-----------|-------------|---------|
@@ -317,7 +323,7 @@ scripts/
  05_leave_one_gene_out.py    Cross-gene generalization
  06_filter_pocket_candidates.py / 07_tier4_pocket_vina_batch.py  Vina validation
  08–09                       CRyPTIC validation + FDR tiers
- 10–11                       Paper figures (5 PNGs) + CSV tables
+ generate_all_figures.py      Paper figures (Figure_1–9 + gyrB validation)
  12_audit.py                  ~180 automated checks
  13_final_publication_audit.py  Authoritative metrics (AUROC, F1, AUPRC, PR/ROC)
  15e_compute_homoplasy_v4.py  Homoplasy from assemblies (current)
@@ -330,7 +336,7 @@ analysis/results/
  publication_metrics.json
  hotspot_model/              Feature tables, ranked predictions, CV metrics
  forecasting/                Watchlist, CRyPTIC tiers, Vina scores
- figures/                    Figure_1–4.png, Figure_S2.png + CSV tables
+ figures/                    Figure_1–9.png, Figure_gyrB_Q538L.png, paper_summary.json
 ```
 
 ---
@@ -351,10 +357,15 @@ analysis/results/
 
 ## Reproducibility
 
+> **Metrics provenance:** headline metrics below are frozen from the original
+> run environment; see the provenance note atop
+> `analysis/results/PUBLICATION_METRICS.md` before re-running audits in a new
+> environment (unpinned xgboost/sklearn + 18-feature table schema will not
+> bit-reproduce them).
+
 ```bash
 python scripts/13_final_publication_audit.py   # authoritative metrics + ROC/PR curves
-python scripts/10_generate_figures.py
-python scripts/11_render_figures.py            # Figure_1–4.png, Figure_S2.png
+python scripts/generate_all_figures.py        # Figure_1–9.png + Figure_gyrB_Q538L.png
 python scripts/04b_hotspot_model.py
 python scripts/04c_stage1_features.py
 python scripts/04d_docking_features.py

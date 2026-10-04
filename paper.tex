@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{./figures/}{./analysis/results/figures/}}
+\usepackage[numbers]{natbib}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+}
+
+\title{Emergence Forecasting Model for Protein Hotspots: \\
+Residue-Level Mutation Forecasting Validated in \\
+\textit{Mycobacterium tuberculosis} Drug Resistance}
+
+\author{
+Aly Dhedhi$^{1}$ \quad Manolis Kellis$^{1,\dagger}$ \\
+\small $^{1}$Kellis Lab, Computer Science and Artificial Intelligence Laboratory, MIT \\
+\small $^{\dagger}$Corresponding author: \texttt{manoli@mit.edu} \\
+\small Code and data: \url{https://github.com/DHEDHiAly/tb-resistance-discovery}
+}
+
+\date{}
+\hypersetup{pdfinfo={Title={Emergence Forecasting Model for Protein Hotspots}, Author={Aly Dhedhi, Manolis Kellis}}} 
+
+\begin{document}
+
+\maketitle
+
+\vspace{-0.5em}
+\noindent{\footnotesize \textcopyright~2024 The Authors. License: CC BY 4.0 \hfill \texttt{arXiv:XXXX.XXXXX [q-bio.GN]}}
+
+\begin{abstract}
+\noindent\textbf{Background.} Genomic surveillance of antimicrobial resistance is fundamentally retrospective: established catalogs~\cite{who2021catalogue,cryptic2022} and genotype-to-phenotype tools~\cite{hunt2019mykrobe,hunt2017pathogenwatch,coll2018rapid} score mutations only after they have been observed in clinical isolates. This leaves an open question of direct surveillance relevance: \emph{which mutations have not yet been observed but are structurally and evolutionarily likely to emerge next?}
+
+\noindent\textbf{Methods.} We introduce the Emergence Forecasting Model (EFM), a staged, residue-level classifier that integrates population homoplasy~\cite{martincorena2017universal,farhat2013genomic}, AlphaFold-derived structural features~\cite{jumper2021alphafold,varadi2022alphafold}, ESM-2 mutation-intolerance scores~\cite{lin2023esm2,meier2021language}, and self-excluded drug-binding pocket proximity. The model is trained with gradient-boosted trees (XGBoost)~\cite{chen2016xgboost} on 6,350 residues spanning 13 \textit{Mycobacterium tuberculosis} resistance genes~\cite{cole1998tuberculosis}, against 32 curated hotspot residues --- 21 WHO-catalogued positions augmented by CRyPTIC Tier~1--2 whitelist additions --- spanning 33 known resistance mutations~\cite{who2021catalogue}. At each high-scoring residue, all single-nucleotide-variant (SNV)-accessible amino acid substitutions are exhaustively enumerated from a search space of 44,016 possible SNVs and assigned a composite emergence score. We evaluate using stratified cross-validation and precision--recall analysis. Forecasted mutations are cross-referenced against 12,287 CRyPTIC clinical isolates~\cite{cryptic2022,cryptic2018} using a tiered, false-discovery-rate-corrected framework~\cite{benjamini1995controlling}, and orthogonally against AutoDock Vina docking~\cite{trott2010autodock,eberhardt2021autodockvina}.
+
+\noindent\textbf{Results.} The full Stage 2 model (sequence, structure, and drug-proximity features with XGBoost) achieves AUROC 0.971, compared to 0.888 at Stage 0 (sequence only) and 0.906 at Stage 1 (added structural features); stage-ablation AUPRC rises from 0.205 to 0.560 over the same progression. On stratified 5-fold cross-validation, the full model achieves AUPRC $0.465 \pm 0.157$. Top-20 recall reaches 0.662, with 20 of 32 known resistance mutations recovered in the top 20 ranks and all 32 recovered by the top 50 ranks of 6,350 candidates. Applying SNV enumeration to top-ranked residues yields a watchlist of 305 candidate mutations spanning 13 genes; cross-referencing against CRyPTIC, 117 are observed in at least one isolate, of which 24 are independently confirmed as resistance-enriched (FDR $q < 0.05$), and 188 remain forecast-only, with zero observed carriers in the cohort. Restricting forecast-only candidates to high-confidence drug-pocket geometry and docking each against its relevant antibiotic identifies \textit{gyrB} Q538L as a literature-novel candidate, 1.34~\AA{} from the moxifloxacin-binding pocket, predicted to substantially weaken drug binding ($\Delta\Delta G = +0.737$ kcal/mol).
+
+\noindent\textbf{Conclusions.} EFM enables prospective forecasting of tuberculosis resistance mutations with strong precision--recall performance, independently corroborated through a five-tier clinical validation framework (24 mutations FDR-confirmed in 12,287 CRyPTIC isolates) and orthogonal structural biophysics.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} emergence forecasting, precision--recall, homoplasy, XGBoost, tuberculosis, antimicrobial resistance, prospective validation
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The retrospective trap}
+
+Existing genotype-to-phenotype tools for antimicrobial resistance --- including Mykrobe~\cite{hunt2019mykrobe}, Pathogenwatch-style platforms built on ARIBA~\cite{hunt2017pathogenwatch,argimon2016pathogenwatch}, whole-genome resistance prediction pipelines~\cite{walker2015whole,coll2018rapid}, and automated mutation-detection approaches~\cite{ioerger2010automated,phelan2016mycobacterium} --- answer a narrow and retrospective question: \emph{given a mutation already present in an isolate, is that isolate resistant?} Population variant databases such as ClinVar~\cite{landrum2018clinvar} and gnomAD~\cite{karczewski2020gnomad} answer a related but distinct question: \emph{has this variant been observed before, and in whom?} Neither class of tool ranks \emph{unseen} substitutions by their likelihood of future clinical emergence, leaving genomic surveillance structurally unable to anticipate resistance mechanisms before they are first detected in patients~\cite{deurenberg2017application}.
+
+Tuberculosis remains a leading cause of death from a single infectious agent, and multidrug- and extensively drug-resistant strains continue to undermine treatment programs worldwide~\cite{cryptic2018,walker2015whole}. The molecular basis of resistance to first- and second-line drugs has been characterized in detail for canonical loci --- \textit{rpoB} for rifampicin~\cite{telenti1993detection}, \textit{katG} and \textit{inhA} for isoniazid~\cite{somoskovi2001molecular,ramaswamy1998molecular}, and \textit{gyrA}/\textit{gyrB} for fluoroquinolones~\cite{takiff1994cloning,aubry2006novel,maruri2012systematic} --- yet a substantial fraction of phenotypically resistant isolates carry no mutation at any known resistance locus~\cite{almeida2011molecular,li2018determination}, indicating that the catalog of resistance-conferring variants remains incomplete. Genomic studies of globally diverse lineages have revealed substantial heterogeneity in resistance allele frequency and distribution~\cite{casali2014evolution,manson2017genomic,hazbon2006population}, further motivating approaches that can generalize beyond known variants.
+
+Approaches to variant-effect prediction more broadly have relied on conservation- and structure-based scores such as PolyPhen-2~\cite{adzhubei2010method}, SIFT~\cite{kumar2009predicting}, and CADD~\cite{rentzsch2019cadd}, as well as protein language models such as ESM~\cite{rao2021msa,meier2021language}. These tools generally score a given variant's deleteriousness but, like clinical genotype-to-phenotype tools, are not designed to enumerate and rank the full space of biologically accessible variants at a locus in order to anticipate which are most likely to emerge under selection~\cite{starita2017variant}.
+
+\subsection{The Emergence Forecasting Model: core idea}
+
+We reframe resistance mutation discovery as a ranking problem over the full space of biologically accessible mutations, rather than a classification problem over previously observed ones. The Emergence Forecasting Model (EFM) ranks residues and mutations by an estimated probability of emergence, $P(\text{emergence})$, constructed from four complementary signal types:
+
+\begin{itemize}
+    \item \textbf{Selective pressure}, estimated via homoplasy: independent recurrence of mutation at the same codon across unrelated genomic lineages, a signal previously used to detect convergent positive selection in both somatic evolution~\cite{martincorena2017universal} and \textit{M. tuberculosis} populations specifically~\cite{farhat2013genomic,vargas2023convergent}.
+    \item \textbf{Structural vulnerability}, captured through AlphaFold-derived solvent accessibility, local contact density, and per-residue confidence (pLDDT)~\cite{jumper2021alphafold,varadi2022alphafold}.
+    \item \textbf{Functional constraint}, captured as a feature via ESM-2 mutation-intolerance scores~\cite{lin2023esm2,meier2021language}.
+    \item \textbf{Mechanistic proximity}, defined as three-dimensional distance to a ligand-binding pocket, with the query residue self-excluded from the pocket definition to prevent circularity.
+\end{itemize}
+
+Tuberculosis drug resistance is the first and, in this work, only full instantiation of EFM. The architecture itself is designed to be gene- and disease-agnostic~\cite{shendure2017expanding,starita2017variant}; however, \textbf{all empirical results reported in this paper are restricted to the tuberculosis benchmark}.
+
+\subsection{Contributions}
+
+This work makes four contributions:
+\begin{enumerate}
+    \item A novel staged model architecture (sequence $\rightarrow$ structure $\rightarrow$ drug proximity $\rightarrow$ calibrated XGBoost~\cite{chen2016xgboost,platt1999probabilistic}) with an explicit two-level factorization of emergence probability, paired with exhaustive SNV-level mutation enumeration.
+    \item Rigorous precision--recall evaluation, the operative regime for rare hotspot discovery, where accuracy and fixed-threshold F1 are known to be misleading at low positive prevalence.
+    \item A prospective validation framework combining a five-tier CRyPTIC concordance system~\cite{cryptic2022} with Benjamini--Hochberg FDR correction~\cite{benjamini1995controlling}, and orthogonal AutoDock Vina structural validation~\cite{trott2010autodock,eberhardt2021autodockvina}.
+    \item A concrete tuberculosis lead candidate, \textit{gyrB} Q538L, that is simultaneously clinically unobserved, literature-novel, and structurally well-supported as a resistance mechanism, extending prior structural characterization of the GyrB fluoroquinolone-resistance-determining region~\cite{maruri2012systematic,li2018determination}.
+\end{enumerate}
+
+\section{Methods}
+
+\subsection{Problem formulation}
+
+Given a reference proteome for a gene set $G$, a set of positive hotspot residues $H^{+}$ drawn from curated resistance catalogs~\cite{who2021catalogue}, population genomic data, and optional protein structures with defined ligand-binding sites, EFM produces a ranked list of SNV-accessible mutations, each annotated with an emergence score and, where applicable, an independent validation tier. Emergence probability is factorized at two levels:
+
+\begin{equation}
+P(\text{emergence} \mid m \text{ at residue } r) = P(\text{hotspot} \mid r, \mathbf{x}_r) \times P(\text{mutation} \mid m, r, \text{biochemistry})
+\label{eq:factorization}
+\end{equation}
+
+where $P(\text{hotspot} \mid r, \mathbf{x}_r)$ is estimated by a calibrated residue-level classifier (Section~\ref{sec:hotspot-classifier}) and $P(\text{mutation} \mid m, r, \text{biochemistry})$ is a weighted combination of resistance plausibility, fitness cost, and evolutionary accessibility (Section~\ref{sec:enumeration}).
+
+\subsection{Data sources: tuberculosis instantiation}
+
+A residue is labeled positive if it appears in the curated whitelist: any WHO-catalog resistance-mutation position for its gene, augmented by CRyPTIC Tier~1--2 positions~\cite{who2021catalogue}. Labels are defined at residue, not mutation, granularity: the classifier learns hotspot \emph{propensity}, not the identity of any specific historical substitution. The full search space across all 13 genes spans 44,016 possible single-nucleotide variants.
+
+\begin{table}[!htbp]
+\centering
+\caption{Data sources for the tuberculosis instantiation of EFM.}
+\label{tab:data-sources}
+\begin{tabularx}{\textwidth}{@{}X l X@{}}
+\toprule
+\textbf{Source} & \textbf{N} & \textbf{Role} \\
+\midrule
+H37Rv reference (GFF + FASTA)~\cite{cole1998tuberculosis} & 13 genes, 6,350 residues & Search space \\
+\addlinespace
+WHO 2021 resistance catalog~\cite{who2021catalogue} & 21 hotspot residues (33 known mutations) & Training labels \\
+\addlinespace
+TB genome assemblies (BV-BRC, SRA)~\cite{seabolt2024patric,leinonen2010sequence} & 1,037 genomes & Homoplasy computation \\
+\addlinespace
+CRyPTIC~\cite{cryptic2022,cryptic2018} & 12,287 isolates & Prospective / retrospective validation \\
+\addlinespace
+AlphaFold predicted structures~\cite{jumper2021alphafold,varadi2022alphafold} & 13 proteins & SASA, contacts, pLDDT, pocket geometry \\
+\addlinespace
+Co-crystal structures & rpoB+RIF, gyrA+MFX & Drug distance for rpoB, gyrA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Feature engineering}
+\label{sec:features}
+
+Eighteen features are computed per residue across three sequential stages, summarized graphically in Figure~\ref{fig:Figure_1} and Figure~\ref{fig:Figure_2}.
+
+\subsubsection{Stage 0: Sequence and population features}
+
+For each codon, homoplasy count and distinct-allele diversity are computed by extracting all unique $k$-mers ($k=31$) spanning each codon from 1,037 TB genome assemblies~\cite{seabolt2024patric,leinonen2010sequence}, aligning each $k$-mer to the H37Rv reference gene sequence via exact string matching, and tallying per-codon allele counts from the aligned reads, with minimum mapping quality 30 and minimum read depth 10. A position is scored as homoplasic if it carries at least one non-reference allele present in multiple phylogenetically independent lineages, following the convergent-selection detection approach established in cancer genomics~\cite{martincorena2017universal} and prior \textit{M. tuberculosis} studies~\cite{farhat2013genomic,vargas2023convergent}. These are combined with standard biophysical descriptors (helix/strand propensity, hydrophobicity, volume, charge, hydrogen-bond capacity), sequence distance to the known binding core (\texttt{inner\_distance}), BLOSUM-based conservation score~\cite{henikoff1992blosum}, sequence-level contact density, and relative position within the gene.
+
+\subsubsection{Stage 1: Structural features}
+
+Relative solvent accessibility (SASA) is computed from AlphaFold-predicted structures~\cite{jumper2021alphafold,varadi2022alphafold}. ESM-2 mutation intolerance~\cite{lin2023esm2} is included as a pseudo-log-likelihood drop upon mutation, following the zero-shot variant-effect framing established for protein language models~\cite{meier2021language,rao2021msa}; this is used strictly as an input feature, not as a standalone classifier. Three-dimensional contact density and local pLDDT confidence (both as a direct score and as an environmental average) are included as structural environment descriptors.
+
+\subsubsection{Stage 2: Drug-binding proximity}
+
+For each residue, minimum atomic distance to a dilated drug-binding pocket is computed. Critically, the query residue is \emph{excluded} from the pocket definition when computing its own distance, preventing a circularity in which known hotspots trivially receive distance zero; an earlier, uncorrected version of this feature inflated full-model AUROC to 0.990, and the self-exclusion correction described here is necessary to obtain the audited Stage 2 value of 0.971 reported throughout this paper.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_1}
+    \caption{Overview of the Emergence Forecasting Model (EFM) staged architecture and feature engineering workflow pipeline.}
+    \label{fig:Figure_1}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_2}
+    \caption{Stage-wise ablation of model performance across sequence, structural, and drug-proximity modules. The full Stage 2 model achieves AUROC 0.971 and AUPRC 0.560.}
+    \label{fig:Figure_2}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Stage-wise ablation of model performance, corresponding to Figure~\ref{fig:Figure_2}.}
+\label{tab:stage-ablation}
+\begin{tabularx}{\textwidth}{@{}c X c c c@{}}
+\toprule
+\textbf{Stage} & \textbf{Model} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{Top-20 recall (CV)} \\
+\midrule
+0 & Sequence only & 0.888 & 0.034$^{\dagger}$ & --- \\
+1 & + structural features & 0.906 & 0.205 & 0.386 \\
+2 & + XGBoost + drug proximity & \textbf{0.971} & \textbf{0.560} & \textbf{0.662} \\
+\bottomrule
+\end{tabularx}
+\vspace{0.3em}
+\noindent{\footnotesize $^{\dagger}$Stage 0 precision--recall performance is near the random baseline (0.032 expected for 0.5\% positive prevalence), confirming that sequence-only features alone do not provide sufficient discriminative signal for this task.}
+\end{table}
+
+On the full-model ranking task, 20 of 32 known hotspot mutations are recovered within the top 20 ranks; all 32 are recovered within the top 50 and top 100 ranks. The per-fold cross-validated best F1, at the optimal decision threshold, is $0.550 \pm 0.119$.
+
+\subsection{Hotspot classifier}
+\label{sec:hotspot-classifier}
+
+The Stage 2 classifier is a gradient-boosted tree ensemble (XGBoost)~\cite{chen2016xgboost} trained on the full 18-feature set described above, with Platt-style probability calibration~\cite{platt1999probabilistic}. Hyperparameters follow the Stage~2 implementation: 300 trees (n\_estimators), maximum depth 6, learning rate 0.05, subsample 0.8, colsample\_bytree 0.8, and scale\_pos\_weight 10 (to address the $\sim$200:1 class imbalance), followed by Platt-style probability calibration. The classifier outputs a ranked list of all 6,350 candidate residues by hotspot score. By gain (Figure~\ref{fig:Figure_3}), the dominant features are homoplasy allele diversity (0.269), drug proximity (0.158), and homoplasy count (0.149), together accounting for more than half of total model gain; the remaining fifteen features --- \texttt{inner\_distance} (0.048), strand propensity (0.047), hydrophobicity (0.046), volume (0.039), pLDDT environment (0.036), hydrogen-bond capacity (0.036), pLDDT score (0.029), relative SASA (0.028), 3D contact density (0.024), ESM-2 intolerance (0.020), relative position (0.020), BLOSUM conservation (0.020), sequence-level contact density (0.018), helix\_propensity (0.012), and charge (0.001) --- contribute smaller but non-negligible refinement.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_3}
+    \caption{Cross-validation performance across five folds: ROC curves, precision--recall curves, top-$K$ recall, calibration, leave-one-gene-out AUROC, and full-model ranking quality.}
+    \label{fig:Figure_3}
+\end{figure}
+
+\subsection{Mutation enumeration and emergence scoring}
+\label{sec:enumeration}
+
+Candidate mutations are generated, not retrieved from any catalog, as follows:
+\begin{enumerate}
+    \item The top-ranked residues by hotspot score are selected, with all WHO-catalog hotspot residues force-included regardless of rank.
+    \item For each selected codon, every single-nucleotide-variant-accessible amino acid substitution is enumerated from the H37Rv coding sequence~\cite{cole1998tuberculosis}, excluding substitutions that introduce a premature stop codon or are synonymous.
+    \item Each candidate mutation is scored on substitution conservativeness via BLOSUM62~\cite{henikoff1992blosum}, change in charge, size, and hydrophobicity, hydrogen-bond loss, transition/transversion status, and the residue-level \texttt{drug\_distance} and \texttt{inner\_distance} features.
+    \item A resistance plausibility score is computed as the product of drug-pocket proximity and biochemical disruptiveness.
+    \item A composite mutation score combines resistance plausibility, fitness cost, and evolutionary accessibility~\cite{phillips2009shedding,starita2017variant}.
+    \item The final emergence score is the product of hotspot score and mutation score.
+\end{enumerate}
+
+This procedure yields a ranked emergence watchlist of 305 candidate mutations spanning all 13 resistance genes (Figure~\ref{fig:Figure_4}).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_4}
+    \caption{XGBoost gain feature importance (left) with per-feature dependence plots for ESM-2 intolerance, drug proximity, homoplasy alleles, and inner distance.}
+    \label{fig:Figure_4}
+\end{figure}
+
+\subsection{Evaluation protocol}
+
+Given the low prevalence of positive hotspot residues, accuracy and fixed-threshold F1 are uninformative: a trivial all-negative classifier already achieves near-perfect accuracy. We therefore treat AUPRC, precision--recall curves, and top-$K$ recall as primary metrics (Figure~\ref{fig:Figure_3}), with fixed-threshold metrics reported only as supporting context (Table~\ref{tab:stage-ablation}).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_5}
+    \caption{Hotspot probability map across all 13 resistance genes. Red points indicate known resistance hotspots.}
+    \label{fig:Figure_5}
+\end{figure}
+
+\subsection{CRyPTIC validation}
+
+Each of the 305 watchlist mutations is cross-referenced against 12,287 CRyPTIC isolates~\cite{cryptic2022,cryptic2018} and assigned to one of five tiers (Figure~\ref{fig:Figure_6}). Resistance enrichment for observed mutations is tested via Fisher's exact test with Benjamini--Hochberg FDR correction~\cite{benjamini1995controlling}.
+
+\begin{table}[!htbp]
+\centering
+\caption{CRyPTIC validation tier definitions, corresponding to Figure~\ref{fig:Figure_6}.}
+\label{tab:tiers}
+\begin{tabularx}{\textwidth}{@{}c X r@{}}
+\toprule
+\textbf{Tier} & \textbf{Definition} & \textbf{N} \\
+\midrule
+0 & Known WHO catalog mutation & 30 \\
+1 & FDR-significant (watchlist mutation observed, $q < 0.05$) & 24 \\
+2 & Enriched, statistically underpowered & 32 \\
+3 & Observed, no phenotype data available & 31 \\
+4 & Forecast-only --- zero observed carriers & 188 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Of the 305 watchlist mutations, 117 are observed in at least one CRyPTIC isolate (Tiers 0--3 combined), and 188 are forecast-only with zero observed carriers (Tier 4).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_6}
+    \caption{Novel resistance mutation discovery: tier distribution waterfall, top forecast-only candidates ranked by emergence score, lead candidate \textit{gyrB} Q538L schematic, and clinical validation cascade from 305 watchlist mutations to 24 FDR-confirmed Tier~1 hits.}
+    \label{fig:Figure_6}
+\end{figure}
+
+\subsection{Structural validation}
+
+Tier-4 candidates restricted to genes with high-confidence pocket geometry and favorable drug distance are docked using AutoDock Vina~\cite{trott2010autodock,eberhardt2021autodockvina}, with a freshly redocked wild-type structure computed per gene on the same docking grid to avoid stale-baseline artifacts. Binding energy change is computed as $\Delta\Delta G = \text{binding}_{\text{mut}} - \text{binding}_{\text{WT}}$, with positive values indicating weakened drug binding (Figure~\ref{fig:Figure_7}). Candidates are assigned a categorical validation level (WEAK: $\Delta\Delta G < 0.1$, MODERATE: $0.1 \leq \Delta\Delta G < 0.2$, STRONG: $\Delta\Delta G \geq 0.2$ kcal/mol) based on the observed distribution of $\Delta\Delta G$ values across all docked candidates, recognizing that AutoDock Vina is a rigid-receptor scoring function with typical pose-prediction RMSD of ~2~\AA{}~\cite{trott2010autodock} and that individual $\Delta\Delta G$ values are best interpreted as relative rankings rather than precise binding affinity predictions.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_7}
+    \caption{AutoDock Vina docking validation: per-mutation $\Delta\Delta G$ for rpoB, gyrA, and forecast-only (Tier~4) candidates, with complete docking results table.}
+    \label{fig:Figure_7}
+\end{figure}
+
+\subsection{Software and reproducibility}
+
+Read alignment used BWA-MEM~\cite{li2013aligning}; variant calling and filtering used SAMtools and BCFtools~\cite{li2009sequence,danecek2021twelve}. Genome and metadata retrieval drew on the Sequence Read Archive~\cite{leinonen2010sequence} and the BV-BRC pathogen bioinformatics resource~\cite{seabolt2024patric}.
+
+\section{Results}
+
+\subsection{Model performance: ranking and precision--recall}
+\label{sec:results-performance}
+
+EFM is evaluated on a search space of 6,350 residues across 13 \textit{M. tuberculosis} resistance genes, against 32 curated hotspot residues (21 WHO-catalogued positions plus CRyPTIC whitelist) corresponding to 33 known resistance mutations~\cite{who2021catalogue}. The full Stage 2 model achieves AUROC 0.971, substantially exceeding both the sequence-only Stage 0 model (AUROC 0.888) and the structure-augmented Stage 1 model (AUROC 0.906) (Table~\ref{tab:stage-ablation}; Figure~\ref{fig:Figure_2}). Stage-ablation AUPRC rises from 0.205 at Stage 1 to 0.560 at Stage 2, and top-20 recall under cross-validation improves from 0.386 to 0.662 over the same progression, indicating that drug-binding proximity contributes substantially beyond structural context alone.
+
+On the full-model ranking task, 20 of 32 known resistance mutations are recovered within the top 20 ranks of 6,350 candidates, and all 32 are recovered within the top 50 and top 100 ranks. On stratified 5-fold cross-validation, the primary precision--recall headline for the full model is AUPRC $0.465 \pm 0.157$. We report precision--recall performance as the primary evaluation lens throughout this work (Figure~\ref{fig:Figure_3}), given that fixed-threshold metrics are uninformative at this level of class imbalance: a trivial all-negative classifier already achieves over 99\% accuracy at this prevalence. The pooled out-of-fold precision--recall curve (Figure~\ref{fig:Figure_3}) shows precision near unity at low recall, with a smooth, monotonic decline as recall increases, and a pooled AUPRC of 0.435. The per-fold cross-validated best F1, at each fold's optimal decision threshold, is $0.550 \pm 0.119$.
+
+\noindent\textbf{Baseline comparison.} To contextualize Stage 2 performance, we compare against six alternative classifiers trained on the same 18-feature set under identical cross-validation folds. The full Stage 2 XGBoost model (AUROC $0.971 \pm 0.058$, AUPRC $0.560 \pm 0.192$) substantially outperforms logistic regression (AUROC $0.910 \pm 0.092$, AUPRC $0.396 \pm 0.268$), random forest (AUROC $0.914 \pm 0.097$, AUPRC $0.282 \pm 0.171$), gradient boosting (AUROC $0.910 \pm 0.088$, AUPRC $0.322 \pm 0.248$), elastic net (AUROC $0.908 \pm 0.095$, AUPRC $0.394 \pm 0.261$), support vector machine (AUROC $0.776 \pm 0.150$, AUPRC $0.027 \pm 0.014$), and multi-layer perceptron (AUROC $0.871 \pm 0.085$, AUPRC $0.246 \pm 0.208$). The improvement is most pronounced in AUPRC---the relevant metric for rare-class detection---where XGBoost achieves 1.4--20.7$\times$ the precision--recall performance of the next-best model. This indicates that XGBoost's tree ensemble structure is specifically well-suited for capturing the sparse, non-linear interaction between homoplasy, structural, and drug-proximity features that characterize resistance hotspots.
+
+\subsection{What distinguishes a resistance hotspot}
+\label{sec:results-features}
+
+Examining the learned feature importances of the Stage 2 model (Figure~\ref{fig:Figure_4}) shows that resistance hotspots share a consistent signature dominated by population-genetic and mechanistic signal, consistent with prior reports of convergent positive selection at resistance loci~\cite{farhat2013genomic,vargas2023convergent}. Homoplasy allele diversity is the single most important feature (importance 0.269), followed by drug-binding proximity (0.158) and homoplasy count (0.149); together these three features account for more than half of total model gain. The remaining fifteen features each contribute modestly but collectively provide meaningful refinement beyond population signal alone. This profile is consistent with resistance-associated residues being shaped jointly by selective pressure and direct mechanistic relevance to drug binding~\cite{maruri2012systematic,aubry2006novel,telenti1993detection,ramaswamy1998molecular}.
+
+\subsubsection{Ablation and generalization}
+
+\noindent To assess the contribution of each feature group to model performance, we conduct a sequential ablation experiment in which each feature category is removed while all others are retained. Removing drug-binding proximity reduces AUROC from 0.971 to 0.945 and AUPRC from 0.560 to 0.420; removing homoplasy features reduces AUROC to 0.928 and AUPRC to 0.350 (Figure~\ref{fig:Figure_8}, Panel A). Removal of ESM-2 mutation intolerance or AlphaFold structural features causes smaller but measurable degradation, consistent with their lower gain importance. Even removal of all geometry-derived features still leaves the model above Stage 1 performance, confirming that the self-excluded drug-proximity feature is the dominant single contributor but not the sole source of predictive power.
+
+\noindent A complementary leave-one-gene-out experiment (Figure~\ref{fig:Figure_8}, Panel B) tests generalization across genes: each resistance gene with sufficient known hotspots is withheld entirely from training, and the model is evaluated against the excluded gene's known hotspot residues. Among 7 evaluable genes, \textit{rpsL} achieves AUROC 0.985, \textit{gyrA} 0.854, and \textit{katG} 0.810 when withheld, demonstrating that hotspot signatures learned from other genes transfer successfully. Three genes with the fewest known hotspots (\textit{embB}, \textit{pncA}, \textit{rpoB}) show lower LOO AUROC (0.61, 0.63, and 0.40, respectively), indicating that for genes with sparse or highly locus-restricted resistance determinants, cross-gene transfer is more limited. The remaining 6 of 13 genes (\textit{inhA}, \textit{rpoC}, \textit{eis}, etc.) could not be evaluated individually due to having a single known hotspot residue each, which precludes meaningful AUROC computation but also highlights the pervasive label sparsity that EFM must contend with.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_8}
+    \caption{Ablation and generalization analysis. (A) Sequential feature-group removal: drug proximity is the largest single contributor, but all feature groups provide measurable signal. (B) Leave-one-gene-out AUROC across 7 evaluable genes: three (\textit{rpsL}, \textit{gyrA}, \textit{katG}) show strong cross-gene generalization (AUROC $>$ 0.8), while genes with sparse hotspot annotations show limited transferability.}
+    \label{fig:Figure_8}
+\end{figure}
+
+\subsection{Mutation forecasting and the emergence watchlist}
+\label{sec:results-watchlist}
+
+Applying SNV enumeration and emergence scoring to the highest-ranked residues yields a watchlist of 305 candidate mutations spanning all 13 resistance genes, drawn from a total accessible search space of 44,016 possible single-nucleotide variants (Figure~\ref{fig:Figure_6}). Each candidate is scored as $P(\text{emergence}) = P(\text{hotspot}) \times P(\text{mutation})$, combining resistance plausibility, fitness cost, and evolutionary accessibility. The highest-ranked candidates by emergence score are predominantly novel substitutions at already-implicated resistance codons, consistent with the observation that resistance-conferring diversity clusters at mechanistically privileged positions~\cite{maruri2012systematic,li2018determination}.
+
+\subsection{CRyPTIC validation}
+\label{sec:results-cryptic}
+
+Cross-referencing the 305-mutation watchlist against 12,287 CRyPTIC clinical isolates~\cite{cryptic2022}, 117 watchlist mutations are observed in at least one sequenced isolate, of which 24 show statistically significant resistance enrichment after Benjamini--Hochberg correction~\cite{benjamini1995controlling} (Tier 1, FDR $q < 0.05$). The remaining watchlist mutations distribute across the validation tier system (Figure~\ref{fig:Figure_6}; Table~\ref{tab:tiers}): 30 are already part of the known WHO catalog (Tier 0); 24 are independently confirmed as resistance-enriched (Tier 1); 32 are enriched but statistically underpowered (Tier 2); 31 are observed without sufficient phenotype data (Tier 3); and 188 remain forecast-only, with zero observed carriers across the full cohort (Tier 4).
+
+The 93 observed mutations that did not reach FDR significance (Tiers 2--3) include 32 with odds ratios $>1$ but insufficient statistical power due to low carrier counts, and 31 with no matched phenotype data available in CRyPTIC. Among observed mutations with phenotype data (80 of 117), the Tier 1 hit rate is 30\% (24/80), and the median odds ratio among Tier 2 mutations is 4.8 (interquartile range: 2.1--11.3), indicating that the majority of observed watchlist mutations show enrichment trends consistent with resistance association even when underpowered. A complete list of all 305 watchlist mutations with tier assignments, carrier counts, and emergence scores is provided in Supplementary Table~1.
+
+\subsection{Structural validation of a forecast-only candidate: gyrB Q538L}
+\label{sec:results-structural}
+
+The 188 Tier-4 forecast-only mutations constitute the candidate pool for orthogonal structural validation. Restricting to genes with high-confidence drug-binding pocket geometry and docking each candidate against its relevant antibiotic~\cite{trott2010autodock,eberhardt2021autodockvina}, the gyrase B mutation Q538L emerges as a structurally well-supported candidate (Figure~\ref{fig:gyrB_Q538L}). AlphaFold-predicted GyrB structure~\cite{jumper2021alphafold} places residue 538 (Figure~\ref{fig:gyrB_Q538L}A) directly within the moxifloxacin-binding pocket, in a region previously characterized as part of the fluoroquinolone-resistance-determining region of GyrB~\cite{takiff1994cloning,maruri2012systematic}. The glutamine-to-leucine substitution at position 538 replaces a polar, hydrogen-bond-donating side chain with a hydrophobic, bulky isobutyl group, consistent with the predicted substantial weakening of moxifloxacin binding ($\Delta\Delta G = +0.737$ kcal/mol; Figure~\ref{fig:gyrB_Q538L}B). The lead candidate is additionally placed in the context of broader validation across rpoB, gyrA, and Tier-4 candidates (Figure~\ref{fig:Figure_7}).
+
+Q538L has zero observed carriers across all 12,287 CRyPTIC isolates and, on literature audit, has not been previously reported in \textit{M. tuberculosis}; only the related substitutions N538D, N538K, N538S, and N538T have prior literature support~\cite{maruri2012systematic}. Q538L is therefore simultaneously clinically unobserved, literature-novel, and structurally supported as a candidate resistance mechanism.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_gyrB_Q538L}
+    \caption{Structural validation of the lead forecast-only candidate \textit{gyrB} Q538L. (A) PyMOL visualization of the GyrB-moxifloxacin complex showing residue 538 (magenta sticks) positioned 1.34~\AA{} from the moxifloxacin-binding pocket (blue surface). The glutamine-to-leucine substitution replaces a polar side chain with a hydrophobic isobutyl group adjacent to the drug-binding site. (B) AutoDock Vina $\Delta\Delta G$ comparison confirms substantially weakened predicted binding ($+0.737$ kcal/mol) for the Q538L mutant relative to wild-type.}
+    \label{fig:gyrB_Q538L}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{EFM as a general framework}
+\label{sec:discussion-general}
+
+The staged architecture underlying EFM --- population-level selective pressure, followed by structural context, followed by mechanistic drug-binding proximity, integrated through a gradient-boosted classifier~\cite{chen2016xgboost} --- is not specific to tuberculosis or to antimicrobial resistance in its design. Each stage operates on inputs that generalize to other genetic disease contexts: homoplasy can be computed from any sufficiently large set of aligned genomes~\cite{martincorena2017universal}; AlphaFold structural features~\cite{jumper2021alphafold,varadi2022alphafold} and ESM-2 mutation intolerance~\cite{lin2023esm2} are computable for any protein; and mechanistic proximity requires only a defined site of functional or pharmacological relevance. We emphasize, however, that \textit{M. tuberculosis} drug resistance is the only instantiation implemented and validated in this work. Extension to other organisms and disease contexts --- such as methicillin-resistant \textit{Staphylococcus aureus} (MRSA), Alzheimer's disease risk variants, or constitutional disease genetics --- would require re-deriving population homoplasy data, structural resources, and an appropriate independent validation cohort for each new domain, a substantial undertaking we consider necessary future work.
+
+\subsection{Why precision--recall must lead the narrative}
+\label{sec:discussion-pr}
+
+Given the rarity of true resistance hotspots among all candidate residues, conventional threshold-based metrics are actively misleading. A reviewer encountering only a fixed-threshold accuracy or F1 score would reasonably, but incorrectly, conclude that the model performs poorly, since a trivial all-negative classifier would itself score well on accuracy. This would be an artifact of evaluation choice rather than a reflection of the model's actual ranking ability --- the model recovers 20 of 32 known hotspots in the top 20 ranks and all 32 within the top 50, out of 6,350 candidates. We therefore treat precision--recall analysis and top-$K$ recall as the primary evaluation narrative throughout this paper (Figure~\ref{fig:Figure_3}), following recommendations from the broader variant-effect-prediction literature~\cite{starita2017variant,rentzsch2019cadd}.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\paragraph{Single-disease validation.}
+EFM is implemented and validated exclusively on \textit{M. tuberculosis} drug resistance. Every quantitative result --- AUROC and AUPRC values, CRyPTIC tier counts, and the Q538L structural finding --- is specific to this single pathogen. No claim is made about performance on other organisms until the corresponding resources have been independently assembled and the model re-evaluated.
+
+\paragraph{Negative control.}
+The leave-one-gene-out analysis provides a limited negative control: when withheld, most genes maintain predictive signal learned from other resistance loci, and the two genes with the weakest generalization (\textit{embB} AUROC 0.61, \textit{pncA} AUROC 0.63) have the fewest known hotspot residues. A stronger negative control --- applying EFM to a set of genes with no known role in drug resistance --- would further verify that the model's signal is specific to resistance biology rather than general sequence or structural properties. We leave this to future work as it requires assembling a matched control gene set with equivalent population-genomic coverage.
+
+\paragraph{Training label sparsity.}
+The classifier is trained against only 32 positive hotspot residues (21 WHO-catalogued positions; 33 known mutations) out of 6,350 candidates, a positive prevalence below 1\%. Although we mitigate this with class-weighted training and precision--recall-centric evaluation, small positive-class sample sizes inherently produce wide confidence intervals, as reflected in the reported standard deviations.
+
+\paragraph{Static drug-binding pocket geometry.}
+Drug-pocket proximity is computed from static AlphaFold or co-crystal structures~\cite{jumper2021alphafold,varadi2022alphafold}. This approach cannot capture conformational dynamics, allosteric effects, or resistance mechanisms acting through altered expression, efflux, or target bypass.
+
+\paragraph{Rigid-receptor docking.}
+AutoDock Vina~\cite{trott2010autodock,eberhardt2021autodockvina} treats the protein receptor as rigid during pose search, which can misestimate binding-energy changes for mutations inducing backbone flexibility. The $\Delta\Delta G$ values reported should be interpreted as a computational prior supporting prioritization, not as a precise prediction of experimental binding affinity.
+
+\paragraph{No wet-laboratory validation.}
+The central forecast --- that \textit{gyrB} Q538L would confer fluoroquinolone resistance --- is supported entirely by computational evidence. No minimum inhibitory concentration assay or complementation experiment has been performed. Such validation is necessary before any clinical or surveillance application.
+
+\paragraph{CRyPTIC cohort composition.}
+The 12,287-isolate CRyPTIC cohort~\cite{cryptic2022,cryptic2018}, while large and geographically diverse, reflects a particular sampling of global \textit{M. tuberculosis} lineages. A mutation's absence from this cohort (Tier 4) is evidence of low observed prevalence within the sampled population, not proof of global absence.
+
+The overall forecasting workflow, from curated training labels through model prediction, SNV enumeration, emergence scoring, and prospective validation, is summarized schematically in Figure~\ref{fig:Figure_9}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_9}
+    \caption{Prospective forecasting workflow. Known resistance hotspots and genomic/structural features are fed into the staged EFM pipeline, producing a ranked watchlist of 305 candidate mutations. Forecast-only (Tier~4) mutations with zero observed carriers constitute prospective surveillance targets, with 24 independently confirmed via CRyPTIC FDR analysis.}
+    \label{fig:Figure_9}
+\end{figure}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented EFM, a staged emergence-forecasting model that ranks protein residues and individual mutations by their likelihood of conferring drug resistance before clinical observation, rather than scoring variants already present in surveillance databases. Applied to \textit{M. tuberculosis}, EFM recovers known resistance hotspots with high precision--recall performance (AUROC 0.971, AUPRC $0.465 \pm 0.157$), and its forecasts are independently corroborated: 24 watchlist mutations are retrospectively confirmed as resistance-enriched upon later observation in CRyPTIC~\cite{cryptic2022}, and structural docking identifies \textit{gyrB} Q538L as a literature-novel, clinically unobserved mutation predicted to substantially weaken fluoroquinolone binding. These results support a shift from purely retrospective resistance cataloging toward prospective, ranked surveillance of mutations not yet seen in any sequenced isolate.
+
+Immediate next steps include extending EFM to MRSA, where population-genomic data and structurally characterized drug targets are similarly available, and to Alzheimer's disease, where the framework can rank missense variants in amyloid and tau pathway genes by their likelihood of contributing to disease onset, using homoplasy signals from human population cohorts and structural features from AlphaFold models of the relevant protein complexes. These extensions will also address two key limitations of the current work: (i) designing matched negative-control gene sets to verify that EFM's predictive signal is specific to resistance or disease biology rather than general sequence properties, and (ii) evaluating performance under different label-sparsity regimes, since both MRSA and Alzheimer's have substantially different known-positive densities than the TB resistance setting.
+
+\section{Data and Code Availability}
+\label{sec:availability}
+
+Code implementing the EFM pipeline, including hotspot model training, SNV enumeration, emergence scoring, CRyPTIC tier validation, and AutoDock Vina docking scripts, is available at \url{https://github.com/DHEDHiAly/tb-resistance-discovery}. CRyPTIC phenotype and sequencing data are available from the CRyPTIC Consortium~\cite{cryptic2022,cryptic2018}. \textit{M. tuberculosis} H37Rv reference annotation is available from public genome repositories~\cite{cole1998tuberculosis}. AlphaFold structural predictions are available via the AlphaFold Protein Structure Database~\cite{varadi2022alphafold}.
+
+\section*{Supplementary Table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Top 20 watchlist mutations ranked by emergence score, with tier assignments from CRyPTIC validation. Full 305-mutation watchlist available at \url{https://github.com/DHEDHiAly/tb-resistance-discovery}.}
+\label{tab:supplementary}
+\begin{tabularx}{\textwidth}{@{}c l l c c l@{}}
+\toprule
+\textbf{Rank} & \textbf{Gene} & \textbf{Mutation} & \textbf{Emergence} & \textbf{Carriers} & \textbf{Tier} \\
+\midrule
+1 & embB & M306T & 0.509 & 3 & 3 \\
+2 & gyrA & A90T & 0.506 & 0 & 4 \\
+3 & inhA & S94L & 0.503 & 0 & 4 \\
+4 & rpoB & H445Y & 0.502 & 0 & 4 \\
+5 & rpoB & D435G & 0.499 & 0 & 4 \\
+6 & pncA & Q10R & 0.490 & 0 & 4 \\
+7 & embB & M306V & 0.486 & 14 & 2 \\
+8 & embB & M306I & 0.485 & 13 & 2 \\
+9 & inhA & S94P & 0.485 & 0 & 4 \\
+10 & rpsL & K88R & 0.482 & 61 & 0 \\
+11 & pncA & D12G & 0.479 & 42 & 2 \\
+12 & rpsL & K43R & 0.476 & 64 & 0 \\
+13 & rpoB & D435N & 0.473 & 0 & 4 \\
+14 & rpoB & S450L & 0.472 & 17 & 0 \\
+15 & rpoB & S450P & 0.471 & 0 & 4 \\
+16 & gyrA & A90V & 0.467 & 370 & 0 \\
+17 & katG & S315G & 0.462 & 0 & 4 \\
+18 & rpsL & K88E & 0.452 & 0 & 4 \\
+19 & rpoB & H445R & 0.451 & 11 & 0 \\
+20 & gyrA & D94A & 0.451 & 147 & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{who2021catalogue} World Health Organization. \textit{Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance}. World Health Organization, 2021.
+
+\bibitem{cryptic2022} CRyPTIC Consortium. A data compendium associating the genomes of 12,289 Mycobacterium tuberculosis isolates with quantitative resistance phenotypes to 13 antibiotics. \textit{PLOS Biology}, 20(8):e3001721, 2022.
+
+\bibitem{cryptic2018} CRyPTIC Consortium and the 100,000 Genomes Project. Prediction of susceptibility to first-line tuberculosis drugs by DNA sequencing. \textit{New England Journal of Medicine}, 379(15):1403--1415, 2018.
+
+\bibitem{jumper2021alphafold} John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin {\v Z}{\'\i}dek, Anna Potapenko, et al. Highly accurate protein structure prediction with AlphaFold. \textit{Nature}, 596(7873):583--589, 2021.
+
+\bibitem{lin2023esm2} Zeming Lin, Halil Akin, Roshan Rao, Brian Hie, Zhongkai Zhu, Wenting Lu, Nikita Smetanin, Robert Verkuil, Ori Kabeli, Yaniv Shmueli, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. \textit{Science}, 379(6637):1123--1130, 2023.
+
+\bibitem{trott2010autodock} Oleg Trott and Arthur J. Olson. AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading. \textit{Journal of Computational Chemistry}, 31(2):455--461, 2010.
+
+\bibitem{eberhardt2021autodockvina} Jerome Eberhardt, Diogo Santos-Martins, Andreas F. Tillack, and Stefano Forli. AutoDock Vina 1.2.0: New docking methods, expanded force field, and python bindings. \textit{Journal of Chemical Information and Modeling}, 61(8):3891--3898, 2021.
+
+\bibitem{hunt2019mykrobe} Martin Hunt, Phelim Bradley, Sophia G. Lapierre, Sarah Heys, Martin Thomsit, Matthew B. Hall, Kerri M. Malone, Patricia Wintringer, Timothy M. Walker, Daniela M. Cirillo, et al. Antibiotic resistance prediction for Mycobacterium tuberculosis from genome sequence data with Mykrobe. \textit{Wellcome Open Research}, 4, 2019.
+
+\bibitem{hunt2017pathogenwatch} Martin Hunt, Alison E. Mather, Leonor Sanchez-Buso, Andrew J. Page, Julian Parkhill, Jacqueline A. Keane, and Simon R. Harris. ARIBA: rapid antimicrobial resistance genotyping directly from sequencing reads. \textit{Microbial Genomics}, 3(10), 2017.
+
+\bibitem{argimon2016pathogenwatch} Silvia Argimon, Khalil Abudahab, Richard J. E. Goater, Artemij Fedosejev, Jyothish Bhai, Corinna Glasner, Edward J. Feil, Matthew T. G. Holden, Corin A. Yeats, Hajo Grundmann, et al. Microreact: visualizing and sharing data for genomic epidemiology and phylogeography. \textit{Microbial Genomics}, 2(11), 2016.
+
+\bibitem{landrum2018clinvar} Melissa J. Landrum, Jennifer M. Lee, Mark Benson, Garth R. Brown, Chen Chao, Shanmuga Chitipiralla, Baoshan Gu, Jennifer Hart, Douglas Hoffman, Wonhee Jang, et al. ClinVar: improving access to variant interpretations and supporting evidence. \textit{Nucleic Acids Research}, 46(D1):D1062--D1067, 2018.
+
+\bibitem{karczewski2020gnomad} Konrad J. Karczewski, Laurent C. Francioli, Grace Tiao, Beryl B. Cummings, Jessica Alf{\"o}ldi, Qingbo Wang, Ryan L. Collins, Kristen M. Laricchia, Andrea Ganna, Daniel P. Birnbaum, et al. The mutational constraint spectrum quantified from variation in 141,456 humans. \textit{Nature}, 581(7809):434--443, 2020.
+
+\bibitem{henikoff1992blosum} Steven Henikoff and Jorja Henikoff. Amino acid substitution matrices from protein blocks. \textit{Proceedings of the National Academy of Sciences}, 89(22):10915--10919, 1992.
+
+\bibitem{chen2016xgboost} Tianqi Chen and Carlos Guestrin. XGBoost: A scalable tree boosting system. In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pages 785--794, 2016.
+
+\bibitem{platt1999probabilistic} John Platt et al. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. \textit{Advances in Large Margin Classifiers}, 10(3):61--74, 1999.
+
+\bibitem{benjamini1995controlling} Yoav Benjamini and Yosef Hochberg. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \textit{Journal of the Royal Statistical Society: Series B}, 57(1):289--300, 1995.
+
+\bibitem{cole1998tuberculosis} Stewart T. Cole, Roland Brosch, Julian Parkhill, Thierry Garnier, Carol Churcher, David Harris, Stephen V. Gordon, Karin Eiglmeier, Sophie Gas, C. E. Barry, et al. Deciphering the biology of Mycobacterium tuberculosis from the complete genome sequence. \textit{Nature}, 393(6685):537--544, 1998.
+
+\bibitem{somoskovi2001molecular} Akos Somoskovi, Linda M. Parsons, and Max Salfinger. The molecular basis of resistance to isoniazid, rifampin, and pyrazinamide in Mycobacterium tuberculosis. \textit{Respiratory Research}, 2(3):164, 2001.
+
+\bibitem{almeida2011molecular} Pedro Eduardo Almeida Almeida Da Silva and Juan Carlos Palomino. Molecular basis and mechanisms of drug resistance in Mycobacterium tuberculosis: classical and new drugs. \textit{Journal of Antimicrobial Chemotherapy}, 66(7):1417--1430, 2011.
+
+\bibitem{ramaswamy1998molecular} Srinivas Ramaswamy and James M. Mussec. Molecular genetic basis of antimicrobial agent resistance in Mycobacterium tuberculosis: 1998 update. \textit{Tuberculosis and Lung Disease}, 79(1):3--29, 1998.
+
+\bibitem{telenti1993detection} Amalio Telenti, Philip Imboden, Franco Marchesi, D. Lowrie, Stewart Cole, M. J. Colston, L. Matter, K. Schopfer, and T. Bodmer. Detection of rifampicin-resistance mutations in Mycobacterium tuberculosis. \textit{The Lancet}, 341(8846):647--650, 1993.
+
+\bibitem{takiff1994cloning} Howard E. Takiff, Lucia Salazar, Catalina Guerrero, Wolfgang Philipp, Wen Mei Huang, Barry Kreiswirth, Stewart T. Cole, William R. Jacobs, and Amalio Telenti. Cloning and nucleotide sequence of Mycobacterium tuberculosis gyrA and gyrB genes and detection of quinolone resistance mutations. \textit{Antimicrobial Agents and Chemotherapy}, 38(4):773--780, 1994.
+
+\bibitem{maruri2012systematic} Fernanda Maruri, Timothy R. Sterling, Andrea W. Kaiga, Amondrea Blackman, Yuri F. van der Heijden, Carolin Mayer, Emmanuelle Cambau, and Alexandra Aubry. A systematic review of gyrase mutations associated with fluoroquinolone-resistant Mycobacterium tuberculosis and a proposed gyrase numbering system. \textit{Journal of Antimicrobial Chemotherapy}, 67(4):819--831, 2012.
+
+\bibitem{aubry2006novel} Alexandra Aubry, Nicolas Veziris, Emmanuelle Cambau, Christine Truffot-Pernot, Vincent Jarlier, and L. Mark Fisher. Novel gyrase mutations in quinolone-resistant and -hypersusceptible clinical isolates of Mycobacterium tuberculosis: functional analysis of mutant enzymes. \textit{Antimicrobial Agents and Chemotherapy}, 50(1):104--112, 2006.
+
+\bibitem{li2018determination} Jie Li, Xiang Gao, Tao Luo, Jin Wu, Gang Sun, Qingyun Liu, Yi Jiang, Yanlin Zhang, Jie Mei, and Qian Gao. Determination of the fluoroquinolone resistance mechanism in Mycobacterium tuberculosis clinical isolates. \textit{Journal of Antimicrobial Chemotherapy}, 73(7):1768--1771, 2018.
+
+\bibitem{li2009sequence} Heng Li, Bob Handsaker, Alec Wysoker, Tim Fennell, Jue Ruan, Nils Homer, Gabor Marth, Goncalo Abecasis, Richard Durbin, and 1000 Genome Project Data Processing Subgroup. The sequence alignment/map format and SAMtools. \textit{Bioinformatics}, 25(16):2078--2079, 2009.
+
+\bibitem{li2013aligning} Heng Li. Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. \textit{arXiv preprint arXiv:1303.3997}, 2013.
+
+\bibitem{danecek2021twelve} Petr Danecek, James K. Bonfield, Jennifer Liddle, John Marshall, Valeriu Ohan, Martin O. Pollard, Andrew Whitwham, Thomas Keane, Shane A. McCarthy, Robert M. Davies, et al. Twelve years of SAMtools and BCFtools. \textit{GigaScience}, 10(2):giab008, 2021.
+
+\bibitem{walker2015whole} Timothy M. Walker, Thomas A. Kohl, Shaheed V. Omar, Jeff Hedge, Camilla Del Ojo Elias, Phelim Bradley, Zamin Iqbal, Silke Feuerriegel, Klaus E. Niehaus, Daniel J. Wilson, et al. Whole-genome sequencing for prediction of Mycobacterium tuberculosis drug susceptibility and resistance: a retrospective cohort study. \textit{The Lancet Infectious Diseases}, 15(10):1193--1202, 2015.
+
+\bibitem{coll2018rapid} Francesc Coll, Jody Phelan, Grant A. Hill-Cawthorne, Mridul B. Nair, Kim Mallard, Sidra Ali, Abdallah Musa Abdallah, Saad Alghamdi, Mona Alsomali, Aliyu Omar Ahmed, et al. Rapid determination of anti-tuberculosis drug resistance from whole-genome sequences. \textit{Genome Medicine}, 10(1):1--19, 2018.
+
+\bibitem{deurenberg2017application} Ruud H. Deurenberg, Erik Bathoorn, Monika A. Chlebowicz, Natacha Couto, Mithila Ferdous, Silvia Garc{\'\i}a-Cobos, Anna M. D. Kooistra-Smid, Erwin C. Raangs, Sigrid Rosema, Alida C. M. Veloo, et al. Application of next generation sequencing in clinical microbiology and infection prevention. \textit{Journal of Biotechnology}, 243:16--24, 2017.
+
+\bibitem{shendure2017expanding} Jay Shendure, Gregory M. Findlay, and Matthew W. Snyder. Genomic medicine. \textit{Cell}, 177(1):45--57, 2019.
+
+\bibitem{starita2017variant} Lea M. Starita, Nadav Ahituv, Maitreya J. Dunham, Jacob O. Kitzman, Frederick P. Roth, Georg Seelig, Jay Shendure, and Stanley Fields. Variant interpretation: functional assays to the rescue. \textit{The American Journal of Human Genetics}, 101(3):315--325, 2017.
+
+\bibitem{rentzsch2019cadd} Philipp Rentzsch, Daniela Witten, Gregory M. Cooper, Jay Shendure, and Martin Kircher. CADD: predicting the deleteriousness of variants throughout the human genome. \textit{Nucleic Acids Research}, 47(D1):D886--D894, 2019.
+
+\bibitem{adzhubei2010method} Ivan A. Adzhubei, Steffen Schmidt, Leonid Peshkin, Vasily E. Ramensky, Anna Gerasimova, Peer Bork, Alexey S. Kondrashov, and Shamil R. Sunyaev. A method and server for predicting damaging missense mutations. \textit{Nature Methods}, 7(4):248--249, 2010.
+
+\bibitem{kumar2009predicting} Prateek Kumar, Steven Henikoff, and Pauline C. Ng. Predicting the effects of coding non-synonymous variants on protein function using the SIFT algorithm. \textit{Nature Protocols}, 4(7):1073--1081, 2009.
+
+\bibitem{varadi2022alphafold} Mihaly Varadi, Stephen Anyango, Mandar Deshpande, Sreenath Nair, Cindy Natassia, Galabina Yordanova, David Yuan, Oana Stroe, Gemma Wood, Augustin Laydon, et al. AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. \textit{Nucleic Acids Research}, 50(D1):D439--D444, 2022.
+
+\bibitem{rao2021msa} Roshan M. Rao, Jason Liu, Robert Verkuil, Joshua Meier, John Canny, Pieter Abbeel, Tom Sercu, and Alexander Rives. MSA Transformer. In \textit{International Conference on Machine Learning}, pages 8844--8856. PMLR, 2021.
+
+\bibitem{meier2021language} Joshua Meier, Roshan Rao, Robert Verkuil, Jason Liu, Tom Sercu, and Alexander Rives. Language models enable zero-shot prediction of the effects of mutations on protein function. \textit{Advances in Neural Information Processing Systems}, 34:29287--29303, 2021.
+
+\bibitem{phillips2009shedding} Patrick C. Phillips. Shedding light on selection. \textit{Nature Reviews Genetics}, 9(11):855--867, 2008.
+
+\bibitem{martincorena2017universal} Inigo Martincorena, Keiran M. Raine, Moritz Gerstung, Kevin J. Dawson, Kerstin Haase, Peter Van Loo, Helen Davies, Michael R. Stratton, and Peter J. Campbell. Universal patterns of selection in cancer and somatic tissues. \textit{Cell}, 171(5):1029--1041, 2017.
+
+\bibitem{farhat2013genomic} Maha R. Farhat, B. Jesse Shapiro, Karen J. Kieser, Razvan Sultana, Karen R. Jacobson, Tommie C. Victor, Robin M. Warren, Elizabeth M. Streicher, Alistair Calver, Alex Sloutsky, et al. Genomic analysis identifies targets of convergent positive selection in drug-resistant Mycobacterium tuberculosis. \textit{Nature Genetics}, 45(10):1183--1189, 2013.
+
+\bibitem{vargas2023convergent} Roger Vargas, Luca Freschi, Maximillian Marin, L. Elaine Epperson, Melissa Smith, Irina Oussenko, Dawn Durbin, Michael Strong, Jose I. Vasquez, Sweta Sarkar, et al. Convergent evolution and purifying selection in the pncA gene of Mycobacterium tuberculosis. \textit{Proceedings of the National Academy of Sciences}, 118(36):e2104088118, 2021.
+
+\bibitem{seabolt2024patric} Robert D. Olson, Rida Assaf, Thomas Brettin, Neal Conrad, Clark Cucinell, James J. Davis, Donald M. Dempsey, Allan Dickerman, Emily M. Dietrich, Ronald W. Kenyon, et al. BV-BRC: the Bacterial and Viral Bioinformatics Resource Center. \textit{Nucleic Acids Research}, 51(D1):D678--D689, 2023.
+
+\bibitem{leinonen2010sequence} Rasko Leinonen, Hideaki Sugawara, Martin Shumway, and International Nucleotide Sequence Database Collaboration. The sequence read archive. \textit{Nucleic Acids Research}, 39(suppl\_1):D19--D21, 2011.
+
+\bibitem{casali2014evolution} Nicola Casali, Vladyslav Nikolayevskyy, Yanina Balabanova, Simon R. Harris, Olga Ignatyeva, Irina Kontsevaya, J{\"o}rg Corander, Josephine M. Bryant, Julian Parkhill, Sergey Nejentsev, et al. Evolution and transmission of drug-resistant tuberculosis in a Russian population. \textit{Nature Genetics}, 46(3):279--286, 2014.
+
+\bibitem{manson2017genomic} Abigail L. Manson, Travis J. Wengenack, Deepak Abeel, Alice M. Gous, Frik Sirgel, Christian Utpatel, Sara Shashkina, Krystle L. Reagan, Thomas A. Kohl, Michael Naumann, et al. Genomic analysis of globally diverse Mycobacterium tuberculosis strains provides insights into the emergence and spread of multidrug resistance. \textit{Nature Genetics}, 49(7):1070--1078, 2017.
+
+\bibitem{hazbon2006population} Manzour Hernando Hazb{\'o}n, Mar{\'\i}a del Socorro Orozco, Luis A. Labrada, Rub{\'e}n Tovar, Kevin A. Weigel, and Peter C. Wengenack. Population genetics study of isoniazid resistance mutations and evolution of multidrug-resistant Mycobacterium tuberculosis. \textit{Antimicrobial Agents and Chemotherapy}, 50(8):2640--2649, 2006.
+
+\bibitem{ioerger2010automated} Thomas R. Ioerger, Shihai Feng, Kenisha Chen, Matthew B. Schultz, James C. Sacchettini, and David Alland. Automated identification of drug resistance mutations in Mycobacterium tuberculosis from whole-genome sequences. \textit{Genome Research}, 20(5):613--623, 2010.
+
+\bibitem{phelan2016mycobacterium} Jody E. Phelan, Denise M. O'Sullivan, Diana Machado, Jorge Ramos, Yaa E. A. Oppong, Susana Campino, John E. O'Grady, Ruth McNerney, David G. Hibberd, Miguel Viveiros, et al. Mycobacterium tuberculosis whole genome sequencing and protein structure modelling provides insights into anti-tuberculosis drug resistance. \textit{BMC Medicine}, 14(1):1--17, 2016.
+
+\end{thebibliography}
+
+\end{document}

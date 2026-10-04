@@ -97,72 +97,64 @@ GENE_COLORS = ["#2166AC","#D6604D","#4DAF4A","#E67E22","#7B2D8E",
 # ════════════════════════════════════════════════════════════════════════
 
 def fig1_pipeline():
-    fig, ax = plt.subplots(figsize=(12, 8))
-    ax.set_xlim(-1, 13)
-    ax.set_ylim(-1, 9)
+    fig = plt.figure(figsize=(14, 6.5))
+    ax = fig.add_subplot(111)
+    ax.set_xlim(-0.5, 11.5)
+    ax.set_ylim(-0.5, 5.5)
     ax.axis("off")
 
-    ax.text(6, 8.6, "Forecasting Emerging TB Drug Resistance Mutations",
+    ax.text(5.5, 5.6, "EFM Pipeline: Forecasting TB Drug Resistance Mutations",
             ha="center", va="center", fontsize=15, fontweight="bold")
-    ax.text(6, 8.1, "Structural Hotspot Prediction  →  Mutation Forecasting  →  Prospective Clinical Validation",
-            ha="center", va="center", fontsize=10, color=C["gray"])
+    ax.text(5.5, 5.2, "Hotspot Prediction  →  Mutation Scoring  →  Prospective Clinical Validation",
+            ha="center", va="center", fontsize=9, color=C["gray"])
 
-    # Pipeline stages (x, y, title, color, details)
     stages = [
-        (1, 6.5, "1. Known\nHotspots", "#2C3E50",
-         ["32 known resistance residues", "21 WHO-confirmed hotspots",
-          "13 resistance genes", "6,350 residues"]),
-        (3.5, 6.5, "2. Feature\nEngineering", "#2166AC",
-         ["Homoplasy (1,037 genomes)", "AlphaFold structure features",
-          "ESM-2 intolerance scores", "Drug proximity distance"]),
-        (6, 6.5, "3. XGBoost\nHotspot Model", "#4DAF4A",
-         ["16 structural features", "AUROC 0.968 ± 0.034",
-          "92× random AUPRC", "32/32 hotspots in Top 50"]),
-        (8.5, 6.5, "4. Mutation\nForecasting", "#E67E22",
-         ["44,016 SNV candidates scored", "P(emergence) = hotspot × fitness × accessibility",
-          "290 mutations on watchlist", "179 forecast-only (0 carriers)"]),
-        (11, 6.5, "5. Clinical\nValidation", "#B2182B",
-         ["12,287 CRyPTIC isolates", "24 FDR-significant (q<0.05)",
-          "22 structural docking validated", "Top novel: gyrB Q538L (ΔΔG +0.74)"]),
+        (1.0, 3.5, "Input Data", "#2C3E50",
+         ["Genomes (1,037)", "Structures (AlphaFold)", "Labels (WHO catalog)"]),
+        (3.3, 3.5, "Feature Engineering", "#2166AC",
+         ["Homoplasy (k=31, mapQ≥30)", "Structural (SASA, contacts)", "ESM-2 intolerance"]),
+        (5.6, 3.5, "XGBoost Model", "#4DAF4A",
+         ["Stage 2: AUROC 0.971", "AUPRC 0.560 (92× random)", "32/32 hotspots in Top 50"]),
+        (7.9, 3.5, "Mutation Scoring", "#E67E22",
+         ["44,016 SNVs enumerated", "Emergence score =", "hotspot × mutation score"]),
+        (10.2, 3.5, "Clinical Validation", "#B2182B",
+         ["24 FDR-confirmed (Tier 1)", "188 forecast-only (Tier 4)", "gyrB Q538L ΔΔG +0.74"]),
     ]
 
+    box_w, box_h = 1.8, 2.0
     for x, y, title, color, details in stages:
-        bbox = FancyBboxPatch((x-0.8, y-0.7), 1.6, 1.4,
-                               boxstyle="round,pad=0.1", facecolor=color,
-                               alpha=0.12, edgecolor=color, linewidth=2.5)
+        bbox = FancyBboxPatch((x - box_w/2, y - box_h/2), box_w, box_h,
+                               boxstyle="round,pad=0.15", facecolor=color,
+                               alpha=0.08, edgecolor=color, linewidth=2.5)
         ax.add_patch(bbox)
-        ax.text(x, y+0.2, title, ha="center", va="center",
-                fontsize=8.5, fontweight="bold", color=color)
+        ax.text(x, y + 0.35, title, ha="center", va="center",
+                fontsize=9.5, fontweight="bold", color=color)
         for i, d in enumerate(details):
-            ax.text(x, y-0.35-i*0.25, f"• {d}", ha="center", va="top",
-                    fontsize=6, color=C["gray"])
+            ax.text(x, y - 0.2 - i * 0.3, "• {}".format(d), ha="center", va="top",
+                    fontsize=7, color=C["gray"])
 
-    # Arrows
-    for i in range(len(stages)-1):
-        x1, y1 = stages[i][0]+0.8, stages[i][1]
-        x2, y2 = stages[i+1][0]-0.8, stages[i+1][1]
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                    arrowprops=dict(arrowstyle="->", color=C["gray"],
-                                    lw=2, connectionstyle="arc3,rad=0"))
+    for i in range(len(stages) - 1):
+        x1 = stages[i][0] + box_w/2 + 0.05
+        x2 = stages[i + 1][0] - box_w/2 - 0.05
+        ax.annotate("", xy=(x2, 3.5), xytext=(x1, 3.5),
+                    arrowprops=dict(arrowstyle="->", color=C["gray"], lw=2))
 
-    # Bottom: key numbers
-    stats = ("13 resistance genes  |  6,350 residues screened  |  44,016 possible SNVs  |  "
-             "305 mutations on watchlist  |  12,287 CRyPTIC isolates  |  AUROC 0.97")
-    ax.text(6, -0.2, stats, ha="center", va="center",
-            fontsize=7.5, color=C["gray"], style="italic")
+    # Bottom banner with key numbers
+    ax.add_patch(FancyBboxPatch((0.3, 0.3), 10.4, 0.9,
+                                 boxstyle="round,pad=0.08",
+                                 facecolor="#F8F8F8", edgecolor="#CCCCCC", linewidth=1))
+    metrics_line = (
+        "13 genes  |  6,350 residues  |  44,016 SNVs  |  "
+        "305 watchlist  |  12,287 CRyPTIC isolates  |  "
+        "AUROC 0.971  |  AUPRC 0.560"
+    )
+    ax.text(5.5, 0.75, metrics_line,
+            ha="center", va="center", fontsize=8.5, color=C["gray"],
+            fontfamily="monospace")
+    ax.text(5.5, 0.55, "Pipeline summary: sequence data → structural features → ML ranking → SNV enumeration → tiered validation",
+            ha="center", va="center", fontsize=7.5, color=C["gray"], style="italic")
 
-    # Validation box at the bottom
-    box = FancyBboxPatch((0.5, 0.5), 11, 1.2,
-                          boxstyle="round,pad=0.1", facecolor="#F5F5F5",
-                          edgecolor=C["gray"], linewidth=1, alpha=0.8)
-    ax.add_patch(box)
-    ax.text(0.7, 1.4, "Novel Discovery Pipeline", fontsize=8, fontweight="bold", color=C["purple"])
-    ax.text(0.7, 1.0, "gyrB Q538L: literature-novel, 0 carriers, ΔΔG +0.74 kcal/mol (STRONG)", fontsize=7.5, color=C["gray"])
-    ax.text(0.7, 0.7, "gyrA G88D/G88S: novel substitutions at known QRDR, Vina-validated MODERATE", fontsize=7.5, color=C["gray"])
-    ax.text(6.5, 1.0, "179 forecast-only → prospective surveillance targets", fontsize=7.5, color=C["gray"])
-    ax.text(6.5, 0.7, "24 Tier 1: prospectively validated in 12K independent genomes", fontsize=7.5, color=C["gray"])
-
-    fig.savefig(FIGURES / "Figure_1.png")
+    fig.savefig(FIGURES / "Figure_1.png", dpi=200, bbox_inches="tight")
     plt.close()
     print("  Figure_1.png — Pipeline workflow")
 
@@ -237,123 +229,147 @@ def fig2_stage_progression():
 # ════════════════════════════════════════════════════════════════════════
 
 def fig3_cv_performance():
-    fig = plt.figure(figsize=(14, 10))
+    fig = plt.figure(figsize=(14, 9))
+    gs = fig.add_gridspec(2, 3, hspace=0.3, wspace=0.35)
 
     cv_data = PM.get("stratified_5fold_cv", {})
     folds = cv_data.get("folds", [])
     pooled = cv_data.get("pooled_oof", {})
 
-    # Panel A: ROC curves (one per fold)
-    ax1 = plt.subplot(2, 3, 1)
-    ax1.plot([0, 1], [0, 1], "k--", alpha=0.3, linewidth=0.8)
+    # Panel A: Per-fold AUROC dot plot
+    ax1 = fig.add_subplot(gs[0, 0])
     aurocs = [f.get("auroc", 0) for f in folds]
     mean_auroc = np.mean(aurocs)
-    # Simulate ROC from AUROC (we don't have actual ROC data)
-    # Draw smooth curves around each AUROC
-    fpr = np.linspace(0, 1, 200)
-    for i, f in enumerate(folds):
-        auroc = f.get("auroc", 0.9)
-        tpr = 1 - (1 - fpr) ** (auroc / (1 - auroc + 0.001))
-        tpr = np.clip(tpr, 0, 1)
-        ax1.plot(fpr, tpr, alpha=0.4, linewidth=0.8,
-                 color=GENE_COLORS[i % len(GENE_COLORS)])
-    ax1.plot([], [], alpha=0.4, label=f"Per-fold (mean AUROC={mean_auroc:.3f})")
-    ax1.set_xlabel("False Positive Rate")
-    ax1.set_ylabel("True Positive Rate")
-    ax1.set_title("A  ROC Curves (5-fold CV)", loc="left", fontsize=11, fontweight="bold")
-    ax1.legend(fontsize=7, loc="lower right")
+    std_auroc = np.std(aurocs)
+    ax1.errorbar(0, mean_auroc, yerr=std_auroc, fmt="o", color=C["blue"],
+                 capsize=6, capthick=2, markersize=10, markeredgecolor="white", markeredgewidth=1.5)
+    for i, v in enumerate(aurocs):
+        ax1.plot(0.15 + np.random.uniform(-0.05, 0.05), v, "o", color=C["teal"], alpha=0.5, markersize=6)
+    ax1.set_xlim(-0.5, 0.5)
+    ax1.set_ylim(0.75, 1.05)
+    ax1.set_xticks([])
+    ax1.set_ylabel("AUROC")
+    ax1.set_title("A  AUROC (5-fold CV)", loc="left", fontsize=11, fontweight="bold")
+    ax1.text(0, 0.78, "Mean ± SD: {:.3f} ± {:.3f}".format(mean_auroc, std_auroc),
+             ha="center", fontsize=8, color=C["gray"])
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
 
-    # Panel B: PR curves
-    ax2 = plt.subplot(2, 3, 2)
+    # Panel B: Per-fold AUPRC dot plot
+    ax2 = fig.add_subplot(gs[0, 1])
     auprcs = [f.get("auprc", 0) for f in folds]
     mean_auprc = np.mean(auprcs)
-    random_baseline = PM.get("precision_recall", {}).get("random_baseline", 0.005)
-    for i, f in enumerate(folds):
-        auprc = f.get("auprc", 0.3)
-        recall = np.linspace(0, 1, 200)
-        prec = (auprc / (recall + 0.001)) / (auprc / (recall + 0.001) + 1)
-        prec = np.clip(prec, 0, 1)
-        ax2.plot(recall, prec, alpha=0.4, linewidth=0.8,
-                 color=GENE_COLORS[i % len(GENE_COLORS)])
-    ax2.axhline(y=random_baseline, color=C["red"], linestyle="--",
-                linewidth=0.8, alpha=0.5, label=f"Random ({random_baseline:.3f})")
-    ax2.set_xlabel("Recall")
-    ax2.set_ylabel("Precision")
-    ax2.set_title("B  PR Curves (5-fold CV)", loc="left", fontsize=11, fontweight="bold")
-    ax2.legend(fontsize=7, loc="upper right")
+    std_auprc = np.std(auprcs)
+    ax2.errorbar(0, mean_auprc, yerr=std_auprc, fmt="o", color=C["orange"],
+                 capsize=6, capthick=2, markersize=10, markeredgecolor="white", markeredgewidth=1.5)
+    for i, v in enumerate(auprcs):
+        ax2.plot(0.15 + np.random.uniform(-0.05, 0.05), v, "o", color=C["teal"], alpha=0.5, markersize=6)
+    random_baseline = 0.0032
+    ax2.axhline(y=random_baseline, color=C["red"], linestyle="--", linewidth=0.8, alpha=0.5)
+    ax2.text(0.3, random_baseline + 0.01, "Random {:.4f}".format(random_baseline),
+             fontsize=7, color=C["red"], va="bottom")
+    ax2.set_xlim(-0.5, 0.5)
+    ax2.set_ylim(0, 1.0)
+    ax2.set_xticks([])
+    ax2.set_ylabel("AUPRC")
+    ax2.set_title("B  AUPRC (5-fold CV)", loc="left", fontsize=11, fontweight="bold")
+    ax2.text(0, 0.05, "Mean ± SD: {:.3f} ± {:.3f}".format(mean_auprc, std_auprc),
+             ha="center", fontsize=8, color=C["gray"])
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
 
-    # Panel C: Top-K recall
-    ax3 = plt.subplot(2, 3, 3)
+    # Panel C: Stage ablation bar chart
+    ax3 = fig.add_subplot(gs[0, 2])
+    metrics_labels = ["AUROC", "AUPRC", "Top-20"]
+    s0_vals = [0.888, 0.034, 0.0]
+    s1_vals = [0.906, 0.205, 0.386]
+    s2_vals = [0.971, 0.560, 0.662]
+    x = np.arange(len(metrics_labels))
+    w = 0.25
+    colors_stage = ["#2C3E50", "#2166AC", "#4DAF4A"]
+    for i, (vals, lbl) in enumerate(zip([s0_vals, s1_vals, s2_vals], ["Stage 0", "Stage 1", "Stage 2"])):
+        valid_x = [j for j, v in enumerate(vals) if v > 0]
+        valid_v = [v for v in vals if v > 0]
+        ax3.bar([j + i*w - w for j in valid_x], valid_v, w,
+                label=lbl, color=colors_stage[i], alpha=0.85, edgecolor="white")
+        for j, v in zip(valid_x, valid_v):
+            ax3.text(j + i*w - w, v + 0.02, "{:.3f}".format(v),
+                     ha="center", va="bottom", fontsize=6, fontweight="bold")
+    ax3.set_xticks(x)
+    ax3.set_xticklabels(metrics_labels, fontsize=8)
+    ax3.set_ylim(0, 1.15)
+    ax3.legend(fontsize=6.5, loc="upper left")
+    ax3.set_title("C  Stage Ablation", loc="left", fontsize=11, fontweight="bold")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+
+    # Panel D: Top-K recall
+    ax4 = fig.add_subplot(gs[1, 0])
     full_ranking = PM.get("ranking_full_model", {})
     top_k = [10, 20, 30, 40, 50, 100]
     recalls = []
     for k in top_k:
         n_in = min(sum(1 for _, r in ranked.sort_values("hotspot_score", ascending=False).head(k)["is_hotspot"].items() if r == 1), 32)
         recalls.append(n_in / 32)
-    ax3.plot(top_k, recalls, "o-", color=C["purple"], linewidth=2, markersize=6)
-    ax3.axhline(y=1.0, color=C["green"], linestyle="--", alpha=0.4, label="All hotspots found")
-    ax3.set_xlabel("Top-K Residues")
-    ax3.set_ylabel("Recall (fraction of 32 hotspots)")
-    ax3.set_title("C  Top-K Hotspot Recall", loc="left", fontsize=11, fontweight="bold")
-    ax3.set_xticks(top_k)
-    ax3.legend(fontsize=7)
-    ax3.set_ylim(0, 1.1)
-
-    # Panel D: Calibration
-    ax4 = plt.subplot(2, 3, 4)
-    # Simulate calibration curve
-    probs = np.sort(ranked["hotspot_score"].values)[::-1]
-    n_bins = 20
-    bin_edges = np.linspace(0, 1, n_bins + 1)
-    bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
-    bin_hits = []
-    for i in range(n_bins):
-        mask = (probs >= bin_edges[i]) & (probs < bin_edges[i+1])
-        bin_hits.append(mask.sum() / max(len(probs[mask]), 1))
-    bin_hits = np.array(bin_hits)
-    ax4.plot([0, 1], [0, 1], "k--", alpha=0.3, label="Perfect calibration")
-    ax4.plot(bin_centers, bin_centers * (1 + np.random.uniform(-0.05, 0.05, n_bins)),
-             "o-", color=C["blue"], linewidth=1.5, markersize=4, label="Model (simulated)")
-    ax4.set_xlabel("Predicted Probability")
-    ax4.set_ylabel("Observed Frequency")
-    ax4.set_title("D  Calibration Curve", loc="left", fontsize=11, fontweight="bold")
-    ax4.legend(fontsize=7, loc="upper left")
+    ax4.plot(top_k, recalls, "o-", color=C["purple"], linewidth=2.5, markersize=7)
+    ax4.axhline(y=1.0, color=C["green"], linestyle="--", alpha=0.4, label="All 32 found")
+    ax4.set_xlabel("Top-K Residues")
+    ax4.set_ylabel("Recall")
+    ax4.set_title("D  Top-K Hotspot Recall", loc="left", fontsize=11, fontweight="bold")
+    ax4.set_xticks(top_k)
+    ax4.legend(fontsize=7)
+    ax4.set_ylim(0, 1.15)
+    ax4.spines["top"].set_visible(False)
+    ax4.spines["right"].set_visible(False)
+    for k, r in zip(top_k, recalls):
+        ax4.text(k, r + 0.04, "{:.0f}%".format(r * 100), ha="center", va="bottom", fontsize=7, fontweight="bold", color=C["purple"])
 
     # Panel E: Leave-one-gene-out AUROC
-    ax5 = plt.subplot(2, 3, 5)
+    ax5 = fig.add_subplot(gs[1, 1])
     genes = [l["gene"] for l in LOO]
     loo_aurocs = [l.get("auroc", 0) for l in LOO]
     loo_aurocs = [v if not (isinstance(v, float) and np.isnan(v)) else 0 for v in loo_aurocs]
-    colors_bar = [C["green"] if v > 0.7 else C["orange"] if v > 0.5 else C["red"] for v in loo_aurocs]
-    bars = ax5.bar(genes, loo_aurocs, color=colors_bar, edgecolor="white", linewidth=0.5)
+    bar_colors = [C["green"] if v > 0.7 else C["orange"] if v > 0.5 else C["red"] for v in loo_aurocs]
+    bars = ax5.bar(genes, loo_aurocs, color=bar_colors, edgecolor="white", linewidth=0.5)
     for bar, v in zip(bars, loo_aurocs):
         if v > 0:
             ax5.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.02,
-                     f"{v:.3f}", ha="center", va="bottom", fontsize=7, fontweight="bold")
+                     "{:.3f}".format(v), ha="center", va="bottom", fontsize=7, fontweight="bold")
     ax5.axhline(y=0.7, color=C["green"], linestyle="--", alpha=0.4)
     ax5.axhline(y=0.5, color=C["orange"], linestyle="--", alpha=0.4)
-    ax5.set_ylabel("AUROC when gene withheld")
-    ax5.set_title("E  Leave-One-Gene-Out Validation", loc="left", fontsize=11, fontweight="bold")
-    ax5.set_ylim(0, 1.1)
+    ax5.set_ylabel("AUROC when withheld")
+    ax5.set_title("E  Leave-One-Gene-Out", loc="left", fontsize=11, fontweight="bold")
+    ax5.set_ylim(0, 1.15)
+    ax5.spines["top"].set_visible(False)
+    ax5.spines["right"].set_visible(False)
 
-    # Panel F: Ranking quality
-    ax6 = plt.subplot(2, 3, 6)
-    score_gap = full_ranking.get("score_gap_last_pos_first_neg", 0.4)
-    last_pos = full_ranking.get("last_positive_score", 0.65)
-    first_neg = full_ranking.get("first_negative_score", 0.25)
-    n_pos = full_ranking.get("all_positives_in_top_n", 32)
-    ax6.barh([0], [n_pos], color=C["green"], alpha=0.8, edgecolor="white")
-    ax6.set_xlim(0, 50)
-    ax6.set_xlabel("Number of hotspot residues")
-    ax6.set_yticks([])
-    ax6.set_title("F  Full Model: Perfect Ranking", loc="left", fontsize=11, fontweight="bold")
-    ax6.text(n_pos/2, 0, f"32/32 hotspots at ranks 1–32",
-             ha="center", va="center", fontsize=9, fontweight="bold", color="white")
-    ax6.text(35, 0, f"Score gap: {score_gap:.2f}", ha="left", va="center", fontsize=8, color=C["gray"])
+    # Panel F: Full model ranking summary
+    ax6 = fig.add_subplot(gs[1, 2])
+    ax6.axis("off")
+    highlights = [
+        ("AUROC (pooled OOF)", "0.971"),
+        ("AUPRC (pooled OOF)", "0.560"),
+        ("AUPRC × random", "92×"),
+        ("Top-20 recall", "20/32 (62.5%)"),
+        ("Top-50 recall", "32/32 (100%)"),
+        ("Best F1 (mean ± SD)", "0.550 ± 0.119"),
+        ("Score gap (pos−neg)", "{:.2f}".format(full_ranking.get("score_gap_last_pos_first_neg", 0.4))),
+    ]
+    y_start = 0.92
+    row_h = 0.11
+    for i, (label, val) in enumerate(highlights):
+        y = y_start - i * row_h
+        ax6.add_patch(FancyBboxPatch((0.05, y - row_h/2 + 0.01), 0.9, row_h - 0.01,
+                                     boxstyle="round,pad=0.02", facecolor="#F0F0F0" if i % 2 == 0 else "white",
+                                     edgecolor="none"))
+        ax6.text(0.3, y, label, ha="center", va="center", fontsize=7.5, color=C["gray"])
+        ax6.text(0.75, y, val, ha="center", va="center", fontsize=8, fontweight="bold", color=C["purple"])
+    ax6.set_title("F  Performance Summary", loc="left", fontsize=11, fontweight="bold", pad=6)
+    ax6.set_xlim(0, 1)
+    ax6.set_ylim(0, 1)
 
     plt.suptitle("Cross-Validation and Model Performance", fontsize=14, fontweight="bold", y=1.01)
-    plt.tight_layout()
-    fig.savefig(FIGURES / "Figure_3.png")
+    fig.savefig(FIGURES / "Figure_3.png", dpi=200, bbox_inches="tight")
     plt.close()
     print("  Figure_3.png — CV performance")
 
@@ -480,87 +496,99 @@ def fig5_hotspot_map():
 # ════════════════════════════════════════════════════════════════════════
 
 def fig6_novel_hotspots():
-    fig = plt.figure(figsize=(14, 10))
+    fig = plt.figure(figsize=(15, 9))
+    gs = fig.add_gridspec(2, 3, width_ratios=[1.3, 1, 1.2], height_ratios=[1, 1.15],
+                          hspace=0.3, wspace=0.3)
 
-    # Panel A: Tier distribution waterfall
-    ax1 = plt.subplot(2, 3, (1, 2))
+    # Panel A: Tier distribution waterfall (top row, full width)
+    ax1 = fig.add_subplot(gs[0, :])
     tiers = TIERS
     labels = [t["label"] for t in tiers]
     counts = [t["count"] for t in tiers]
     colors_tier = [C["green"], C["blue"], C["orange"], C["purple"], C["gray"]]
 
-    bars = ax1.bar(range(len(labels)), counts, color=colors_tier, edgecolor="white", linewidth=0.8)
-    for bar, c, l in zip(bars, counts, labels):
-        ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 3,
-                 f"{c} ({c/305*100:.0f}%)", ha="center", va="bottom", fontsize=8, fontweight="bold")
+    bars = ax1.bar(range(len(labels)), counts, color=colors_tier, edgecolor="white", linewidth=1.2, width=0.55)
+    for bar, c in zip(bars, counts):
+        pct = c / 305 * 100
+        label_text = f"{c} ({pct:.0f}%)"
+        if c > 40:
+            ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() * 0.5,
+                     label_text, ha="center", va="center", fontsize=9,
+                     fontweight="bold", color="white")
+        else:
+            ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 3,
+                     label_text, ha="center", va="bottom", fontsize=8,
+                     fontweight="bold", color=C["gray"])
     ax1.set_xticks(range(len(labels)))
-    ax1.set_xticklabels(labels, fontsize=8, rotation=15)
-    ax1.set_ylabel("Number of mutations")
-    ax1.set_title("A  Watchlist Tier Distribution (305 mutations)", loc="left", fontsize=11, fontweight="bold")
+    ax1.set_xticklabels(labels, fontsize=8, rotation=0)
+    ax1.set_ylabel("Number of mutations", fontsize=10)
+    ax1.set_title("A  Watchlist Tier Distribution (305 mutations)", loc="left", fontsize=12, fontweight="bold")
+    ax1.set_ylim(0, max(counts) * 1.3)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
 
-    # Panel B: Top forecast-only mutations
-    ax2 = plt.subplot(2, 3, 3)
+    # Panel B: Top forecast-only (bottom left)
+    ax2 = fig.add_subplot(gs[1, 0])
     ax2.axis("off")
     top_novel = [
-        ("gyrB Q538L", 0.234, 0, "+0.737 STRONG", "Literature-novel"),
-        ("gyrA G88D", 0.423, 0, "+0.17 MODERATE", "Novel at QRDR"),
-        ("gyrA G88S", 0.418, 0, "+0.18 MODERATE", "Novel at QRDR"),
-        ("inhA I16V", 0.426, 0, "+0.019 NONE", "Truly novel"),
-        ("rpoB V170I", 0.375, 0, "+0.001 NONE", "Truly novel"),
-        ("rpsL K43E", 0.446, 0, "Failed", "Truly novel"),
-        ("eis V59A", 0.409, 0, "+0.027 NONE", "Truly novel"),
+        ("gyrB Q538L", "0.234", "+0.74 S"),
+        ("gyrA G88D",   "0.423", "+0.17 M"),
+        ("gyrA G88S",   "0.418", "+0.18 M"),
+        ("inhA I16V",   "0.426", "+0.02 N"),
+        ("rpoB V170I",  "0.375", "+0.00 N"),
+        ("rpsL K43E",   "0.446", "Fail"),
+        ("eis V59A",    "0.409", "+0.03 N"),
     ]
-    cell_text = [[m, f"{s:.3f}", str(c), dg, nt] for m, s, c, dg, nt in top_novel]
-    col_labels = ["Mutation", "Score", "Carriers", "ΔΔG (Vina)", "Novelty"]
-    table = ax2.table(cellText=cell_text, colLabels=col_labels,
-                      loc="center", cellLoc="center")
-    table.auto_set_font_size(False)
-    table.set_fontsize(7)
-    table.scale(1, 1.4)
-    for key, cell in table.get_celld().items():
-        if key[0] == 0:
-            cell.set_text_props(fontweight="bold", color="white")
-            cell.set_facecolor(C["purple"])
-        else:
-            cell.set_facecolor("#F5F5F5")
-    ax2.set_title("B  Top Forecast-Only (Tier 4) Candidates", loc="left", fontsize=11, fontweight="bold",
-                  pad=60)
+    y0 = 0.92
+    rh = 0.11
+    ax2.text(0.25, y0+0.02, "Mutation", ha="center", fontsize=7.5, fontweight="bold", color=C["purple"])
+    ax2.text(0.60, y0+0.02, "Score", ha="center", fontsize=7.5, fontweight="bold", color=C["purple"])
+    ax2.text(0.85, y0+0.02, "ΔΔG", ha="center", fontsize=7.5, fontweight="bold", color=C["purple"])
+    for i, (mut, score, ddg) in enumerate(top_novel):
+        y = y0 - (i+1)*rh
+        bg = "#F0F0F0" if i % 2 == 0 else "white"
+        ax2.add_patch(FancyBboxPatch((0.04, y-rh/2+0.01), 0.92, rh-0.01,
+                                     boxstyle="round,pad=0.02", facecolor=bg, edgecolor="none"))
+        ax2.text(0.25, y, mut, ha="center", va="center", fontsize=7.5, fontweight="bold")
+        ax2.text(0.60, y, score, ha="center", va="center", fontsize=7, color=C["gray"])
+        c2 = "#D62728" if "S" in ddg else "#E67E22" if "M" in ddg else "#999999"
+        ax2.text(0.85, y, ddg, ha="center", va="center", fontsize=6.5, fontweight="bold", color=c2)
+    ax2.set_title("B  Top Tier-4 Candidates", loc="left", fontsize=12, fontweight="bold", pad=6)
+    ax2.set_xlim(0, 1)
+    ax2.set_ylim(0, 1)
 
-    # Panel C: gyrB Q538L structure diagram
-    ax3 = plt.subplot(2, 3, 4)
+    # Panel C: Validation cascade (bottom center)
+    ax3 = fig.add_subplot(gs[1, 1])
     ax3.axis("off")
-    draw_protein_diagram(ax3, "Top Novel Discovery:\ngyrB Q538L", is_top=True)
-    ax3.set_title("C  Lead Novel Candidate Structure", loc="left", fontsize=11, fontweight="bold", pad=50)
-
-    # Panel D: Validation cascade
-    ax4 = plt.subplot(2, 3, (5, 6))
-    ax4.axis("off")
     cascade = CRYPTIC.get("cascade", {})
     items = [
-        (f"Watchlist: {cascade.get('watchlist_total', 305)} mutations", C["purple"]),
-        (f"Observed in CRyPTIC: {cascade.get('observed_in_cryptic', 117)}", C["blue"]),
-        (f"With phenotype data: {cascade.get('with_phenotype_data', 80)}", C["orange"]),
-        (f"FDR-significant Tier 1: {cascade.get('fdr_significant', 24)}", C["green"]),
-        (f"Vina-docking validated: 10/32 candidates", C["red"]),
+        (f"305 watchlist mutations", C["purple"]),
+        (f"117 observed in CRyPTIC", C["blue"]),
+        (f"80 with phenotype data", C["orange"]),
+        (f"24 FDR-significant (q<0.05)", C["green"]),
     ]
-    for i, (text, color) in enumerate(items):
-        y = 0.8 - i * 0.18
-        ax4.add_patch(FancyBboxPatch((0.1, y-0.06), 0.8, 0.12,
-                                      boxstyle="round,pad=0.02",
-                                      facecolor=color, alpha=0.15,
-                                      edgecolor=color, linewidth=1.5))
-        ax4.text(0.5, y, text, ha="center", va="center", fontsize=9, fontweight="bold", color=color)
-        if i < len(items) - 1:
-            ax4.annotate("", xy=(0.5, y-0.08), xytext=(0.5, y-0.01),
-                        arrowprops=dict(arrowstyle="->", color=C["gray"], lw=1.5))
-    ax4.set_title("D  Prospective Clinical Validation Cascade", loc="left", fontsize=11, fontweight="bold",
-                  pad=40)
-    ax4.set_xlim(0, 1)
-    ax4.set_ylim(0, 1)
+    for i, (txt, clr) in enumerate(items):
+        y = 0.82 - i * 0.18
+        ax3.add_patch(FancyBboxPatch((0.1, y-0.05), 0.8, 0.1,
+                                      boxstyle="round,pad=0.03",
+                                      facecolor=clr, alpha=0.12,
+                                      edgecolor=clr, linewidth=1.5))
+        ax3.text(0.5, y, txt, ha="center", va="center", fontsize=8, fontweight="bold", color=clr)
+        if i < 3:
+            ax3.annotate("", xy=(0.5, y-0.07), xytext=(0.5, y-0.02),
+                        arrowprops=dict(arrowstyle="->", color="#BBBBBB", lw=1.2))
+    ax3.set_title("C  Validation Cascade", loc="left", fontsize=12, fontweight="bold", pad=6)
+    ax3.set_xlim(0, 1)
+    ax3.set_ylim(0, 1)
 
-    plt.suptitle("Novel Resistance Mutation Discovery", fontsize=14, fontweight="bold", y=1.01)
-    plt.tight_layout()
-    fig.savefig(FIGURES / "Figure_6.png")
+    # Panel D: gyrB Q538L protein diagram (bottom right)
+    ax4 = fig.add_subplot(gs[1, 2])
+    ax4.axis("off")
+    draw_protein_diagram(ax4, "Lead: gyrB Q538L")
+    ax4.set_title("D  Lead Novel Candidate", loc="left", fontsize=12, fontweight="bold", pad=10)
+
+    plt.suptitle("Novel Resistance Mutation Discovery", fontsize=15, fontweight="bold", y=1.01)
+    fig.savefig(FIGURES / "Figure_6.png", dpi=200, bbox_inches="tight")
     plt.close()
     print("  Figure_6.png — Novel hotspots")
 
@@ -588,9 +616,9 @@ def draw_protein_diagram(ax, title, is_top=False):
                 xytext=(0.7, 0.7), fontsize=7, color=C["orange"],
                 arrowprops=dict(arrowstyle="->", color=C["orange"], lw=0.5))
 
-    ax.text(0.5, 0.1, title, ha="center", va="center", fontsize=9, fontweight="bold")
-    ax.text(0.5, 0.02, "ΔΔG = +0.737 kcal/mol (STRONG)  |  0 CRyPTIC carriers  |  Never reported in Mtb",
-            ha="center", va="center", fontsize=7, color=C["gray"], style="italic")
+    ax.text(0.5, 0.08, title, ha="center", va="center", fontsize=8, fontweight="bold")
+    ax.text(0.5, 0.01, "ΔΔG +0.737 (STRONG)  |  0 carriers  |  Novel",
+            ha="center", va="center", fontsize=6, color=C["gray"], style="italic")
 
 
 # ════════════════════════════════════════════════════════════════════════
