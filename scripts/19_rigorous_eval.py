@@ -257,6 +257,11 @@ def render_summary(r: dict) -> None:
         f"[{pb['auroc_ci95'][0]:.3f}–{pb['auroc_ci95'][1]:.3f}] | "
         f"{pb['pooled_auprc']:.3f} [{pb['auprc_ci95'][0]:.3f}–{pb['auprc_ci95'][1]:.3f}] |",
         "",
+        "> The same-codon rule is **not** in this table on purpose: at position level "
+        "it is a tautology (labels are positions, so AUPRC = 1.000 by construction) "
+        "and at substitution level it is uninformative (it scores every substitution "
+        "at a known codon identically). Its informative use is in the claim check "
+        "below, not as a competitor AUPRC.",
         f"Random AUPRC = {fm['random_auprc']:.4f}.",
         "",
         "## Significance",
@@ -340,6 +345,23 @@ def main() -> None:
     for name, col in [("homoplasy_only", "homoplasy_alleles"),
                       ("pocket_distance_only", "drug_proximity")]:
         results[name] = evaluate(y, df[col].values.astype(float), folds, name)
+
+    # Same-codon rule at POSITION level is a tautology, not a competitor: the
+    # labels ARE positions, so "positive iff the position is in the WHO list"
+    # scores AUPRC 1.0 by construction. Kept as a wiring sanity check only, and
+    # deliberately EXCLUDED from the baseline comparison. The informative form
+    # of this baseline is at SUBSTITUTION level, where the rule assigns every
+    # substitution at a known codon the same score and is uninformative by
+    # construction -- see same_codon_rule below.
+    who_codons = set(map(tuple, labels[["gene", "residue_pos"]].values))
+    sc = np.array([1.0 if (g, p) in who_codons else 0.0
+                   for g, p in zip(df["gene"], df["residue_pos"])])
+    results["same_codon_position_tautology"] = {
+        **evaluate(y, sc, folds, "same_codon_position_tautology"),
+        "note": ("TAUTOLOGY, not a baseline: labels are positions, so scoring 1 at "
+                 "every WHO-listed codon reproduces the label definition. AUPRC 1.0 "
+                 "by construction. Excluded from the baseline comparison."),
+    }
 
     # OOF rank of every WHO positive (replaces the in-sample "all in top 32")
     order = np.argsort(-full_oof)
