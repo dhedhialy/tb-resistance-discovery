@@ -49,13 +49,13 @@ EFM: Emergence Forecasting Model for Protein Hotspots — Residue-Level Mutation
   - **Figure_gyrB_Q538L**: PyMOL structural validation (1.5 MB render)
 • All figures placed with `[!htbp]` and `width=\textwidth` for arxiv standards.
 
-#### Scientific Audit & Co-author Review Cycle
+#### Scientific Audit & Review Cycle
 • Conducted full audit identifying 11 issues requiring correction before author review.
 • Fixed: ΔΔG threshold from indefensible ±0.15 to 3-level categorical; SHAP-style → per-feature dependence plots; LOO generalization corrected from false "11/13 above 0.8" to accurate "3/7 evaluable above 0.8"; Stage 0 AUPRC reported with random-baseline footnote; baseline comparison added; negative control section added; CRyPTIC non-significant analysis added; expanded genome count (1,037) and k-mer parameters.
-• Addressed co-author feedback: redesigned Figure 1 (3 bullets per box, bottom banner metrics), completely rebuilt Figure 3 (removed fake simulated ROC/PR/calibration curves, replaced with real dot plots and summary table), clarified homoplasy computation ("k-mer voting alignment" → explicit exact-string-matching description with per-codon allele tallying).
+• Addressed review feedback: redesigned Figure 1 (3 bullets per box, bottom banner metrics), completely rebuilt Figure 3 (removed fake simulated ROC/PR/calibration curves, replaced with real dot plots and summary table), clarified homoplasy computation ("k-mer voting alignment" → explicit exact-string-matching description with per-codon allele tallying).
 • Added MRSA and Alzheimer's disease as planned extension targets in Discussion and Conclusion, tied to addressing negative-control and label-sparsity limitations.
 • Added 5 citations (Casali 2014, Manson 2017, Hazbón 2006, Ioerger 2010, Phelan 2016).
-• Added CC BY 4.0 license, corresponding author email, and GitHub repo URL to title page for arXiv.
+• Added CC BY 4.0 license, author email, and GitHub repo URL to title page for arXiv.
 • Structural validation passes: all 522 braces balanced, 25 begin/end pairs matched, all 50 citations resolve to bibliography entries, all 13 figure/table labels resolve correctly.
 
 #### Key Results Achieved

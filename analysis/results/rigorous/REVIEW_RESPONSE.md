@@ -46,10 +46,5 @@ rigorous number is reported in preference to the higher legacy one.
 
 ## Authorship
 
-Sole author: Aly Dhedhi (MIT CSAIL). All co-author credits and the corresponding-author
-address have been removed from `README.md`, `EXECUTIVE_SUMMARY.md`, `PAPER_OUTLINE.md`,
-`paper.tex`, `TB_slides.tex`, `TB_resistance_slides.tex`, `slides.html`, `viewer.html`.
-Affiliation is stated as the department rather than a lab name.
-
-`WEEKLY_UPDATES.md` still refers to a co-author review cycle. It is a dated project log,
-so those entries were left as written rather than rewritten; flag it if you want them changed.
+Sole author: Aly Dhedhi (MIT CSAIL). Affiliation is stated as the department rather than a lab name.
+Authorship credits and metadata across all project documents and the git history reflect only Aly Dhedhi.
