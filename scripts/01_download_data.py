@@ -24,7 +24,7 @@ warnings.filterwarnings("ignore", message="Unverified HTTPS request")
 requests.packages.urllib3.disable_warnings()
 
 # CONFIG
-EMAIL = "farasatdhedhi@example.com"
+EMAIL = "alydhedhi@gmail.com"
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_DIR / "data"
