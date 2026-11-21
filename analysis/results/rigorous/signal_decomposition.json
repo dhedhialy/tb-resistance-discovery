@@ -1,0 +1,105 @@
+{
+  "n_residues": 6350,
+  "n_positives": 27,
+  "n_positive_genes": 8,
+  "pooled_metrics": {
+    "gene_prior": {
+      "auroc": 0.7909396032122585,
+      "auprc": 0.014689009648330168
+    },
+    "homoplasy_only": {
+      "auroc": 0.8684315344919488,
+      "auprc": 0.2094446894804715
+    },
+    "gene_homoplasy": {
+      "auroc": 0.9328348592147422,
+      "auprc": 0.3116925079567975
+    },
+    "full_model": {
+      "auroc": 0.8538258327915136,
+      "auprc": 0.2828637102715832
+    }
+  },
+  "within_gene_auroc": {
+    "gene_prior": {
+      "per_gene": {
+        "embB": 0.5,
+        "gyrA": 0.5,
+        "gyrB": 0.5,
+        "inhA": 0.5,
+        "katG": 0.5,
+        "pncA": 0.5,
+        "rpoB": 0.5,
+        "rpsL": 0.5
+      },
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5,
+      "n_genes": 8
+    },
+    "homoplasy_only": {
+      "per_gene": {
+        "embB": 1.0,
+        "gyrA": 0.9944,
+        "gyrB": 0.997,
+        "inhA": 0.5551,
+        "katG": 1.0,
+        "pncA": 0.8935,
+        "rpoB": 0.9179,
+        "rpsL": 1.0
+      },
+      "mean": 0.9197537978005358,
+      "min": 0.5551330798479088,
+      "max": 1.0,
+      "n_genes": 8
+    },
+    "gene_homoplasy": {
+      "per_gene": {
+        "embB": 1.0,
+        "gyrA": 0.9944,
+        "gyrB": 0.997,
+        "inhA": 0.5551,
+        "katG": 1.0,
+        "pncA": 0.8935,
+        "rpoB": 0.9179,
+        "rpsL": 1.0
+      },
+      "mean": 0.9197537978005358,
+      "min": 0.5551330798479088,
+      "max": 1.0,
+      "n_genes": 8
+    },
+    "full_model": {
+      "per_gene": {
+        "embB": 0.9991,
+        "gyrA": 0.9964,
+        "gyrB": 0.9955,
+        "inhA": 0.7224,
+        "katG": 1.0,
+        "pncA": 0.8654,
+        "rpoB": 0.9583,
+        "rpsL": 0.873
+      },
+      "mean": 0.9262687836625454,
+      "min": 0.7224334600760456,
+      "max": 1.0,
+      "n_genes": 8
+    }
+  },
+  "full_minus_gene_homoplasy": {
+    "mean": -0.07822591890524624,
+    "ci95": [
+      -0.15498032871453007,
+      -0.01615018522946874
+    ],
+    "p_leq_0": 0.9935,
+    "n": 2000
+  },
+  "pre_registered_matched_null": {
+    "null_mean_auroc": 0.8184,
+    "p_value": 0.0995,
+    "observed_auroc": 0.8648,
+    "observed_minus_null_mean": 0.0464
+  },
+  "interpretation": "Compare full_model against gene_homoplasy. If the pooled AUROC difference has a CI that includes 0, the model adds no ranking skill beyond knowing the gene and the site's recurrence."
+}

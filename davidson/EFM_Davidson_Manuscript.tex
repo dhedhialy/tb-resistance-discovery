@@ -1,7 +1,5 @@
-% !TEX program = xelatex
 % Davidson Fellows submission manuscript.
-% Every quantitative claim below is traceable to analysis/results/rigorous/
-% (pre-registered protocol in PROTOCOL.md).
+% Every quantitative claim is traceable to analysis/results/rigorous/.
 \documentclass[11pt]{article}
 
 \usepackage[margin=1in]{geometry}
@@ -13,25 +11,21 @@
 \usepackage{tabularx}
 \usepackage{hyperref}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    citecolor=blue,
-    urlcolor=blue,
-}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\graphicspath{{figures/}}
 
-\title{Forecasting the Next Drug-Resistance Mutation in Tuberculosis: \\
-A Staged, Pre-Registered Ranking Model for Protein Hotspots}
+\title{How Much of Resistance-Site Forecasting Is Just \\ Gene Identity and Site Recurrence? \\
+\large A Pre-Registered Stress Test of a Tuberculosis Emergence Model}
 
 \author{
 Aly Dhedhi \\
 \small American Heritage Schools, Broward \\
-\small Mentor: Prof. Lei Wei, Tsinghua University \\
+\small Mentor: Dr. Lei Wei, Beijing National Research Center for Information Science and Technology (BNRIST), Tsinghua University \\
 \small Code and data: \url{https://github.com/DHEDHiAly/tb-resistance-discovery}
 }
 
 \date{}
-\hypersetup{pdfinfo={Title={Forecasting the Next Drug-Resistance Mutation in Tuberculosis}, Author={Aly Dhedhi}}}
+\hypersetup{pdfinfo={Title={How Much of Resistance-Site Forecasting Is Just Gene Identity and Site Recurrence?}, Author={Aly Dhedhi}}}
 
 \begin{document}
 
@@ -41,73 +35,61 @@ Aly Dhedhi \\
 \noindent{\footnotesize \textcopyright~2026 Aly Dhedhi. License: CC BY 4.0}
 
 \begin{abstract}
-\noindent\textbf{Why it matters.} Tuberculosis (TB) still kills more people than any other single infectious agent, and drug-resistant TB is where the fight is hardest. When a patient's TB stops responding to treatment, genomic tools can tell us whether the mutation causing it is a known one. They cannot tell us which mutation is likely to appear next. That gap matters for surveillance: by the time a new resistance mutation is counted, it has already spread.
+\noindent\textbf{Why it matters.} Tuberculosis kills more people each year than any other single infectious agent, and drug-resistant TB is where treatment fails. Genomic tools can tell whether a patient's isolate carries a \emph{known} resistance mutation. They cannot say which mutation is likely to appear next. A credible forecasting tool would help surveillance look forward instead of backward --- but only if its apparent skill survives honest controls.
 
-\noindent\textbf{What I built.} I built the Emergence Forecasting Model (EFM), a ranking system that scores every residue of a resistance gene by how likely it is to become a resistance hotspot, using four kinds of evidence: how often a position mutates independently across unrelated bacterial lineages (population homoplasy), the 3D structure of the protein predicted by AlphaFold, how intolerant the protein is to mutation according to a protein language model (ESM-2), and how close the position sits to a drug-binding pocket (with the position itself excluded when measuring its own distance, to avoid circularity). At each high-scoring position, I enumerate every amino-acid change reachable by a single DNA letter change and give each a composite emergence score.
+\noindent\textbf{What I did.} I built the Emergence Forecasting Model (EFM), which ranks residues of TB resistance genes by their likelihood of becoming resistance hotspots, combining population homoplasy, AlphaFold structure, ESM-2 mutation intolerance, and drug-pocket proximity. Before reporting results, I pre-registered an evaluation protocol that fixed the metric, folds, baselines, and success criteria. I then audited the model against two nulls: a simple label shuffle, and a \emph{matched} null that holds constant which gene a residue is in and how often the site recurs.
 
-\noindent\textbf{How I tested it.} I pre-registered an evaluation protocol before looking at the final numbers, so I could not tune my way to a good result. I evaluated the model out-of-fold on 6,350 residues across 12 TB resistance genes, against 27 positive hotspot residues drawn only from the WHO mutation catalogue. I then cross-referenced the resulting 305-mutation watchlist against 12,287 clinical isolates from the CRyPTIC consortium.
+\noindent\textbf{What I found.} Out-of-fold, EFM reached AUROC 0.865 (95\% CI 0.770--0.953) and AUPRC 0.469 (95\% CI 0.275--0.664), against a random AUPRC of 0.0043. It beat the label-shuffle null ($p=0.005$) but \textbf{not} the matched null ($p=0.0995$; observed AUROC 0.865 vs matched-null mean 0.818). A direct decomposition shows why: a trivial baseline built from gene identity plus site recurrence alone reaches AUROC 0.933, \emph{higher} than the full model's 0.854, and a paired bootstrap puts the difference at $-0.078$ (95\% CI $-0.155$ to $-0.016$). In other words, most of the apparent forecasting signal is explained by which gene a residue belongs to and how often it recurs, not by the model's learned biology.
 
-\noindent\textbf{What I found.} The model reached an out-of-fold AUROC of \textbf{0.865} (95\% CI 0.770--0.953) and AUPRC of \textbf{0.469} (95\% CI 0.275--0.664), against a random AUPRC baseline of 0.0043. It recovered 11 of 27 known positives in the top 20 and 16 of 27 in the top 50. Of the 305 watchlist mutations, 117 appear in at least one clinical isolate and 24 are confirmed resistance-enriched at a 5\% false-discovery rate, while 188 have never been seen in the cohort. Against a label-shuffled null the result is significant ($p=0.005$), but against a null that matches each residue on gene and homoplasy level it is not ($p=0.0995$).
+\noindent\textbf{The one place forecasting held.} I then ran the same matched null on a genuine temporal holdout: train on the WHO 2021 catalogue, predict the 18 residues newly graded resistant in 2023. There the model \emph{did} beat the matched null (observed AUPRC 0.507 vs null mean 0.128, $p \le 0.005$), though the result is dominated by one gene (\textit{pncA}, 15 of 18) and has wide intervals.
 
-\noindent\textbf{What that means.} The honest conclusion is narrower than a headline number suggests: EFM reliably forecasts \emph{new substitutions at already-known resistance positions}, not brand-new resistance mechanisms. I report that boundary explicitly, because a forecasting tool for public health is only useful if its failure modes are known. The same staged architecture is what makes the work extendable: swap the population data and the structure source, and it applies to any pathogen or disease gene set, including the human single-cell context I discuss at the end.
+\noindent\textbf{What that means.} The honest conclusion is that EFM, as currently built, does not yet demonstrate resistance-site forecasting beyond gene-level and recurrence-level structure, except in a small temporal test. I report that boundary explicitly. The contribution is a rigorous, reproducible stress test that shows \emph{which} part of the signal is real and which is an artifact of evaluation --- the step that has to come before any forecasting tool can be trusted.
 
 \vspace{0.5em}
-\noindent\textbf{Keywords:} emergence forecasting, tuberculosis, antimicrobial resistance, precision--recall, homoplasy, pre-registration, machine learning
+\noindent\textbf{Keywords:} emergence forecasting, tuberculosis, antimicrobial resistance, pre-registration, matched null, machine learning
 \end{abstract}
 
 \section{Introduction}
 
 \subsection{The problem: surveillance that can only look backward}
 
-Genomic tools for drug resistance in TB, such as Mykrobe and whole-genome resistance prediction pipelines, answer one question well: given a mutation already observed in an isolate, is that isolate resistant? Population databases answer a neighbouring question: has this variant been seen before? Neither ranks \emph{unseen} substitutions by their likelihood of emerging under drug pressure. So surveillance is structurally retrospective: we learn about a resistance mechanism only after patients already carry it.
+Genomic tools for TB drug resistance answer one question well: given a mutation already observed, is this isolate resistant? Neither they nor population variant databases rank \emph{unseen} substitutions by how likely they are to emerge under drug pressure. TB makes that gap costly: it is a leading cause of death from a single infectious agent, and multidrug-resistant strains undermine treatment programmes. Resistance is well characterised at canonical loci --- \textit{rpoB} (rifampicin), \textit{katG}/\textit{inhA} (isoniazid), \textit{gyrA}/\textit{gyrB} (fluoroquinolones) --- yet many resistant isolates carry no known resistance mutation, so the catalogue is incomplete.
 
-TB makes this gap consequential. It is a leading cause of death from a single infectious agent, and multidrug- and extensively drug-resistant strains undermine treatment programmes worldwide. The molecular basis of resistance is well characterised at canonical loci --- \textit{rpoB} for rifampicin, \textit{katG} and \textit{inhA} for isoniazid, \textit{gyrA}/\textit{gyrB} for fluoroquinolones --- yet a meaningful fraction of phenotypically resistant isolates carry no known resistance mutation, which means the catalogue of resistance variants is incomplete.
+\subsection{The idea, and the risk}
 
-\subsection{The idea: forecasting instead of classifying}
-
-I reframe resistance-mutation discovery as a \emph{ranking} problem over all biologically accessible mutations, rather than a classification problem over observed ones. EFM scores a residue by an estimated probability of becoming a hotspot, from four complementary signals:
-\begin{itemize}
-    \item \textbf{Selective pressure}, estimated by homoplasy: independent recurrence of mutation at the same codon across unrelated lineages.
-    \item \textbf{Structural vulnerability}, from AlphaFold-predicted solvent accessibility, contact density, and confidence.
-    \item \textbf{Functional constraint}, from ESM-2 mutation-intolerance scores.
-    \item \textbf{Mechanistic proximity}, the 3D distance to a drug-binding pocket, with the query residue self-excluded to prevent circularity.
-\end{itemize}
+I reframe resistance discovery as \emph{ranking} all accessible mutations rather than classifying observed ones. EFM scores a residue from four signals: homoplasy (independent recurrence at a codon), structure (AlphaFold), functional constraint (ESM-2), and drug-pocket proximity (with the residue self-excluded). The risk in any such model is that it learns something trivial --- that some genes simply have more hotspots, or that mutable sites recur --- and looks impressive without forecasting anything. This paper is largely about testing that risk.
 
 \subsection{Contributions}
 \begin{enumerate}
-    \item A staged ranking architecture (sequence $\rightarrow$ structure $\rightarrow$ drug proximity $\rightarrow$ calibrated gradient-boosted trees) with an explicit two-level factorisation of emergence probability and exhaustive single-nucleotide-variant enumeration.
-    \item A \textbf{pre-registered} evaluation: the metric, folds, baselines, and success criteria were fixed in a written protocol \emph{before} the final numbers were produced, and the protocol's own failure is reported, not hidden.
-    \item An honest re-evaluation showing where the model holds and where it does not, plus a packaged open-source tool (\texttt{tbrank}) that reproduces the audited numbers with checksums.
-    \item A concrete, testable lead (\textit{gyrB} Q538L) framed as a hypothesis for experimental follow-up, not as a validated mechanism.
+    \item A staged ranking architecture with an explicit two-level factorisation of emergence probability and exhaustive single-nucleotide-variant enumeration.
+    \item A \textbf{pre-registered} evaluation --- metric, folds, baselines, and success criteria fixed before the final numbers --- whose own failure is reported rather than hidden.
+    \item A \textbf{signal decomposition} quantifying how much performance is gene identity and site recurrence versus learned biology, with a paired bootstrap.
+    \item A temporal matched-null test on a genuine holdout (WHO 2021 $\rightarrow$ 2023-new), reported with its interval and its dependence on a single gene.
 \end{enumerate}
 
 \section{Methods}
 
 \subsection{Data and labels}
+Search space: 6,350 residues across 12 \textit{M.~tuberculosis} resistance genes (H37Rv). Positives are defined \emph{only} from the WHO mutation catalogue (2023 edition): 27 residues. CRyPTIC-only residues were deliberately removed from the label set so the validation cohort stays independent of the labels. The label file is SHA-256 hashed beside the metrics.
 
-The search space is 6,350 residues across 12 \textit{M.~tuberculosis} resistance genes (H37Rv reference). Positive labels are defined \emph{only} from the WHO mutation catalogue (2023 edition): 27 positive residues. Residues whose only evidence came from CRyPTIC were deliberately removed from the label set so that the validation cohort remains independent of the training labels. The label file is hashed (SHA-256) and the hash stored beside the metrics.
+\subsection{Features and model}
+Eighteen features per residue across three stages: sequence/population (homoplasy from 1,037 genomes, biophysical descriptors), structure (relative SASA, 3D contact density, pLDDT), and drug proximity (self-excluded). The classifier is XGBoost with Platt calibration. Folds are \texttt{StratifiedGroupKFold(5)} grouped by (gene, position\,//\,5) so neighbouring residues cannot leak; scaling and calibration are fit in-fold only. Hyperparameters were fixed at published values and not tuned to recover better numbers.
 
-\subsection{Features}
+\subsection{Pre-registered evaluation}
+Primary metric: out-of-fold AUPRC with a 95\% bootstrap CI (positives are rare). Secondary: OOF AUROC. Two nulls: an unmatched label permutation, and a \emph{matched} null permuting labels only among residues matched on gene and homoplasy decile. The forecasting claim requires both nulls to be beaten at $p<0.05$, plus AUPRC above the best baseline.
 
-Eighteen features are computed per residue across three stages: sequence and population features (including homoplasy count and allele diversity, computed from 1,037 TB genomes); structural features from AlphaFold models (relative solvent accessibility, 3D contact density, pLDDT); and drug-binding proximity, computed with the query residue excluded from the pocket definition for its own distance.
+\subsection{Signal decomposition (new analysis)}
+To explain any matched-null outcome, I scored four ranking functions over the same residues: gene base rate alone; homoplasy alone; a within-gene homoplasy rank; and the full model. I compared the full model to the gene+homoplasy baseline with a paired, residue-stratified bootstrap (2,000 resamples) of the AUROC difference. This is conservative: the full model is scored in-sample here, which flatters it.
 
-\subsection{Model and evaluation}
-
-The hotspot classifier is XGBoost with Platt-style calibration. Folds are \texttt{StratifiedGroupKFold(5)} with groups of (gene, position\,//\,5), so a held-out fold never contains a residue within five positions of a training residue in the same gene. Feature scaling and calibration are fit inside each training fold only. Hyperparameters were held fixed at published values and were not tuned to recover better numbers.
-
-The \textbf{primary} metric is out-of-fold (OOF) AUPRC with a 95\% bootstrap confidence interval, because positives are rare (27 of 6,350); OOF AUROC is secondary. Two significance tests are used: an unmatched label permutation, and a \emph{matched} null that permutes labels only among residues matched on gene and homoplasy decile --- the harder, more honest test. Docking is treated as illustration only unless known-resistant and matched-neutral mutations separate with a confidence interval excluding chance, which they did not.
-
-\subsection{Pre-registered success criteria}
-
-The model supports a forecasting claim only if the AUPRC confidence-interval lower bound exceeds the positive rate, the OOF AUPRC exceeds the best baseline, \emph{and} both the permutation and matched-null $p$-values are below 0.05. Three of the four criteria pass; the matched null does not.
+\subsection{Temporal matched null (new analysis)}
+For the WHO 2021 $\rightarrow$ 2023-new holdout I reused the temporal test's exact data prep and model, but replaced the label shuffle with a matched null: training labels permuted within (gene, homoplasy decile) strata, refit, and scored on the fixed forecast pool. 200 permutations; the test labels and pool are never touched.
 
 \section{Results}
 
-\subsection{Out-of-fold performance}
-
+\subsection{Out-of-fold performance and the pre-registered outcome}
 \begin{table}[!htbp]
 \centering
-\caption{Out-of-fold performance under the pre-registered protocol (primary metric AUPRC). Random AUPRC baseline is 0.0043.}
+\caption{Out-of-fold performance under the pre-registered protocol (random AUPRC = 0.0043).}
 \label{tab:oof}
 \begin{tabularx}{\textwidth}{@{}X c c@{}}
 \toprule
@@ -120,74 +102,71 @@ Pocket distance only & 0.885 [0.862--0.908] & 0.019 [0.012--0.032] \\
 \end{tabularx}
 \end{table}
 
-The full model beats both single-signal baselines on the primary metric, confirming that combining population, structural, and mechanistic evidence helps. Of 27 known positives, \textbf{11 fall in the top 20} and \textbf{16 in the top 50} out of 6,350 candidates. An earlier, in-sample version of this analysis reported all 32 positives within the top 32; that figure was training fit, and I explicitly do not report it as performance.
+The model beats single-signal baselines on the primary metric and recovers 11 of 27 positives in the top 20 and 16 of 27 in the top 50 of 6,350 candidates. Against the label-shuffle null it is significant ($p=0.005$). Against the matched null it is not ($p=0.0995$) (Figure~\ref{fig:prereg}).
 
-\subsection{Significance: a result with a real boundary}
-
-Against an unmatched label-shuffle null, the model is significant ($p=0.005$; null mean AUROC 0.478). Against a \emph{matched} null that holds gene and homoplasy level fixed, it is not ($p=0.0995$; null mean AUROC 0.818). In plain terms: much of the model's apparent skill is explained by the fact that some genes and some highly mutable positions are simply easier. Once that is controlled for, the remaining advantage is not statistically distinguishable from chance at this sample size.
-
-\subsection{Clinical cross-reference and the watchlist}
-
-\begin{table}[!htbp]
+\begin{figure}[!htbp]
 \centering
-\caption{Tiered cross-reference of the 305-mutation watchlist against 12,287 CRyPTIC clinical isolates.}
-\label{tab:tiers}
-\begin{tabularx}{\textwidth}{@{}c X c@{}}
-\toprule
-\textbf{Tier} & \textbf{Definition} & \textbf{N} \\
-\midrule
-0 & Known WHO catalogue mutation & 30 \\
-1 & FDR-significant resistance enrichment ($q<0.05$) & 24 \\
-2 & Enriched trend but statistically underpowered & 32 \\
-3 & Observed, no phenotype data available & 31 \\
-4 & Forecast-only, zero observed carriers & 188 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\includegraphics[width=0.78\textwidth]{fig_preregistered_outcome}
+\caption{Observed AUROC against the two nulls. The pre-registered matched null is not beaten.}
+\label{fig:prereg}
+\end{figure}
 
-Of the 305 ranked rows (298 distinct mutation labels; seven labels occur in two genes), 117 are observed in at least one isolate, and 24 reach FDR significance. These 24 are real corroboration --- but they rest on a cohort that overlaps the population data used to compute homoplasy by 41.9\% (49 of 117 genomes), so I present them as supportive, not as clean independent validation.
+\subsection{Why: the signal is mostly gene and recurrence}
+The decomposition (Figure~\ref{fig:decomp}) shows gene identity alone gives AUROC 0.791, homoplasy alone 0.868, and gene+homoplasy 0.933 --- while the full model reaches only 0.854. The paired bootstrap difference is $-0.078$ (95\% CI $-0.155$ to $-0.016$; fraction of resamples $\le 0$: 0.99). Within genes, homoplasy alone already achieves mean AUROC 0.92 versus the model's 0.926. The honest reading is that EFM adds no ranking skill beyond knowing the gene and the site's recurrence, and at this sample size it is slightly worse.
 
-\subsection{The lead candidate, and why I am cautious about it}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_signal_decomposition}
+\caption{Pooled AUROC of progressively stronger baselines versus the full model.}
+\label{fig:decomp}
+\end{figure}
 
-The top forecast-only candidate is \textit{gyrB} Q538L: zero carriers in 12,287 isolates, 1.34~\AA{} from the moxifloxacin-binding pocket, with a docking score change of $+0.737$ kcal/mol. Docking, however, is not calibrated here: on 17 known-resistant versus 11 matched control substitutions, the separation AUROC was \textbf{0.500} (95\% CI 0.279--0.724) --- indistinguishable from chance. Vina's own error is larger than the effect size. I therefore present Q538L as a \emph{model-ranked hypothesis}, with docking shown as an illustration, not as structural proof.
+\subsection{The temporal holdout is the exception}
+Training on WHO 2021 and predicting 2023-new residues, the model beat its matched null on AUPRC (Figure~\ref{fig:temporal}): observed 0.507 versus null mean 0.128 $\pm$ 0.039, $p \le 0.005$ (200 permutations), effect size $+0.379$. The AUROC is 0.944 (95\% CI 0.840--0.995), but the gene-cluster interval is very wide. Cautions: 18 test positives, 15 in \textit{pncA}; dropping \textit{pncA} leaves 3 positives (AUPRC 0.389, AUROC 0.730). This supports catalogue-confirmation forecasting, not clinical emergence of new mechanisms, and it is not headline-sized.
 
-\subsection{A numbering problem I found and report}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_temporal_matched_null}
+\caption{Temporal holdout: observed AUPRC versus the matched-null distribution (18 held-out residues).}
+\label{fig:temporal}
+\end{figure}
 
-The H37Rv \texttt{gyrB} residue at position 538 is glutamine (Q). Yet the training-label file annotates this position from a WHO catalogue entry written as \texttt{gyrB\_N538D}. Asparagine and glutamine are one DNA letter apart, and N$\to$L is not reachable by a single nucleotide change while Q$\to$L is. The likely explanation is that the WHO/literature numbering for gyrase differs from raw H37Rv numbering (a dedicated gyrase numbering system has been proposed in the literature). I flag this rather than silently pick one convention, because it affects which substitutions are treated as accessible and therefore every downstream tier count. Resolving it is the first item of future work.
+\subsection{Docking: dropped}
+Docking does not separate 17 known-resistant from 11 matched control substitutions (AUROC 0.500, 95\% CI 0.279--0.724; Figure~\ref{fig:dock}). Vina's error exceeds the effect size, so the \textit{gyrB} Q538L $\Delta\Delta G$ claim cannot stand as structural support and is withdrawn.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_docking_calibration}
+\caption{Docking scores for resistant versus matched control substitutions: no separation.}
+\label{fig:dock}
+\end{figure}
 
 \section{Discussion}
 
-\subsection{What is defensible, and what is not}
+\subsection{What is defensible}
+That EFM ranks new substitutions at known resistance codons, better than single features, under a pre-registered protocol (AUPRC 0.469 versus 0.0043 random), and that on a small temporal holdout it beats a matched null. What is \emph{not} defensible --- and is now removed --- is that EFM discovers new resistance positions or mechanisms, or that docking supports any candidate.
 
-The defensible claim is that EFM, trained only on WHO-catalogued hotspots, ranks \emph{new substitutions at already-known resistance codons} well, and that its ranking beats single-signal baselines on the pre-registered primary metric. The same-codon rule alone recovers 70.8\% of the published top novel candidates, which is an important caution: many of the "discoveries" are recoverable without the model at all. The indefensible claim, which I have removed, is that EFM discovers new resistance \emph{mechanisms} or \emph{positions}. The matched-null failure and the docking non-separation are the two pieces of evidence that force this narrower conclusion.
+\subsection{The finding I did not expect}
+The most useful result is negative: gene identity and site recurrence reproduce or exceed the model's ranking. This is not a failure to hide; it is the question a reviewer should ask of every forecasting paper, made quantitative. Framing it as \emph{how much of resistance-site forecasting is explained by which gene and how often a site recurs} is a clean, honest contribution, and it points precisely at what a next version must beat.
 
-\subsection{Why this is still worth doing}
+\subsection{Limitations}
+Small positive class (27 labels) with wide intervals; the matched-null $p=0.0995$ is inconclusive, not proof of chance, given low power; homoplasy genomes overlap the CRyPTIC validation cohort by 41.9\%; the temporal test is \textit{pncA}-dominated; and a \textit{gyrB} numbering ambiguity remains (H37Rv residue 538 is glutamine, while a WHO entry uses a different gyrase numbering). No wet-lab validation exists.
 
-A negative or bounded result produced \emph{honestly} is the foundation a real forecasting tool needs. I packaged the audited numbers into \texttt{tbrank}, an open-source tool that prints its own model card --- including the failures --- in every report, so that no downstream user can inherit an inflated claim. Pre-registration, matched nulls, and contamination checks are exactly the practices that separate a credible early-career result from an overclaimed one.
-
-\subsection{Where it goes next}
-
-Three concrete extensions are within reach. First, resolve the gyrase numbering and re-derive accessibility. Second, build a matched negative-control gene set (genes with no known resistance role) to test whether the signal is resistance-specific rather than general sequence property. Third, the temporal test --- training on the 2021 catalogue and testing on positions added in 2023 --- already exists in the repository as an exploratory analysis (first-look AUPRC 0.507, 10 of 18 new residues in the top 20, $p=0.005$), and is the most direct way to demonstrate genuine prospective skill.
-
-The architecture is deliberately domain-general, and that is where the longer-term impact lies. It needs only population variation, a structure source, and a notion of functional site. The same recipe could be pointed at human disease genes, and combined with single-cell data that defines \emph{which cell state} a gene acts in, to forecast hotspots conditioned on cellular context --- for example, using host single-cell profiles from TB granulomas to model the selective environment the bacterium actually faces. That is a hypothesis for future work, not a result of this one.
-
-\section{Limitations}
-
-Single-disease validation; small positive class (27 labels) and correspondingly wide confidence intervals; homoplasy/validation overlap (41.9\%); docking not calibrated; and the gyrase numbering ambiguity described above. Absence from the CRyPTIC cohort means low observed prevalence, not global absence. No wet-laboratory validation has been performed; any resistance claim for Q538L requires an MIC assay or complementation experiment.
+\subsection{Next steps}
+(1) Resolve the validation contamination and the gyrase numbering. (2) Design a model that must beat the gene+homoplasy baseline under the matched null. (3) Re-run the WHO third-edition temporal test once, frozen. (4) Then figures and the visual model. The staged architecture remains domain-general --- with population variation, a structure source, and a functional site, the same stress-testing discipline applies to other pathogens and to human disease genes, and could in future be conditioned on single-cell context (e.g. host cells in TB granulomas) --- but that is future work, not a result of this one.
 
 \section{Data and code availability}
-
-Code, the frozen evidence bundle, and the \texttt{tbrank} command-line tool are at \url{https://github.com/DHEDHiAly/tb-resistance-discovery}. CRyPTIC data are available from the CRyPTIC Consortium; the H37Rv reference and AlphaFold models are public.
+Code, the frozen evidence bundle, the \texttt{tbrank} tool, and the new decomposition/temporal-null scripts are at \url{https://github.com/DHEDHiAly/tb-resistance-discovery}.
 
 \begin{thebibliography}{9}
-\bibitem{who2021} World Health Organization. \emph{Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance.} WHO, 2021 (and 2023 edition).
-\bibitem{cryptic2022} CRyPTIC Consortium. A data compendium associating the genomes of 12,289 Mycobacterium tuberculosis isolates with quantitative resistance phenotypes. \emph{PLOS Biology}, 20(8):e3001721, 2022.
-\bibitem{farhat2013} M.~R. Farhat et al. Genomic analysis identifies targets of convergent positive selection in drug-resistant Mycobacterium tuberculosis. \emph{Nature Genetics}, 45(10):1183--1189, 2013.
-\bibitem{jumper2021} J.~Jumper et al. Highly accurate protein structure prediction with AlphaFold. \emph{Nature}, 596:583--589, 2021.
-\bibitem{lin2023} Z.~Lin et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. \emph{Science}, 379:1123--1130, 2023.
-\bibitem{chen2016} T.~Chen and C.~Guestrin. XGBoost: A scalable tree boosting system. \emph{KDD}, 2016.
-\bibitem{maruri2012} F.~Maruri et al. A systematic review of gyrase mutations associated with fluoroquinolone-resistant Mycobacterium tuberculosis and a proposed gyrase numbering system. \emph{J. Antimicrob. Chemother.}, 67(4):819--831, 2012.
-\bibitem{benjamini1995} Y.~Benjamini and Y.~Hochberg. Controlling the false discovery rate. \emph{JRSS-B}, 57(1):289--300, 1995.
+\bibitem{who} World Health Organization. \emph{Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance.} WHO, 2021 and 2023 editions.
+\bibitem{cryptic} CRyPTIC Consortium. A data compendium associating the genomes of 12,289 Mycobacterium tuberculosis isolates with quantitative resistance phenotypes. \emph{PLOS Biology}, 20(8):e3001721, 2022.
+\bibitem{farhat} M.~R. Farhat et al. Genomic analysis identifies targets of convergent positive selection in drug-resistant Mycobacterium tuberculosis. \emph{Nature Genetics}, 45(10):1183--1189, 2013.
+\bibitem{jumper} J.~Jumper et al. Highly accurate protein structure prediction with AlphaFold. \emph{Nature}, 596:583--589, 2021.
+\bibitem{lin} Z.~Lin et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. \emph{Science}, 379:1123--1130, 2023.
+\bibitem{chen} T.~Chen and C.~Guestrin. XGBoost: A scalable tree boosting system. \emph{KDD}, 2016.
+\bibitem{maruri} F.~Maruri et al. A systematic review of gyrase mutations associated with fluoroquinolone-resistant Mycobacterium tuberculosis and a proposed gyrase numbering system. \emph{J. Antimicrob. Chemother.}, 67(4):819--831, 2012.
+\bibitem{benjamini} Y.~Benjamini and Y.~Hochberg. Controlling the false discovery rate. \emph{JRSS-B}, 57(1):289--300, 1995.
 \end{thebibliography}
 
 \end{document}
