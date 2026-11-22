@@ -37,7 +37,7 @@ tectonic -X compile davidson/EFM_Davidson_Manuscript.tex
 
 ## Status
 
-- Eligibility: applicant is 17, under 18 at the Feb 17, 2027 deadline (date verified from Davidson's eligibility page).
+- Eligibility: applicant is 16 (as of Nov 2026), under 18 at the Feb 17, 2027 deadline (date verified from Davidson's eligibility page).
 - rpoB S450L carrier count: resolved (3,082 in the raw CRyPTIC cache).
 - gyrB numbering: resolved (538 = 1998 numbering, 499 = current H37Rv; Q538L withdrawn).
 - 41.9% contamination: VCF-derived homoplasy re-checked with the 49 overlapping isolates excluded (changes 140/237 residues); full recompute blocked because the 920 assembly genomes are not on this machine.
