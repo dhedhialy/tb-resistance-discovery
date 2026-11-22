@@ -41,9 +41,9 @@ Aly Dhedhi \\
 
 \noindent\textbf{What I found.} Out-of-fold, EFM reached AUROC 0.865 (95\% CI 0.770--0.953) and AUPRC 0.469 (95\% CI 0.275--0.664), against a random AUPRC of 0.0043. It beat the label-shuffle null ($p=0.005$) but \textbf{not} the matched null ($p=0.0995$; observed AUROC 0.865 vs matched-null mean 0.818). A direct decomposition shows why: a trivial baseline built from gene identity plus site recurrence alone reaches AUROC 0.933, \emph{higher} than the full model's 0.854, and a paired bootstrap puts the difference at $-0.078$ (95\% CI $-0.155$ to $-0.016$). In other words, most of the apparent forecasting signal is explained by which gene a residue belongs to and how often it recurs, not by the model's learned biology.
 
-\noindent\textbf{The one place forecasting held.} I then ran the same matched null on a genuine temporal holdout: train on the WHO 2021 catalogue, predict the 18 residues newly graded resistant in 2023. There the model \emph{did} beat the matched null (observed AUPRC 0.507 vs null mean 0.128, $p \le 0.005$), though the result is dominated by one gene (\textit{pncA}, 15 of 18) and has wide intervals.
+\noindent\textbf{The one place forecasting held.} I then ran the same matched null on a genuine temporal holdout. Training on the WHO 2021 catalogue to predict the 18 residues newly graded resistant in 2023, the model beat the matched null (observed AUPRC 0.507 vs null mean 0.128, $p \le 0.005$), though it is dominated by one gene (\textit{pncA}, 15 of 18). I repeated this on a completely fresh edition --- the WHO third edition (2026), with 105 residues newly graded resistant --- under a plan frozen before the file was opened. There all four pre-registered criteria passed: EFM AUPRC \textbf{0.144} [0.079--0.221] versus the best baseline's 0.044, matched-null $p=0.005$, and the power gate (3 genes with $\ge 5$ new residues). EFM AUROC was 0.666 [0.613--0.721].
 
-\noindent\textbf{What that means.} The honest conclusion is that EFM, as currently built, does not yet demonstrate resistance-site forecasting beyond gene-level and recurrence-level structure, except in a small temporal test. I report that boundary explicitly. The contribution is a rigorous, reproducible stress test that shows \emph{which} part of the signal is real and which is an artifact of evaluation --- the step that has to come before any forecasting tool can be trusted.
+\noindent\textbf{What that means.} The honest conclusion is mixed and specific. On the cross-sectional benchmark, EFM does not yet demonstrate resistance-site forecasting beyond gene-level and recurrence-level structure. On fresh catalogue editions it does rank new resistance additions above strong baselines, but with wide intervals, a weak matched null at this positive count, and a margin concentrated in \textit{pncA}. I report both boundaries explicitly rather than the flattering half. The contribution is a rigorous, reproducible stress test that shows \emph{which} part of the signal is real and which is an artifact of evaluation --- the step that has to come before any forecasting tool can be trusted.
 
 \vspace{0.5em}
 \noindent\textbf{Keywords:} emergence forecasting, tuberculosis, antimicrobial resistance, pre-registration, matched null, machine learning
@@ -64,7 +64,7 @@ I reframe resistance discovery as \emph{ranking} all accessible mutations rather
     \item A staged ranking architecture with an explicit two-level factorisation of emergence probability and exhaustive single-nucleotide-variant enumeration.
     \item A \textbf{pre-registered} evaluation --- metric, folds, baselines, and success criteria fixed before the final numbers --- whose own failure is reported rather than hidden.
     \item A \textbf{signal decomposition} quantifying how much performance is gene identity and site recurrence versus learned biology, with a paired bootstrap.
-    \item A temporal matched-null test on a genuine holdout (WHO 2021 $\rightarrow$ 2023-new), reported with its interval and its dependence on a single gene.
+    \item A temporal matched-null test on a genuine holdout (WHO 2021 $\rightarrow$ 2023-new), and a frozen-plan replication on the fresh WHO third edition (2026).
 \end{enumerate}
 
 \section{Methods}
@@ -83,6 +83,9 @@ To explain any matched-null outcome, I scored four ranking functions over the sa
 
 \subsection{Temporal matched null (new analysis)}
 For the WHO 2021 $\rightarrow$ 2023-new holdout I reused the temporal test's exact data prep and model, but replaced the label shuffle with a matched null: training labels permuted within (gene, homoplasy decile) strata, refit, and scored on the fixed forecast pool. 200 permutations; the test labels and pool are never touched.
+
+\subsection{Third-edition replication}
+The plan for the WHO third-edition test (\texttt{FROZEN\_ANALYSIS\_PLAN.md}, SHA-256 \texttt{5eeab04d\ldots}) was committed before the catalogue was downloaded, and the runner refuses to execute if the plan file has changed. It compares EFM against four fixed baselines (gene prior, nearest known site, homoplasy alone, within-gene homoplasy rank), runs the same matched null, and applies a power gate. Web Annex B was converted to \texttt{(gene, mutation, residue\_pos, pred, drug)} rows by a separate script; a position counts as resistant if any drug grades it 1 or 2 (\emph{associated with resistance}).
 
 \section{Results}
 
@@ -131,6 +134,30 @@ Training on WHO 2021 and predicting 2023-new residues, the model beat its matche
 \label{fig:temporal}
 \end{figure}
 
+\subsection{Replication on the fresh WHO third edition}
+The third edition (30 October 2026) regrades the catalogue from a much larger isolate base. Against the plan frozen beforehand (Section~2.5), 105 panel residues are newly graded resistant, spread over 6 genes (\textit{katG} 52, \textit{mmpR5} 34, \textit{pncA} 16, and one each in \textit{rpoB}, \textit{gyrA}, \textit{gyrB}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Frozen third-edition test (105 newly resistant residues; plan SHA-256 \texttt{5eeab04d\ldots}).}
+\label{tab:third}
+\begin{tabularx}{\textwidth}{@{}X c c@{}}
+\toprule
+\textbf{Ranking} & \textbf{AUROC} & \textbf{AUPRC [95\% CI]} \\
+\midrule
+EFM (M1) & 0.666 & \textbf{0.144} [0.079--0.221] \\
+Nearest known (B2) & \textbf{0.702} & 0.044 \\
+Gene prior (B1) & 0.298 & 0.036 \\
+Homoplasy (B3) & 0.532 & 0.019 \\
+Gene + homoplasy (B4) & 0.190 & 0.014 \\
+\midrule
+\multicolumn{3}{@{}l@{}}{\footnotesize Matched null: mean AUPRC 0.047, $p=0.005$. Power gate: passed (3 genes). All 4 criteria passed.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All four pre-registered criteria passed (Table~\ref{tab:third}). Two things keep this from being an overclaim. First, EFM wins on AUPRC but \emph{not} on AUROC: nearest-known ranks slightly better by that measure (0.702 vs 0.666). Second, the margin is driven by \textit{pncA} (16 new positives, median rank 14 of 6,220), not by \textit{mmpR5}: EFM's median score for \textit{mmpR5}'s 34 new positives (0.0117) equals the \textit{mmpR5} background (0.0117), so the baselines lose there because their 2021 gene prior for \textit{mmpR5} is zero, not because EFM understands \textit{mmpR5}.
+
 \subsection{Docking: dropped}
 Docking does not separate 17 known-resistant from 11 matched control substitutions (AUROC 0.500, 95\% CI 0.279--0.724; Figure~\ref{fig:dock}). Vina's error exceeds the effect size, so the \textit{gyrB} Q538L $\Delta\Delta G$ claim cannot stand as structural support and is withdrawn.
 
@@ -150,16 +177,16 @@ That EFM ranks new substitutions at known resistance codons, better than single 
 The most useful result is negative: gene identity and site recurrence reproduce or exceed the model's ranking. This is not a failure to hide; it is the question a reviewer should ask of every forecasting paper, made quantitative. Framing it as \emph{how much of resistance-site forecasting is explained by which gene and how often a site recurs} is a clean, honest contribution, and it points precisely at what a next version must beat.
 
 \subsection{Limitations}
-Small positive class (27 labels) with wide intervals; the matched-null $p=0.0995$ is inconclusive, not proof of chance, given low power; homoplasy genomes overlap the CRyPTIC validation cohort by 41.9\%; the temporal test is \textit{pncA}-dominated; and a \textit{gyrB} numbering ambiguity remains (H37Rv residue 538 is glutamine, while a WHO entry uses a different gyrase numbering). No wet-lab validation exists.
+Small positive class (27 labels) with wide intervals; the matched-null $p=0.0995$ is inconclusive, not proof of chance, given low power; homoplasy genomes overlap the CRyPTIC validation cohort by 41.9\%; the temporal and third-edition tests are \textit{pncA}-concentrated and rest on a weak matched null; and a stale \textit{gyrB} 538 entry persists in the legacy whitelist (the rigorous label file correctly uses 499). No wet-lab validation exists.
 
 \subsection{Next steps}
-(1) Resolve the validation contamination and the gyrase numbering. (2) Design a model that must beat the gene+homoplasy baseline under the matched null. (3) Re-run the WHO third-edition temporal test once, frozen. (4) Then figures and the visual model. The staged architecture remains domain-general --- with population variation, a structure source, and a functional site, the same stress-testing discipline applies to other pathogens and to human disease genes, and could in future be conditioned on single-cell context (e.g. host cells in TB granulomas) --- but that is future work, not a result of this one.
+(1) Resolve the validation contamination and retire the stale \textit{gyrB} 538 entry in the legacy whitelist. (2) Design a model that must beat the gene+homoplasy baseline under the matched null in the \emph{cross-sectional} test, which is still the weakest result. (3) Strengthen the matched null for the temporal tests, which is currently weak at these positive counts. (4) Then figures and the visual model. The staged architecture remains domain-general --- with population variation, a structure source, and a functional site, the same stress-testing discipline applies to other pathogens and to human disease genes, and could in future be conditioned on single-cell context (e.g. host cells in TB granulomas) --- but that is future work, not a result of this one.
 
 \section{Data and code availability}
 Code, the frozen evidence bundle, the \texttt{tbrank} tool, and the new decomposition/temporal-null scripts are at \url{https://github.com/DHEDHiAly/tb-resistance-discovery}.
 
 \begin{thebibliography}{9}
-\bibitem{who} World Health Organization. \emph{Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance.} WHO, 2021 and 2023 editions.
+\bibitem{who} World Health Organization. \emph{Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance.} WHO, 2021, 2023 and 2026 (3rd ed.) editions.
 \bibitem{cryptic} CRyPTIC Consortium. A data compendium associating the genomes of 12,289 Mycobacterium tuberculosis isolates with quantitative resistance phenotypes. \emph{PLOS Biology}, 20(8):e3001721, 2022.
 \bibitem{farhat} M.~R. Farhat et al. Genomic analysis identifies targets of convergent positive selection in drug-resistant Mycobacterium tuberculosis. \emph{Nature Genetics}, 45(10):1183--1189, 2013.
 \bibitem{jumper} J.~Jumper et al. Highly accurate protein structure prediction with AlphaFold. \emph{Nature}, 596:583--589, 2021.
