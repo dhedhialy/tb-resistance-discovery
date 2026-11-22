@@ -35,8 +35,17 @@ python3 scripts/24_temporal_matched_null.py   # ~200 model refits, a few minutes
 tectonic -X compile davidson/EFM_Davidson_Manuscript.tex
 ```
 
+## Status
+
+- Eligibility: applicant is 17, under 18 at the Feb 17, 2027 deadline (date verified from Davidson's eligibility page).
+- rpoB S450L carrier count: resolved (3,082 in the raw CRyPTIC cache).
+- gyrB numbering: resolved (538 = 1998 numbering, 499 = current H37Rv; Q538L withdrawn).
+- 41.9% contamination: VCF-derived homoplasy re-checked with the 49 overlapping isolates excluded (changes 140/237 residues); full recompute blocked because the 920 assembly genomes are not on this machine.
+- Temporal matched null: run (`scripts/24_temporal_matched_null.py`); observed AUPRC 0.507 vs null 0.128, p<=0.005, but pncA-dominated (n=18).
+
 ## Open items
 
-1. Age eligibility at the Feb 17, 2027 deadline (verified date from Davidson's eligibility page).
-2. Resolve the gyrase numbering (H37Rv 538 is Q; WHO entries use a different convention) and the 41.9% validation overlap.
-3. Decide whether the negative decomposition is the headline or a supporting section after the WHO third-edition temporal run.
+1. Obtain the WHO third-edition catalogue, then run the frozen plan:
+   `analysis/results/rigorous/temporal/FROZEN_ANALYSIS_PLAN.md`
+   (SHA-256 `5eeab04d...`, committed in `e909f59` before the data is opened).
+2. Re-download the assembly genomes if a full contamination-excluded homoplasy recompute is wanted.
