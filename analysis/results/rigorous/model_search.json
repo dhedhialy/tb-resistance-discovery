@@ -1,0 +1,70 @@
+{
+  "n": 6350,
+  "n_pos": 27,
+  "families": {
+    "logistic": {
+      "pooled_auroc": 0.949560979610007,
+      "pooled_auprc": 0.4839179515038621,
+      "pooled_auroc_ranknorm": 0.9512830876107802,
+      "best_params": [
+        "{'m__C': 0.1}",
+        "{'m__C': 1.0}",
+        "{'m__C': 0.1}",
+        "{'m__C': 10.0}",
+        "{'m__C': 1.0}"
+      ]
+    },
+    "elasticnet": {
+      "pooled_auroc": 0.9556820777760205,
+      "pooled_auprc": 0.41868811439481896,
+      "pooled_auroc_ranknorm": 0.9570351626337709,
+      "best_params": [
+        "{'m__C': 0.1, 'm__l1_ratio': 0.5}",
+        "{'m__C': 0.1, 'm__l1_ratio': 0.5}",
+        "{'m__C': 0.1, 'm__l1_ratio': 0.2}",
+        "{'m__C': 1.0, 'm__l1_ratio': 0.2}",
+        "{'m__C': 0.1, 'm__l1_ratio': 0.5}"
+      ]
+    },
+    "randomforest": {
+      "pooled_auroc": 0.9627989526771751,
+      "pooled_auprc": 0.43548719083280746,
+      "pooled_auroc_ranknorm": 0.9674263857404771,
+      "best_params": [
+        "{'m__max_depth': 4, 'm__n_estimators': 300}",
+        "{'m__max_depth': 4, 'm__n_estimators': 300}",
+        "{'m__max_depth': 4, 'm__n_estimators': 300}",
+        "{'m__max_depth': 4, 'm__n_estimators': 300}",
+        "{'m__max_depth': 4, 'm__n_estimators': 300}"
+      ]
+    },
+    "gradientboost": {
+      "pooled_auroc": 0.7966623906842158,
+      "pooled_auprc": 0.14247113996356642,
+      "pooled_auroc_ranknorm": 0.8827385031718418,
+      "best_params": [
+        "{'m__max_depth': 2, 'm__n_estimators': 300}",
+        "{'m__max_depth': 2, 'm__n_estimators': 100}",
+        "{'m__max_depth': 3, 'm__n_estimators': 100}",
+        "{'m__max_depth': 3, 'm__n_estimators': 300}",
+        "{'m__max_depth': 2, 'm__n_estimators': 300}"
+      ]
+    },
+    "xgboost": {
+      "pooled_auroc": 0.9757791952952478,
+      "pooled_auprc": 0.4500980705672027,
+      "pooled_auroc_ranknorm": 0.9769331248059699,
+      "best_params": [
+        "{'m__learning_rate': 0.05, 'm__max_depth': 3, 'm__n_estimators': 300, 'm__scale_pos_weight': 10}",
+        "{'m__learning_rate': 0.05, 'm__max_depth': 3, 'm__n_estimators': 300, 'm__scale_pos_weight': 10}",
+        "{'m__learning_rate': 0.05, 'm__max_depth': 6, 'm__n_estimators': 300, 'm__scale_pos_weight': 10}",
+        "{'m__learning_rate': 0.05, 'm__max_depth': 6, 'm__n_estimators': 300, 'm__scale_pos_weight': 10}",
+        "{'m__learning_rate': 0.05, 'm__max_depth': 6, 'm__n_estimators': 300, 'm__scale_pos_weight': 10}"
+      ]
+    }
+  },
+  "pooling": {},
+  "best_family": "xgboost",
+  "best_pooled_auroc": 0.9757791952952478,
+  "passed_0.9": true
+}
