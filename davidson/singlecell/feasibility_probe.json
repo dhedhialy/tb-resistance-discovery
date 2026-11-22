@@ -1,0 +1,29 @@
+{
+  "B1_pseudobulk_logistic": {
+    "auroc": 0.5162037037037037,
+    "auprc": 0.8955527089724178,
+    "n_donors": 84,
+    "n_pos": 72
+  },
+  "B2_cell_logistic": {
+    "auroc": 0.4884259259259259,
+    "auprc": 0.8880632050738761,
+    "n_donors": 84,
+    "n_pos": 72
+  },
+  "B3_cell_mlp": {
+    "auroc": 0.4618055555555555,
+    "auprc": 0.8784457705270436,
+    "n_donors": 84,
+    "n_pos": 72
+  },
+  "_meta": {
+    "target": "Braak >= IV (donor-level)",
+    "unit": "donor (5-fold, donor-held-out)",
+    "cells_full": 240651,
+    "cells_subsample": 33600,
+    "cap_per_donor": 400,
+    "donors": 84,
+    "note": "Cell-level models must beat B1 at donor level to add signal."
+  }
+}
