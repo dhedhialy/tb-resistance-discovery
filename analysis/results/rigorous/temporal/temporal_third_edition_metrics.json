@@ -1,0 +1,126 @@
+{
+  "protocol": "FROZEN_ANALYSIS_PLAN.md (SHA-256 5eeab04d0765a2625756f041d013e83e55272cb02a5cae27aa8794277ff9ae5d)",
+  "catalogue_path": "data/who/who_third_edition.csv",
+  "catalogue_sha256": "64e76eac90db3ef94af226abdd1f49ee742bdb95704a09c1041c99ec6577aa73",
+  "n_panel": 6350,
+  "n_train_pos_2021": 130,
+  "n_test_new_R": 105,
+  "test_genes": {
+    "katG": 52,
+    "mmpR5": 34,
+    "pncA": 16,
+    "gyrB": 1,
+    "gyrA": 1,
+    "rpoB": 1
+  },
+  "M1_efm": {
+    "auroc": 0.6659626990616361,
+    "auprc": 0.14348833636452984,
+    "auroc_ci95": [
+      0.6132881351281076,
+      0.7209726964807482
+    ],
+    "auprc_ci95": [
+      0.07944562807007535,
+      0.22079426835813135
+    ],
+    "topk": {
+      "top_20": 12,
+      "top_50": 15,
+      "top_100": 17
+    },
+    "median_rank": 1801.0
+  },
+  "B1_gene_prior": {
+    "auroc": 0.2982727874469493,
+    "auprc": 0.035850792760579564,
+    "auroc_ci95": [
+      0.2421474199365539,
+      0.36351337199258205
+    ],
+    "auprc_ci95": [
+      0.020302502572211424,
+      0.06333104228050873
+    ],
+    "topk": {
+      "top_20": 4,
+      "top_50": 6,
+      "top_100": 15
+    },
+    "median_rank": 5018.0
+  },
+  "B2_nearest_known": {
+    "auroc": 0.7019000895534011,
+    "auprc": 0.04349653457443552,
+    "auroc_ci95": [
+      0.6477621233369873,
+      0.7514846671355666
+    ],
+    "auprc_ci95": [
+      0.03167453611599566,
+      0.05813027241057867
+    ],
+    "topk": {
+      "top_20": 0,
+      "top_50": 2,
+      "top_100": 2
+    },
+    "median_rank": 830.0
+  },
+  "B3_homoplasy": {
+    "auroc": 0.5316216952848187,
+    "auprc": 0.018557548934591616,
+    "auroc_ci95": [
+      0.5004664300311958,
+      0.5682964426608271
+    ],
+    "auprc_ci95": [
+      0.01479573574942743,
+      0.02404033820996871
+    ],
+    "topk": {
+      "top_20": 0,
+      "top_50": 1,
+      "top_100": 2
+    },
+    "median_rank": 2112.0
+  },
+  "B4_gene_homoplasy": {
+    "auroc": 0.1900128489662423,
+    "auprc": 0.013957713881967492,
+    "auroc_ci95": [
+      0.13628707615504213,
+      0.25533251588493194
+    ],
+    "auprc_ci95": [
+      0.011078689960563073,
+      0.01835665091346185
+    ],
+    "topk": {
+      "top_20": 0,
+      "top_50": 0,
+      "top_100": 0
+    },
+    "median_rank": 5841.0
+  },
+  "matched_null": {
+    "null_mean": 0.046635339564245155,
+    "null_std": 0.008318031212499969,
+    "null_max": 0.07486087729600496,
+    "n_exceeded": 0,
+    "p_value": 0.004975124378109453,
+    "n_permutations": 200
+  },
+  "power_gate": {
+    "n_test": 105,
+    "genes_with_5plus": 3,
+    "passes": true
+  },
+  "success_criteria": {
+    "1_ci_lower_gt_random": true,
+    "2_beats_all_baselines": true,
+    "3_beats_matched_null": true,
+    "4_power_gate": true,
+    "all_pass": true
+  }
+}
