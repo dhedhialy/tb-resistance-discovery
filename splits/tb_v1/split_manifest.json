@@ -1,0 +1,230 @@
+{
+  "protocol": "PRE_REGISTRATION.md",
+  "seed": 42,
+  "gene_name_note": "CRyPTIC uses Rv0678 for mmpR5 and Rv1258c for tap. This freeze does not alias them; the variant table covers the 10 genes whose names match the panel. Stage 1 arms (rpoB, katG, inhA, gyrA, gyrB) are unaffected.",
+  "inputs": {
+    "data/metadata/cryptic_phenotypes.csv": "e5e9d2d4259a23a0a3fea10907cbcabff6835fafed6ddacca02fe1a92d0d9efa",
+    "data/cryptic/GENOMES.csv.gz": "0ea44f01c835260f85f1cde7930d5d0608915433b6faeabe92132a6a71980be4",
+    "data/cryptic/MUTATIONS.csv.gz": "9bb79071c016f9fd3af40fb8f86852fdceb8ec185235fe1321031f27aada5cc5",
+    "data/who/who_2021_mutations.csv": "02f874d0b8fde578c9325b1b4eaf117df555f9dc995546d3eed8c07e0f33c31f",
+    "data/who/who_2023_mutations_from_garc.csv": "2f3fe4885139ba771ee468ccba2e386aec4328b4e3720ace559711f1a4f224d5",
+    "data/who/who_third_edition.csv": "64e76eac90db3ef94af226abdd1f49ee742bdb95704a09c1041c99ec6577aa73",
+    "analysis/results/hotspot_model/residue_hotspot_data.csv": "0f11b23a7a7c37b500987edffd510b4ed5e62dee66bcceba4c0565b421bdf62d"
+  },
+  "cohort": {
+    "n_isolates": 12287,
+    "n_subjects": 11930,
+    "n_multi_isolate_subjects": 232,
+    "n_mixed_lineage_isolates": 69,
+    "lineage_counts": {
+      "L4": 6192,
+      "L2": 4330,
+      "L3": 1059,
+      "L1": 686,
+      "UNASSIGNED": 14,
+      "L6": 6
+    },
+    "s1_fold_counts": {
+      "L4": 6177,
+      "L2": 4299,
+      "L3": 1056,
+      "L1": 666,
+      "EXCLUDED": 89
+    }
+  },
+  "s1": {
+    "usable_lineages": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "folds": "leave-one-lineage-out; fold label = held-out lineage",
+    "grouping": "SUBJID",
+    "power_rule": ">=50 R and >=50 S per fold per drug"
+  },
+  "s2": {
+    "panel_residues": 6350,
+    "train_2021_R_residues": 130,
+    "new_2023_R_residues": 18,
+    "new_3rd_R_residues": 105,
+    "spent_2023_residues": 17,
+    "clean_3rd_R_residues": 88,
+    "third_edition_rows": 7169,
+    "third_edition_R": 540,
+    "third_edition_S": 74,
+    "third_edition_U": 6555,
+    "mutation_eval_pool": 614,
+    "mutation_clean_positives": 171
+  },
+  "s3": {
+    "unit": "variant (GENE, MUTATION)",
+    "heldout_genes": [
+      "gyrA",
+      "gyrB"
+    ],
+    "drug_transfer": "RIF -> RFB within rpoB"
+  },
+  "s4": {
+    "unit": "variant (GENE, MUTATION)",
+    "folds": 5,
+    "mutation_fold": "SHA-256 of gene:mutation",
+    "position_fold": "SHA-256 of gene:residue_pos"
+  },
+  "s5": "see s5_structure_manifest.json",
+  "mutation_scan": {
+    "rows_scanned": 88172303,
+    "cohort_mutation_rows": 144433,
+    "unique_variants": 6940,
+    "n_isolates_with_any_panel_variant": 12279,
+    "n_isolates_no_panel_variant": 8,
+    "per_gene_variant_counts": {
+      "eis": {
+        "n_isolates_with_nonsynonymous_variant": 744,
+        "n_isolates_without_nonsynonymous_variant": 11543,
+        "n_isolates_with_promoter_variant": 519
+      },
+      "embB": {
+        "n_isolates_with_nonsynonymous_variant": 5243,
+        "n_isolates_without_nonsynonymous_variant": 7044,
+        "n_isolates_with_promoter_variant": 0
+      },
+      "gyrA": {
+        "n_isolates_with_nonsynonymous_variant": 12279,
+        "n_isolates_without_nonsynonymous_variant": 8,
+        "n_isolates_with_promoter_variant": 162
+      },
+      "gyrB": {
+        "n_isolates_with_nonsynonymous_variant": 1712,
+        "n_isolates_without_nonsynonymous_variant": 10575,
+        "n_isolates_with_promoter_variant": 29
+      },
+      "inhA": {
+        "n_isolates_with_nonsynonymous_variant": 285,
+        "n_isolates_without_nonsynonymous_variant": 12002,
+        "n_isolates_with_promoter_variant": 8
+      },
+      "katG": {
+        "n_isolates_with_nonsynonymous_variant": 8405,
+        "n_isolates_without_nonsynonymous_variant": 3882,
+        "n_isolates_with_promoter_variant": 61
+      },
+      "mmpR5": {
+        "n_isolates_with_nonsynonymous_variant": 0,
+        "n_isolates_without_nonsynonymous_variant": 12287,
+        "n_isolates_with_promoter_variant": 0
+      },
+      "pncA": {
+        "n_isolates_with_nonsynonymous_variant": 2891,
+        "n_isolates_without_nonsynonymous_variant": 9396,
+        "n_isolates_with_promoter_variant": 228
+      },
+      "rpoB": {
+        "n_isolates_with_nonsynonymous_variant": 5458,
+        "n_isolates_without_nonsynonymous_variant": 6829,
+        "n_isolates_with_promoter_variant": 1078
+      },
+      "rpsL": {
+        "n_isolates_with_nonsynonymous_variant": 2745,
+        "n_isolates_without_nonsynonymous_variant": 9542,
+        "n_isolates_with_promoter_variant": 15
+      },
+      "tap": {
+        "n_isolates_with_nonsynonymous_variant": 0,
+        "n_isolates_without_nonsynonymous_variant": 12287,
+        "n_isolates_with_promoter_variant": 0
+      },
+      "tlyA": {
+        "n_isolates_with_nonsynonymous_variant": 526,
+        "n_isolates_without_nonsynonymous_variant": 11761,
+        "n_isolates_with_promoter_variant": 5
+      }
+    },
+    "near_universal_variants": [
+      {
+        "GENE": "gyrA",
+        "MUTATION": "E21Q",
+        "n_isolates": 12273,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "tlyA",
+        "MUTATION": "L11L",
+        "n_isolates": 12236,
+        "is_coding": false,
+        "is_promoter": false
+      },
+      {
+        "GENE": "gyrA",
+        "MUTATION": "G668D",
+        "n_isolates": 11486,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "gyrA",
+        "MUTATION": "S95T",
+        "n_isolates": 11456,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "rpoB",
+        "MUTATION": "A1075A",
+        "n_isolates": 6124,
+        "is_coding": false,
+        "is_promoter": false
+      },
+      {
+        "GENE": "katG",
+        "MUTATION": "R463L",
+        "n_isolates": 6109,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "katG",
+        "MUTATION": "S315T",
+        "n_isolates": 4683,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "rpoB",
+        "MUTATION": "S450L",
+        "n_isolates": 3082,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "rpsL",
+        "MUTATION": "K43R",
+        "n_isolates": 2225,
+        "is_coding": true,
+        "is_promoter": false
+      },
+      {
+        "GENE": "rpoB",
+        "MUTATION": "D103D",
+        "n_isolates": 1233,
+        "is_coding": false,
+        "is_promoter": false
+      }
+    ],
+    "note": "CRyPTIC's mutation matrix contains near-universal lineage-marking nonsynonymous variants (e.g. gyrA E21Q/S95T/G668D). Gene-level 'any mutation' features are lineage proxies and are banned; only specific variants enter the model. 'Wild type' here means no nonsynonymous variant at that gene, not no variant anywhere."
+  },
+  "artifacts": {
+    "s1_lineage_cohort.parquet": "c13ea2d68967dafd0ab2cd6a1e736d963a49461282c4edf621c6769dcba1fc32",
+    "power_table_s1.csv": "3a0af6560dec9d141f30aca303c99dc77d8438e20097ad4dec2602011c57320a",
+    "s2_residue_labels.parquet": "7880eb0559649fa21cdd70019b8869d91a0524ff8a30473be8b05d3e47b5d95f",
+    "s2_mutation_labels.parquet": "bee77dc83513f5ac35036387303ae689fe6b8e7cb29c3bb529f4dd675069daed",
+    "s3_s4_variants.parquet": "ea8c8d1065a15d577453e5d15d1218b2ba1112772ec4a06f84b7836993005e26",
+    "s3_s4_cohort_mutations.parquet": "026f1e0b7b9f8952ad9eafb1dcd30b12201544165b4e2de6d07107b5116828d4",
+    "s5_structure_manifest.json": "4959516341312bfe81e36201c881cf7abda19a639caa6b51683951c4f128537e"
+  },
+  "prereg": {
+    "path": "PRE_REGISTRATION.md",
+    "sha256": "fa1badd8990e0eccb9014c824f3f53cc1b79919409333da7c90fb578d5705e52"
+  }
+}

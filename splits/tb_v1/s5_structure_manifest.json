@@ -1,0 +1,37 @@
+{
+  "note": "Structure-source manifest. AlphaFold models are NOT present in this checkout; only the two co-crystals are local.",
+  "cocrystals": {
+    "5UHB": {
+      "path": "data/pdb/crystal/5UHB.pdb",
+      "protein": "rpoB",
+      "ligand": "rifampicin"
+    },
+    "5BS8": {
+      "path": "data/pdb/crystal/5BS8.pdb",
+      "protein": "gyrA",
+      "ligand": "moxifloxacin"
+    }
+  },
+  "cocrystal_sha256": {
+    "5UHB": "b946e50a476071ea270bc12849eaf09c2e08adc982d5a09ff99fd2d694cdd65f",
+    "5BS8": "724d8f51663a7600f57447a4c53a7c1d9d75397e809659da3d589180a23266ff"
+  },
+  "alphafold": {
+    "status": "PENDING",
+    "required_for": [
+      "gyrA",
+      "gyrB",
+      "inhA",
+      "katG",
+      "rpoB"
+    ],
+    "source": "AlphaFold DB or local ESMFold (weights cached)",
+    "rule": "fetch/generate before Stage 1 structure features; hash the exact model files in this manifest"
+  },
+  "pocket_rules": [
+    "pockets derived from apo/AF structures only",
+    "no curated resistance-residue lists",
+    "query residue self-excluded from every distance feature",
+    "ligand-defined pockets used only in the separate structure-blind test on 5UHB/5BS8, never as a training feature"
+  ]
+}
