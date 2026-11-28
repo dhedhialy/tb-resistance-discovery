@@ -1,0 +1,14 @@
+{
+  "assay": "PTEN_HUMAN_Matreyek_2021",
+  "cache_key": "d0d33188854ca9200203b80772620877230cc17bdaa64c9eca5579549fc42b5c",
+  "n": 5083,
+  "n_positions": 383,
+  "seq_len": 403,
+  "esm_seconds": 55.14,
+  "struct_seconds": 2.16,
+  "struct_rho_per_order_mean": 0.45470748211218626,
+  "struct_rho_per_order_sd": 0.008135659725151246,
+  "struct_rho_per_order_min": 0.4382758931779814,
+  "struct_rho_per_order_max": 0.46839743779400433,
+  "orders_sha256": "3ee3263b2581200f7db0e6bb6c831b07a55d95562a1fea8948a9592e286f0186"
+}

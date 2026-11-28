@@ -1,0 +1,14 @@
+{
+  "assay": "NUSG_MYCTU_Tsuboyama_2023_2MI6",
+  "cache_key": "d607965b1a01f905704a005128f8be97203a899e627d6779e6d216be0dccf289",
+  "n": 1019,
+  "n_positions": 55,
+  "seq_len": 55,
+  "esm_seconds": 1.31,
+  "struct_seconds": 0.37,
+  "struct_rho_per_order_mean": 0.7399436931968775,
+  "struct_rho_per_order_sd": 0.013811566139451763,
+  "struct_rho_per_order_min": 0.7060025583485031,
+  "struct_rho_per_order_max": 0.7580034016803352,
+  "orders_sha256": "20015b87dcc6ceb08517cbebda0423827d6a7c9af6d0c6d2e23db64ba2bd378f"
+}

@@ -59,3 +59,9 @@ analysis/results/*.pdb
 analysis/results/mmpbsa.in
 mlx_project/
 mlx_project/.venv/
+
+# Stage 0.5 external benchmark data and cloned code (reproducible; hashes in
+# analysis/results/stage0_5/run_manifest.json)
+data/proteingym/*
+!data/proteingym/DMS_substitutions.csv
+external/ProteinMPNN/

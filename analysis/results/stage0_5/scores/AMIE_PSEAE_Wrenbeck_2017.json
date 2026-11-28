@@ -1,0 +1,14 @@
+{
+  "assay": "AMIE_PSEAE_Wrenbeck_2017",
+  "cache_key": "099704304188d337e2968086dee8ed178f54d11f162bd54fe965b38274014231",
+  "n": 6227,
+  "n_positions": 341,
+  "seq_len": 346,
+  "esm_seconds": 40.98,
+  "struct_seconds": 1.76,
+  "struct_rho_per_order_mean": 0.3732998964819979,
+  "struct_rho_per_order_sd": 0.006136912308363674,
+  "struct_rho_per_order_min": 0.3635284597215058,
+  "struct_rho_per_order_max": 0.3829064860638095,
+  "orders_sha256": "8febf8db26cb3b51137b1113000a32412d7d2b98f775bffa4cfc32d35e6787e7"
+}

@@ -1,0 +1,14 @@
+{
+  "assay": "BLAT_ECOLX_Stiffler_2015",
+  "cache_key": "a0ebec74a7d2bc964c4ceb6487f79da872803dd7738dcfd723e7db57285f4a37",
+  "n": 4996,
+  "n_positions": 263,
+  "seq_len": 286,
+  "esm_seconds": 25.61,
+  "struct_seconds": 1.41,
+  "struct_rho_per_order_mean": 0.5777643252150946,
+  "struct_rho_per_order_sd": 0.00663084082519633,
+  "struct_rho_per_order_min": 0.5600326305848738,
+  "struct_rho_per_order_max": 0.5893162674865438,
+  "orders_sha256": "5bfcf1a583e8843b4a4f57e2b939e97d3c013ceb57058c0cecda6b7851804f0a"
+}

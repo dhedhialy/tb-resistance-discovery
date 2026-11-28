@@ -1,0 +1,14 @@
+{
+  "assay": "CCR5_HUMAN_Gill_2023",
+  "cache_key": "0cf515bf908f3ef65febec4ac82a657c8787d42564e8288ffa729bfe6d4c97f6",
+  "n": 6137,
+  "n_positions": 323,
+  "seq_len": 352,
+  "esm_seconds": 41.56,
+  "struct_seconds": 1.65,
+  "struct_rho_per_order_mean": 0.30576001056660174,
+  "struct_rho_per_order_sd": 0.007136473500151278,
+  "struct_rho_per_order_min": 0.2941771251260544,
+  "struct_rho_per_order_max": 0.32123543659840326,
+  "orders_sha256": "76c529a991ead2f981474819160428cfe24adf96cf0cc644c10102129bd06025"
+}

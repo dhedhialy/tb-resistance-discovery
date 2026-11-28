@@ -1,0 +1,14 @@
+{
+  "assay": "ESTA_BACSU_Nutschel_2020",
+  "cache_key": "0e2f98d466e20a921a8d15df336487073ecd26bb61dd079942ef59513b66532c",
+  "n": 2172,
+  "n_positions": 168,
+  "seq_len": 212,
+  "esm_seconds": 12.78,
+  "struct_seconds": 0.98,
+  "struct_rho_per_order_mean": 0.5164017018204021,
+  "struct_rho_per_order_sd": 0.011349872357448283,
+  "struct_rho_per_order_min": 0.5000237541868481,
+  "struct_rho_per_order_max": 0.5349729858261232,
+  "orders_sha256": "bf9b0500fd1a2abb286ecc85f0c2053bba37197c19b420ab10bfc3aa89a62f07"
+}
