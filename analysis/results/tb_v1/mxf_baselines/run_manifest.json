@@ -1,0 +1,85 @@
+{
+  "created_utc": "2026-11-28T04:20:25.431287+00:00",
+  "drug": "MXF",
+  "genes": [
+    "gyrA",
+    "gyrB"
+  ],
+  "git_commit": "3517b07feef61693572e2626c9e031c53ecacd9d",
+  "script": "scripts/52_inh_mxf_baselines.py",
+  "script_sha256": "b5af8e5dc954a3035d5926558055602071c858728815c47a926c27e94fb71d71",
+  "python": "3.9.6 (default, May  7 2023, 23:32:44) \n[Clang 14.0.3 (clang-1403.0.22.14.1)]",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "folds": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "n_boot": 1000,
+  "n_perm": 200,
+  "seed": 42,
+  "cohort": {
+    "n": 6740,
+    "n_subjects": 6661,
+    "n_R": 991,
+    "n_S": 5749
+  },
+  "fold_power": {
+    "L1": {
+      "n_R": 18,
+      "n_S": 366,
+      "powered": false,
+      "b4_defined": true,
+      "b4_reason": "defined"
+    },
+    "L2": {
+      "n_R": 638,
+      "n_S": 1827,
+      "powered": true,
+      "b4_defined": true,
+      "b4_reason": "defined"
+    },
+    "L3": {
+      "n_R": 44,
+      "n_S": 503,
+      "powered": false,
+      "b4_defined": true,
+      "b4_reason": "defined"
+    },
+    "L4": {
+      "n_R": 291,
+      "n_S": 3053,
+      "powered": true,
+      "b4_defined": false,
+      "b4_reason": "undefined: fewer than 2 distinct training sublineages"
+    }
+  },
+  "b4_undefined_folds": [
+    "L4"
+  ],
+  "features": {
+    "variants": 889,
+    "positions": 710,
+    "who_2021_R": 14,
+    "who_observed_in_cohort": 12,
+    "esm2_positions_with_score": 653,
+    "promoter_positions": 57,
+    "lineage_marker_rows_excluded": 19495
+  },
+  "inputs": {
+    "splits/tb_v1/s1_lineage_cohort.parquet": "c13ea2d68967dafd0ab2cd6a1e736d963a49461282c4edf621c6769dcba1fc32",
+    "splits/tb_v1/s3_s4_cohort_mutations.parquet": "026f1e0b7b9f8952ad9eafb1dcd30b12201544165b4e2de6d07107b5116828d4",
+    "data/who/who_2021_mutations.csv": "02f874d0b8fde578c9325b1b4eaf117df555f9dc995546d3eed8c07e0f33c31f",
+    "analysis/results/hotspot_model/residue_hotspot_data.csv": "0f11b23a7a7c37b500987edffd510b4ed5e62dee66bcceba4c0565b421bdf62d",
+    "PRE_REGISTRATION.md": "fa1badd8990e0eccb9014c824f3f53cc1b79919409333da7c90fb578d5705e52"
+  },
+  "notes": [
+    "B4 uses training-fold sublineage recurrence, not the assembly-based homoplasy table, because that table is not partitioned by fold.",
+    "B7 is the fixed union B3+B4+B5+B6+lineage; no test-fold tuning. Where B4 is undefined it contributes a zero column and is omitted from the B7 comparison.",
+    "Coding variants use residue position; promoter/intergenic eligible variants use nucleotide POSITION. Gene is part of every key.",
+    "Promoter positions enter B4/B6 only; B3 has no WHO-2021 promoter R entries and B5 has no residue to score.",
+    "The four near-universal lineage markers named in PRE_REGISTRATION.md (gyrA E21Q/G668D/S95T, katG R463L) are excluded from B4/B5/B6 so the max-over-positions aggregation cannot become an 'any mutation' proxy.",
+    "No structural features; B8 is not fit because Stage 0.5 failed."
+  ]
+}

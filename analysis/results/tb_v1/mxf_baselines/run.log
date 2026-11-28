@@ -1,0 +1,88 @@
+
+########## MXF: gyrA, gyrB ##########
+  cohort: 6740 isolates, 6661 subjects
+  variants: 889; positions: 710
+  lineage-marker rows excluded: 19495
+  WHO-2021 MXF R catalogue: 14; observed in cohort: 12
+
+=== held-out L1 ===
+  train 6356 (0.153 R) | test 384 (0.047 R) | powered=False
+  B4 status: defined
+  B1_prevalence    AUROC 0.500 [0.500,0.500]  AUPRC 0.047  rho nan
+  B2_lineage       AUROC 0.500 [0.500,0.500]  AUPRC 0.047  rho nan
+  B3_catalogue     AUROC 0.854 [0.745,0.956]  AUPRC 0.535  rho 0.338
+  B4_recurrence    AUROC 0.858 [0.746,0.962]  AUPRC 0.683  rho 0.327
+  B5_esm2          AUROC 0.508 [0.499,0.518]  AUPRC 0.048  rho 0.083
+  B6_position      AUROC 0.859 [0.748,0.962]  AUPRC 0.683  rho 0.308
+  B7_combined      AUROC 0.860 [0.749,0.962]  AUPRC 0.683  rho 0.309
+  B7 - B1_prevalence    dAUROC +0.360 [+0.251,+0.460] p(d<=0)=0.0010
+  B7 - B2_lineage       dAUROC +0.360 [+0.251,+0.460] p(d<=0)=0.0010
+  B7 - B3_catalogue     dAUROC +0.005 [+0.001,+0.010] p(d<=0)=0.0070
+  B7 - B4_recurrence    dAUROC +0.002 [-0.001,+0.006] p(d<=0)=0.0759
+  B7 - B5_esm2          dAUROC +0.351 [+0.242,+0.449] p(d<=0)=0.0010
+  B7 - B6_position      dAUROC +0.001 [-0.002,+0.004] p(d<=0)=0.3297
+  B7 permutation null: mean 0.487, q95 0.858, p=0.0498
+
+=== held-out L2 ===
+  train 4275 (0.083 R) | test 2465 (0.259 R) | powered=True
+  B4 status: defined
+  B1_prevalence    AUROC 0.500 [0.500,0.500]  AUPRC 0.259  rho nan
+  B2_lineage       AUROC 0.500 [0.500,0.500]  AUPRC 0.259  rho nan
+  B3_catalogue     AUROC 0.908 [0.894,0.921]  AUPRC 0.752  rho 0.687
+  B4_recurrence    AUROC 0.950 [0.940,0.959]  AUPRC 0.835  rho 0.711
+  B5_esm2          AUROC 0.948 [0.938,0.958]  AUPRC 0.832  rho 0.706
+  B6_position      AUROC 0.919 [0.905,0.932]  AUPRC 0.800  rho 0.687
+  B7_combined      AUROC 0.951 [0.942,0.961]  AUPRC 0.842  rho 0.711
+  B7 - B1_prevalence    dAUROC +0.451 [+0.442,+0.460] p(d<=0)=0.0010
+  B7 - B2_lineage       dAUROC +0.451 [+0.442,+0.460] p(d<=0)=0.0010
+  B7 - B3_catalogue     dAUROC +0.044 [+0.033,+0.055] p(d<=0)=0.0010
+  B7 - B4_recurrence    dAUROC +0.002 [+0.000,+0.004] p(d<=0)=0.0080
+  B7 - B5_esm2          dAUROC +0.003 [+0.001,+0.005] p(d<=0)=0.0010
+  B7 - B6_position      dAUROC +0.033 [+0.023,+0.043] p(d<=0)=0.0010
+  B7 permutation null: mean 0.416, q95 0.893, p=0.0050
+
+=== held-out L3 ===
+  train 6193 (0.153 R) | test 547 (0.080 R) | powered=False
+  B4 status: defined
+  B1_prevalence    AUROC 0.500 [0.500,0.500]  AUPRC 0.080  rho nan
+  B2_lineage       AUROC 0.500 [0.500,0.500]  AUPRC 0.080  rho nan
+  B3_catalogue     AUROC 0.877 [0.826,0.925]  AUPRC 0.364  rho 0.633
+  B4_recurrence    AUROC 0.918 [0.867,0.960]  AUPRC 0.531  rho 0.647
+  B5_esm2          AUROC 0.923 [0.877,0.963]  AUPRC 0.531  rho 0.623
+  B6_position      AUROC 0.922 [0.876,0.961]  AUPRC 0.531  rho 0.654
+  B7_combined      AUROC 0.930 [0.885,0.969]  AUPRC 0.569  rho 0.636
+  B7 - B1_prevalence    dAUROC +0.430 [+0.377,+0.470] p(d<=0)=0.0010
+  B7 - B2_lineage       dAUROC +0.430 [+0.377,+0.470] p(d<=0)=0.0010
+  B7 - B3_catalogue     dAUROC +0.053 [+0.019,+0.091] p(d<=0)=0.0010
+  B7 - B4_recurrence    dAUROC +0.012 [-0.001,+0.036] p(d<=0)=0.0549
+  B7 - B5_esm2          dAUROC +0.007 [-0.000,+0.017] p(d<=0)=0.0390
+  B7 - B6_position      dAUROC +0.008 [-0.005,+0.030] p(d<=0)=0.1938
+  B7 permutation null: mean 0.454, q95 0.860, p=0.0050
+
+=== held-out L4 ===
+  train 3396 (0.206 R) | test 3344 (0.087 R) | powered=True
+  B4 status: undefined: fewer than 2 distinct training sublineages
+  B1_prevalence    AUROC 0.500 [0.500,0.500]  AUPRC 0.087  rho nan
+  B2_lineage       AUROC 0.500 [0.500,0.500]  AUPRC 0.087  rho nan
+  B3_catalogue     AUROC 0.864 [0.838,0.887]  AUPRC 0.646  rho 0.408
+  B4_recurrence    undefined (constant; excluded)
+  B5_esm2          AUROC 0.847 [0.825,0.869]  AUPRC 0.508  rho 0.117
+  B6_position      AUROC 0.899 [0.876,0.920]  AUPRC 0.705  rho 0.420
+  B7_combined      AUROC 0.908 [0.883,0.932]  AUPRC 0.738  rho 0.147
+  B7 - B1_prevalence    dAUROC +0.408 [+0.382,+0.431] p(d<=0)=0.0010
+  B7 - B2_lineage       dAUROC +0.408 [+0.382,+0.431] p(d<=0)=0.0010
+  B7 - B3_catalogue     dAUROC +0.044 [+0.024,+0.063] p(d<=0)=0.0010
+  B7 - B5_esm2          dAUROC +0.061 [+0.043,+0.078] p(d<=0)=0.0010
+  B7 - B6_position      dAUROC +0.010 [-0.008,+0.026] p(d<=0)=0.1508
+  B7 permutation null: mean 0.489, q95 0.773, p=0.0050
+
+=== pooled out-of-fold (secondary) ===
+  B1_prevalence    AUROC 0.342 [0.324,0.359]  AUPRC 0.125  rho 0.021
+  B2_lineage       AUROC 0.331 [0.315,0.347]  AUPRC 0.123  rho -0.200
+  B3_catalogue     AUROC 0.888 [0.872,0.902]  AUPRC 0.656  rho 0.508
+  B4_recurrence    AUROC 0.939 [0.927,0.948]  AUPRC 0.778  rho 0.445
+  B5_esm2          AUROC 0.905 [0.894,0.914]  AUPRC 0.666  rho 0.437
+  B6_position      AUROC 0.901 [0.887,0.916]  AUPRC 0.727  rho 0.511
+  B7_combined      AUROC 0.940 [0.930,0.950]  AUPRC 0.779  rho 0.257
+
+Wrote /Users/farasatdhedhi/tb-resistance-discovery/analysis/results/tb_v1/mxf_baselines
