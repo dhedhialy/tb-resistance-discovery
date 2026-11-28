@@ -1,0 +1,33 @@
+antibiotic,rows,genomes
+gentamicin,4397,4200
+erythromycin,4388,4191
+ciprofloxacin,4385,4053
+vancomycin,4692,4035
+tetracycline,4025,3828
+rifampin,3242,3087
+clindamycin,2971,2774
+penicillin,2762,2627
+linezolid,2721,2566
+trimethoprim/sulfamethoxazole,2514,2356
+cefoxitin,2524,2347
+oxacillin,2965,2284
+mupirocin,1936,1805
+chloramphenicol,1654,1557
+methicillin,1440,1439
+daptomycin,2011,1089
+levofloxacin,958,956
+tigecycline,919,832
+moxifloxacin,896,829
+azithromycin,648,648
+quinupristin/dalfopristin,597,597
+teicoplanin,620,489
+minocycline,122,120
+tobramycin,183,119
+ceftaroline,84,84
+telavancin,54,54
+doxycycline,51,51
+ampicillin,14,14
+amoxicillin/clavulanic acid,0,0
+fusidic acid,0,0
+amikacin,0,0
+dalbavancin,0,0

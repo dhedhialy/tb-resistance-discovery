@@ -1,0 +1,180 @@
+{
+  "created_utc": "2026-11-28T18:09:59.781884+00:00",
+  "source": "BV-BRC data API genome_amr",
+  "endpoint": "https://www.bv-brc.org/api/genome_amr/",
+  "taxon_id": 1280,
+  "organism": "Staphylococcus aureus",
+  "evidence_filter": "Laboratory Method",
+  "antibiotics_queried": [
+    "oxacillin",
+    "methicillin",
+    "cefoxitin",
+    "penicillin",
+    "ampicillin",
+    "amoxicillin/clavulanic acid",
+    "vancomycin",
+    "teicoplanin",
+    "daptomycin",
+    "linezolid",
+    "ciprofloxacin",
+    "levofloxacin",
+    "moxifloxacin",
+    "erythromycin",
+    "azithromycin",
+    "clindamycin",
+    "tetracycline",
+    "doxycycline",
+    "minocycline",
+    "gentamicin",
+    "tobramycin",
+    "amikacin",
+    "trimethoprim/sulfamethoxazole",
+    "fusidic acid",
+    "rifampin",
+    "chloramphenicol",
+    "mupirocin",
+    "quinupristin/dalfopristin",
+    "tigecycline",
+    "telavancin",
+    "ceftaroline",
+    "dalbavancin"
+  ],
+  "api_row_cap": 25000,
+  "antibiotics_hitting_cap": [],
+  "per_drug": {
+    "oxacillin": {
+      "rows": 2965,
+      "genomes": 2284
+    },
+    "methicillin": {
+      "rows": 1440,
+      "genomes": 1439
+    },
+    "cefoxitin": {
+      "rows": 2524,
+      "genomes": 2347
+    },
+    "penicillin": {
+      "rows": 2762,
+      "genomes": 2627
+    },
+    "ampicillin": {
+      "rows": 14,
+      "genomes": 14
+    },
+    "amoxicillin/clavulanic acid": {
+      "rows": 0,
+      "genomes": 0
+    },
+    "vancomycin": {
+      "rows": 4692,
+      "genomes": 4035
+    },
+    "teicoplanin": {
+      "rows": 620,
+      "genomes": 489
+    },
+    "daptomycin": {
+      "rows": 2011,
+      "genomes": 1089
+    },
+    "linezolid": {
+      "rows": 2721,
+      "genomes": 2566
+    },
+    "ciprofloxacin": {
+      "rows": 4385,
+      "genomes": 4053
+    },
+    "levofloxacin": {
+      "rows": 958,
+      "genomes": 956
+    },
+    "moxifloxacin": {
+      "rows": 896,
+      "genomes": 829
+    },
+    "erythromycin": {
+      "rows": 4388,
+      "genomes": 4191
+    },
+    "azithromycin": {
+      "rows": 648,
+      "genomes": 648
+    },
+    "clindamycin": {
+      "rows": 2971,
+      "genomes": 2774
+    },
+    "tetracycline": {
+      "rows": 4025,
+      "genomes": 3828
+    },
+    "doxycycline": {
+      "rows": 51,
+      "genomes": 51
+    },
+    "minocycline": {
+      "rows": 122,
+      "genomes": 120
+    },
+    "gentamicin": {
+      "rows": 4397,
+      "genomes": 4200
+    },
+    "tobramycin": {
+      "rows": 183,
+      "genomes": 119
+    },
+    "amikacin": {
+      "rows": 0,
+      "genomes": 0
+    },
+    "trimethoprim/sulfamethoxazole": {
+      "rows": 2514,
+      "genomes": 2356
+    },
+    "fusidic acid": {
+      "rows": 0,
+      "genomes": 0
+    },
+    "rifampin": {
+      "rows": 3242,
+      "genomes": 3087
+    },
+    "chloramphenicol": {
+      "rows": 1654,
+      "genomes": 1557
+    },
+    "mupirocin": {
+      "rows": 1936,
+      "genomes": 1805
+    },
+    "quinupristin/dalfopristin": {
+      "rows": 597,
+      "genomes": 597
+    },
+    "tigecycline": {
+      "rows": 919,
+      "genomes": 832
+    },
+    "telavancin": {
+      "rows": 54,
+      "genomes": 54
+    },
+    "ceftaroline": {
+      "rows": 84,
+      "genomes": 84
+    },
+    "dalbavancin": {
+      "rows": 0,
+      "genomes": 0
+    }
+  },
+  "rows": 53773,
+  "genomes": 6794,
+  "output": "data/mrsa/bvbrc_saureus_amr_lab.csv",
+  "sha256": "f057009df0c32c9dc2a9b347b9e16d6f701a09dc4134fa8b35aeda7125312ab1",
+  "python": "3.9.6 (default, May  7 2023, 23:32:44) \n[Clang 14.0.3 (clang-1403.0.22.14.1)]",
+  "note": "Per-antibiotic queries because the API caps responses at 25,000 rows and offset/start/rq pagination returns HTTP 400."
+}

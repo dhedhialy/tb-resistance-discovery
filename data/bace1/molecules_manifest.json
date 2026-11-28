@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-11-28T20:15:44.245055+00:00",
+  "source": "ChEMBL REST API molecule endpoint",
+  "endpoint": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+  "chunk_size": 100,
+  "requested": 12299,
+  "found": 12299,
+  "with_smiles": 12298,
+  "with_pref_name": 195,
+  "output": "data/bace1/chembl_bace1_molecules.csv",
+  "sha256": "8a4698b5ba1cf93898b0b5baaa31b97f2653753fb8bd8c708deb3edd8628e804"
+}

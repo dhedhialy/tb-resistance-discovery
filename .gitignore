@@ -65,3 +65,8 @@ mlx_project/.venv/
 data/proteingym/*
 !data/proteingym/DMS_substitutions.csv
 external/ProteinMPNN/
+
+# MRSA BV-BRC tables (large, reproducible via scripts/70_fetch_mrsa_bvbrc.py;
+# manifest with counts and hashes is committed)
+data/mrsa/*.csv
+data/mrsa/pages/

@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-28T20:30:43.930875+00:00",
+  "source": "BV-BRC data API genome_feature",
+  "endpoint": "https://www.bv-brc.org/api/genome_feature/",
+  "fields": [
+    "genome_id",
+    "feature_id",
+    "patric_id",
+    "feature_type",
+    "product",
+    "gene",
+    "aa_length",
+    "start",
+    "end",
+    "strand",
+    "accession"
+  ],
+  "genomes_requested": 6788,
+  "genomes_with_features": 6228,
+  "genomes_missing": [],
+  "genomes_hitting_cap": [],
+  "rows": 20336551,
+  "output": "data/mrsa/bvbrc_saureus_features.csv.gz",
+  "sha256": "9488439f53bf33562b9cd831dceffd5de01129d1f49c0d589878291e64288999"
+}
