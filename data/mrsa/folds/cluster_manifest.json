@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-29T16:40:58.383535+00:00",
+  "organism": "Staphylococcus aureus",
+  "method": "MinHash+LSH on CDS product sets, union-find, LOCO",
+  "params": {
+    "num_perm": 128,
+    "jaccard_threshold": 0.9,
+    "seed": 42,
+    "n_random_folds": 4,
+    "power_min": 50
+  },
+  "genomes": 6794,
+  "genomes_with_annotation": 6113,
+  "clusters": 2378,
+  "cluster_size": {
+    "median": 1.0,
+    "max": 671,
+    "singletons": 1960
+  },
+  "loco_folds": 8,
+  "power": {
+    "antibiotics": 27,
+    "folds": 8,
+    "powered_pairs": 48,
+    "total_pairs": 216
+  },
+  "inputs": {
+    "bvbrc_saureus_amr_lab.csv": "f057009df0c32c9dc2a9b347b9e16d6f701a09dc4134fa8b35aeda7125312ab1",
+    "bvbrc_saureus_features.csv.gz": "9488439f53bf33562b9cd831dceffd5de01129d1f49c0d589878291e64288999"
+  }
+}
