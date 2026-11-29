@@ -1,0 +1,50 @@
+{
+  "drug": "oxacillin",
+  "foldset": "random_fold",
+  "folds": [
+    "RANDOM00",
+    "RANDOM01",
+    "RANDOM02",
+    "RANDOM03"
+  ],
+  "n_boot": 1000,
+  "n_perm": 200,
+  "fold_power": {
+    "RANDOM00": {
+      "n_R": 279,
+      "n_S": 194,
+      "powered": true,
+      "b4_defined": true
+    },
+    "RANDOM01": {
+      "n_R": 276,
+      "n_S": 202,
+      "powered": true,
+      "b4_defined": true
+    },
+    "RANDOM02": {
+      "n_R": 297,
+      "n_S": 212,
+      "powered": true,
+      "b4_defined": true
+    },
+    "RANDOM03": {
+      "n_R": 271,
+      "n_S": 227,
+      "powered": true,
+      "b4_defined": true
+    }
+  },
+  "script_sha256": "2f80f5675bb4b99bcc7e5acdfbff38632eeb5a1b12e1dfb5d571c10595c03f4b",
+  "inputs": {
+    "bvbrc_saureus_amr_lab.csv": "f057009df0c32c9dc2a9b347b9e16d6f701a09dc4134fa8b35aeda7125312ab1",
+    "bvbrc_saureus_features.csv.gz": "9488439f53bf33562b9cd831dceffd5de01129d1f49c0d589878291e64288999",
+    "mrsa_folds.parquet": "86ea1fd5a599943135410c7edf70faa835f0c0c5ecc50dcd72e3ca439afc4d79"
+  },
+  "notes": [
+    "B5 omitted: no honest MRSA product-level analog of per-residue ESM-2 intolerance.",
+    "B3 is a curated beta-lactam determinant carrier, not the TB WHO catalogue.",
+    "Phenotypes with conflicting rows, Intermediate or NA excluded.",
+    "Random folds are a sensitivity check, not a primary split."
+  ]
+}
