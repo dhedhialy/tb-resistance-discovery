@@ -1,0 +1,24 @@
+{
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "genes": [
+    "rpoB"
+  ],
+  "reference": "reference/H37Rv.fna",
+  "reference_sha256": "427dc8cea7ffbbac1b0baa31362bb7a30cac0a3ca9052d73634adf9122a63b28",
+  "variants_scored": 1141,
+  "positions_scored": 733,
+  "per_gene": {
+    "rpoB": {
+      "variants": 1141,
+      "positions": 733
+    }
+  },
+  "llr": {
+    "min": -24.88886732212268,
+    "median": -7.946934461593628,
+    "max": 7.801590670831501
+  },
+  "output": "analysis/results/esm2_variant/residue_esm2_variant.csv",
+  "sha256": "1ad410346d4d22cfef2f4954cf33b64e598146ee6919884fe894db488ea94c4c",
+  "b5v_definition": "max over carried variants of (-llr)"
+}

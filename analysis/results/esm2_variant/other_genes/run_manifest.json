@@ -1,0 +1,39 @@
+{
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "genes": [
+    "gyrA",
+    "gyrB",
+    "inhA",
+    "katG"
+  ],
+  "reference": "reference/H37Rv.fna",
+  "reference_sha256": "427dc8cea7ffbbac1b0baa31362bb7a30cac0a3ca9052d73634adf9122a63b28",
+  "variants_scored": 2804,
+  "positions_scored": 760,
+  "per_gene": {
+    "gyrA": {
+      "variants": 857,
+      "positions": 549
+    },
+    "gyrB": {
+      "variants": 772,
+      "positions": 478
+    },
+    "inhA": {
+      "variants": 197,
+      "positions": 148
+    },
+    "katG": {
+      "variants": 978,
+      "positions": 494
+    }
+  },
+  "llr": {
+    "min": -26.54044187557156,
+    "median": -9.314040184020996,
+    "max": 5.969326242804527
+  },
+  "output": "analysis/results/esm2_variant/other_genes/residue_esm2_variant.csv",
+  "sha256": "91a368a9c483dac0d5fa3e3d622edbdcdd91e5bdc33abe381995736b58f9fd5f",
+  "b5v_definition": "max over carried variants of (-llr)"
+}

@@ -1,0 +1,22 @@
+{
+  "INH": {
+    "inhA": {
+      "variants": 129,
+      "scored": 129
+    },
+    "katG": {
+      "variants": 836,
+      "scored": 822
+    }
+  },
+  "MXF": {
+    "gyrA": {
+      "variants": 450,
+      "scored": 450
+    },
+    "gyrB": {
+      "variants": 374,
+      "scored": 374
+    }
+  }
+}
