@@ -1,0 +1,27 @@
+{
+  "archive": "submission/TB_Davison_Submission.zip",
+  "archive_sha256": "34d88be69b9b71f95b18e060b328a734371f22a704bf6d93d7e385628e9109bd",
+  "members": {
+    "INH_MXF_AMENDMENT.md": "9bcc5ac69f796f36d3b99f63ec043c6996ef84fca7ba1f3ee4106de60fdeb6bc",
+    "PAPER_DRAFT.md": "3c6a89d5af43630dfa2529857dfb13b0e31dd0e03d4977052c89545b550b838f",
+    "PHYLO_HOMOPLASY_AMENDMENT.md": "1908c30b6d54ed846dbf6dd100d2e32e26b40060d0e936fb5d6d7f8b6a059ab0",
+    "PRE_REGISTRATION.md": "fa1badd8990e0eccb9014c824f3f53cc1b79919409333da7c90fb578d5705e52",
+    "analysis/results/FROZEN_RESULTS.md": "0cdbd2eab9ce577e55796d54740912b0c3d55082f6f5d0c83226832814876db3",
+    "submission/CODE_LISTING.txt": "b51d84377ea6c967734c1c3c03413505ceaafc028db9e285b24c481498c35ae7",
+    "submission/README.md": "c1fd966d63e4310fa91e447b86afe13bcd40a649aeaa60bbb9a90d61a6017a1c",
+    "submission/SCRIPT_INDEX.md": "b05f20d2f789cbb19a2ac4508dc3dab4fe674417257e7b0860e0df62da8874ea",
+    "submission/TB_Davison_Manuscript.pdf": "1d9ebd99d97683c447855d62167111aec5927760b15c3710c94e3f34b0eca782",
+    "submission/figures/fig1_workflow.pdf": "f9b2969c4c3c96984099b329444709a1262af3ec4dd0285e7234416cf8957f27",
+    "submission/figures/fig2_quantitative.pdf": "d942b77296bfdf610a5d2f0fbb3b744eee3be79aabd931fa181e60409cdd45be",
+    "submission/figures/fig3_findings.pdf": "20e5d6e92b619cfb7f9a953f9fc3b1fb9bee0461fdb1b8179ee8ff175f773caf",
+    "submission/manuscript/main.tex": "4f55fb3aad2a24545a506c052e82bfb33579e5e6d4e1d6712343b97073bb3ff2",
+    "submission/manuscript/tables/tab_b5v.tex": "9e6e3d608ae59cc7c958fcbe9ed5e69f1afe6ed1376c3728aebee30dceace26d",
+    "submission/manuscript/tables/tab_b7_folds.tex": "4c9428b217fc25e1d7ba4baea1b80753496bd794bcfcfb01992c764f4903c657",
+    "submission/manuscript/tables/tab_baselines.tex": "5d2b6d3fe27edfc37ea36723354c32f61722741f8a436a2702ffe038e9378293",
+    "submission/manuscript/tables/tab_censored.tex": "17a911c4f4b59b8a9803be9e54282fa7c347e1adb252a295ffaa35e1826d2d75",
+    "submission/manuscript/tables/tab_power.tex": "e26527176e08759bb986f8dab2c91a75840fc8f0b79122529a8893b7d1d8ff4d",
+    "submission/manuscript/tables/tab_s3.tex": "f019fa8f3d041031887e5414f474b4a2b7fe27afc73de8b0b378101e7eddc4b7",
+    "submission/manuscript/tables/tab_transfer.tex": "c7a675286b0f6d2967ec31b30859f6cdfbc8cac0ed5d4f035d79ddc2d314e9bb"
+  },
+  "note": "Deterministic zip: sorted members, fixed timestamps."
+}

@@ -1,0 +1,228 @@
+% Davidson Fellows submission manuscript -- TB resistance baselines.
+% Every quantitative claim traces to analysis/results/FROZEN_RESULTS.md
+% (commit dd9d745) or PAPER_DRAFT.md (commit 57de663).
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{xurl}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\graphicspath{{../figures/}}
+
+\title{Leak-controlled resistance baselines for \textit{Mycobacterium tuberculosis}:\\
+\large lineage-held-out evaluation, variant-specific ESM-2,\\
+and interval-censored MIC statistics}
+
+\author{
+Aly Dhedhi \\
+\small Code and data: \url{https://github.com/DHEDHiAly/tb-resistance-discovery}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-0.5em}
+\noindent{\footnotesize Draft for the Davidson Fellows Scholarship (Science), 2027 cycle.}
+
+\begin{abstract}
+\noindent\textbf{Why it matters.} Drug-resistant tuberculosis is where treatment fails, and genomic tools can already say whether an isolate carries a \emph{known} resistance mutation. Whether a model adds anything beyond that catalogue depends entirely on how it is evaluated: with clonal genomes and strong lineage structure, random splits let near-identical isolates and whole lineages leak between training and test sets, and MIC-based metrics are usually computed on censored values as if they were exact.
+
+\noindent\textbf{What I did.} I built a leak-controlled benchmark on the CRyPTIC cohort: four folds that each hold out one major lineage (L1--L4), subject grouping so no subject straddles a fold, HIGH-quality phenotypes only, and a protocol frozen before any model was fit. On this design I compared seven baselines of increasing information for rifampicin (RIF, $n=8{,}885$), isoniazid (INH, $n=9{,}448$) and moxifloxacin (MXF, $n=6{,}740$). I then tested variant-specific ESM-2 scores, replaced midpoint rank correlation with interval-censored MIC statistics and a matched null, and checked cross-drug transfer within \textit{rpoB}.
+
+\noindent\textbf{What I found.} The fixed union of catalogue, homoplasy, ESM-2 and position features reached fold-mean AUROC 0.967 (RIF), 0.930 (INH) and 0.930 on the powered MXF folds. Variant-specific ESM-2 improved the standalone sequence feature on RIF (0.966 vs 0.960) but added only $+0.0006$ to the full union. Interval-censored concordance was 0.785 (RIF), 0.750 (INH) and 0.598 (MXF), above a matched null that already reaches 0.745 for RIF from lineage and mutation burden alone. RIF$\to$rifabutin transfer was nearly lossless (0.958 vs 0.961 native).
+
+\noindent\textbf{What failed.} A pre-registered structural-encoder gate failed on six ProteinGym assays (mean $\Delta\rho=+0.0115$, 95\% CI $[-0.0996,+0.1345]$), so the structural arm was dropped rather than patched. A phylogenetic-homoplasy subset ($n=74$) validated the pipeline mechanics but produced no evidential discrimination (0.483 vs 0.539 on 29 R / 30 S). Pyrazinamide data were unavailable.
+
+\noindent\textbf{What that means.} The contribution is a reproducible, leak-controlled floor and an honest statistical account of what survives it. The combined model is a strong reference, not a decisive winner over its own strongest components, and the structural and homoplasy branches are reported as closed rather than hidden.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} tuberculosis, antimicrobial resistance, lineage holdout, interval censoring, ESM-2, calibration
+\end{abstract}
+
+\section{Introduction}
+
+\textit{Mycobacterium tuberculosis} (Mtb) resistance is driven by a modest set of genes with well-documented variants: \textit{rpoB} for rifamycins, \textit{katG}/\textit{inhA} for isoniazid, \textit{gyrA}/\textit{gyrB} for fluoroquinolones, \textit{pncA} for pyrazinamide. The clinical question is not whether these genes matter but how much \emph{additional} value sequence context, evolutionary signal or structure provides beyond the mutation catalogue \cite{who2021,walker2022}, and whether any claimed gain survives honest splitting.
+
+Two leakage risks dominate this literature. First, clonal Mtb isolates are near-identical, so random splits put effectively the same genome in train and test. Second, lineage structure correlates with both phenotype prevalence and variant content, so a model can learn ``this is Lineage 2'' rather than resistance. I therefore fixed a lineage-held-out design before modeling.
+
+This paper is deliberately a baseline and statistics paper. Its contributions are: (i) a frozen, leak-controlled evaluation on 12,287 phenotyped isolates with a documented baseline ladder; (ii) variant-specific ESM-2 features evaluated honestly; (iii) interval-censored MIC statistics with a matched null; (iv) a near-lossless within-gene cross-drug transfer result; and (v) explicit negatives, including a pre-registered structural gate that failed.
+
+\section{Cohort, lineage-grouped splits, and pre-registration}
+
+\subsection{Data}
+Phenotypes, MICs and variant calls come from the CRyPTIC cohort \cite{cryptic2022}. Table~\ref{tab:power} lists per-fold counts for the three primary drugs. Only HIGH-quality binary phenotypes enter, and interval-censored MICs are retained with their lower and upper bounds; 5,927 of 8,885 RIF MICs are censored.
+
+\subsection{Splits}
+Four folds hold out one major lineage each (L1--L4), with all isolates of a subject kept together. L6 and unassigned lineages are excluded from the primary folds; 89 isolates were excluded for mixed-lineage subjects, unassigned lineage, or L6.
+
+\subsection{Power rule}
+A fold is report-only unless it contains at least 50 resistant and 50 susceptible isolates. INH is powered in all four folds; MXF is powered only in L2 and L4, and its primary statistics use those folds ($n=5{,}809$).
+
+\subsection{Pre-registration}
+\texttt{PRE\_REGISTRATION.md} fixed the cohort, folds, metrics, power rule and structural gate before any model was fit. Two amendments were written before their respective full runs and are disclosed as such: the INH/MXF extension (lineage-marker exclusion and undefined-homoplasy rule, introduced after a smoke test) and the phylogenetic-homoplasy amendment.
+
+\section{Methods}
+
+\subsection{Baseline ladder B1--B7}
+Seven baselines of increasing information, all with a fixed XGBoost configuration \cite{xgboost} except B1: B1 training prevalence; B2 lineage one-hot; B3 WHO-2021 catalogue-variant carrier restricted to training-fold variants \cite{who2021}; B4 homoplasy proxy (maximum over carried positions of distinct training sublineages); B5 maximum ESM-2 per-residue intolerance \cite{esm2}; B6 gene $\times$ position one-hot; B7 the fixed union B3+B4+B5+B6+lineage. No gene-level ``any mutation'' feature is used, and four near-universal lineage markers (\textit{gyrA} E21Q/G668D/S95T, \textit{katG} R463L) are excluded from position-based inputs.
+
+\subsection{Variant-specific ESM-2 (B5v)}
+For each observed substitution, one forward pass masks its position and computes
+\begin{equation}
+\mathrm{LLR}=\log P(\text{mutant}\mid\text{context, masked})-\log P(\text{wild type}\mid\text{context, masked}),
+\end{equation}
+with a wild-type guard against the H37Rv translation \cite{h37rv}. B5v is the maximum disruption ($-\mathrm{LLR}$) over carried substitutions.
+
+\subsection{Interval-censored MIC statistics}
+Rank correlation against log2 MIC midpoints discards censoring information. I computed (i) a \emph{censored concordance} $C$ over pairs whose MIC intervals are disjoint (ties 0.5) \cite{harrell}; (ii) an interval-censored regression $\log_2 \mathrm{MIC}^* = \alpha_{\text{fold}} + \beta\cdot\text{score} + \mathcal{N}(0,\sigma^2)$ fitted by maximum likelihood with each isolate's $[\text{lower},\text{upper}]$ interval, reported with a subject-bootstrap CI and a likelihood-ratio $p$ against $\beta=0$; and (iii) a \emph{matched null} that permutes scores within lineage $\times$ mutation-count deciles (200 permutations, $p=(1+\#\{\text{null}\ge\text{obs}\})/(1+200)$).
+
+\subsection{Transfer checks}
+Within \textit{rpoB}, the B7 union trained on RIF labels was evaluated on held-out rifabutin (RFB) labels and compared with an RFB-trained model on the same fold. A gene-agnostic variant check removed gene identity from the features and trained on TRAIN\_GENE variants of the frozen S3 split, evaluating on TEST\_HELDOUT\_GENE variants.
+
+\section{Results}
+
+\subsection{Baseline ladder}
+Table~\ref{tab:baselines} and Figure~\ref{fig:quant}A summarize the ladder. The union reaches fold-mean AUROC 0.967 (RIF), 0.930 (INH) and 0.930 on powered MXF folds (Table~\ref{tab:b7folds}). Three observations matter. First, the WHO catalogue carrier B3 is the weakest learned baseline on INH (0.856) and MXF (0.876), so catalogue completeness is a real bottleneck. Second, the homoplasy proxy B4 ties or leads the union on RIF L1 and L3, a warning that a feature merely re-encoding ``hotspot position'' will not clear the bar. Third, B7 is not uniformly best; it is a strong reference, not a decisive winner over its components.
+
+Pooled out-of-fold AUROC is secondary only. B1/B2 have constant scores within a fold (AUROC 0.5) yet pooled AUROC departs from 0.5 because fold prevalences differ; that is Simpson's paradox, not skill.
+
+\subsection{Variant-specific ESM-2}
+Table~\ref{tab:b5v} gives the comparison. B5v improves the standalone sequence feature on RIF (0.966 vs 0.960), is a wash on INH, and improves MXF (0.907 vs 0.898). In the full union, replacing B5 with B5v changes RIF from 0.9667 to 0.9673 (paired $\Delta=+0.0006$, significant only on L4), leaves INH at $+0.001$, and improves MXF by $+0.017$ (L4 only). Coverage: \textit{rpoB} 1,141 variants; \textit{katG} 836 cohort variants (822 scored); \textit{gyrA} 450/450; \textit{gyrB} 374/374; \textit{inhA} 129/129.
+
+A methodological lesson is worth recording: without the lineage-marker exclusion applied to both features, the comparison is confounded and produces spuriously large deltas (an early version showed $+0.41$ AUROC before the confound was removed).
+
+\subsection{Interval-censored MIC and matched null}
+Table~\ref{tab:censored} and Figure~\ref{fig:quant}C show that censored estimates exceed midpoint correlation, most dramatically for MXF (0.598 vs 0.329). The matched null already reaches $C=0.745$ for RIF from lineage and mutation burden alone, yet the observed score exceeds all 200 draws. The $p$-value is at the permutation floor, so it means ``at least as extreme as every draw'', not a precise $p$; and the null matches on lineage $\times$ count deciles, not full phylogenetic structure.
+
+\subsection{Transfer}
+Table~\ref{tab:transfer} and Figure~\ref{fig:quant}D show near-lossless RIF$\to$RFB transfer (fold mean 0.958 vs 0.961 native), with the largest drop on L3 ($-0.009$). The gene-agnostic S3 check (Table~\ref{tab:s3}) reaches 0.859 on 31 held-out variants from \textit{gyrA}/\textit{gyrB}; this is descriptive only, since the held-out pool is tiny and the training labels are 92\% resistant.
+
+\section{Pre-registered negatives}
+
+\subsection{Structural encoder (Stage 0.5)}
+A structural scoring approach was tested on six fixed ProteinGym assays \cite{proteingym} against ESM-2 masked marginals before entering the TB arm. Mean $\Delta\rho$ was $+0.0115$ with 95\% CI $[-0.0996,+0.1345]$, positive on 3/6 assays, and significantly harmful on BLAT, AMIE and CCR5 (Figure~\ref{fig:find}B). The gate failed all three criteria and the structural arm was dropped. No assay was dropped and no metric changed afterwards.
+
+A blinded pocket-distance audit (6,350 panel residues; blinded proxy versus co-crystal pocket features) likewise did not improve on the co-crystal pocket baseline (AUROC 0.762 vs 0.782), so drug-proximity features were not carried into the TB model.
+
+\subsection{Phylogenetic homoplasy subset}
+A 74-isolate subset was SNP-called locally (bwa/bcftools, haploid), and neighbour-joining plus Fitch origin counts were computed on 8,154 biallelic sites (mean 1.31 origins; 89.5\% single-origin). Univariate RIF discrimination was 0.483 for the sublineage proxy and 0.539 for origins on 29 R / 30 S (Figure~\ref{fig:find}C). This validates the pipeline mechanics only; it is not evidence for or against phylogenetic homoplasy.
+
+\subsection{Pyrazinamide}
+\textit{pncA} is deferred: the local cohort has no PZA MIC data, and the public TB source requires a data access request that was not completed.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Censoring:} the estimator uses the MIC intervals, but the matched null is not phylogenetically matched and $p$ sits at the permutation floor.
+\item \textbf{Power:} MXF L1/L3 are report-only; several conclusions are two-fold statements.
+\item \textbf{Homoplasy proxy:} B4 uses sublineage labels that are UNASSIGNED for most isolates.
+\item \textbf{Cohort:} CRyPTIC HIGH-quality phenotypes only; results may not transfer to other testing standards.
+\item \textbf{Baselines, not a predictor:} this establishes a leak-controlled floor and statistics, not a deployable clinical model.
+\end{itemize}
+
+\section{Conclusion}
+Under a lineage-held-out, subject-grouped design, a fixed union of catalogue, homoplasy, ESM-2 and position features reaches fold-mean AUROC 0.967 for RIF, 0.930 for INH, and 0.930 on powered MXF folds. Variant-specific ESM-2 improves the standalone sequence feature but not the combined model. Interval-censored statistics recover rank signal that midpoint correlation discards, and both exceed a lineage- and burden-matched null. Within-\textit{rpoB} transfer from RIF to rifabutin is nearly lossless. The structural arm failed its pre-registered gate and was dropped. The methodological lesson is the main one: with clonal genomes and strong lineage structure, the baseline and the null matter as much as the model.
+
+\begin{thebibliography}{99}
+\bibitem{cryptic2022} The CRyPTIC Consortium (2022). A data compendium of \textit{Mycobacterium tuberculosis} antibiotic resistance. \textit{bioRxiv}. DOI: 10.1101/2022.08.09.503396.
+\bibitem{who2021} Walker TM, Miotto P, K\"oser CU, et al. (2022). The 2021 WHO catalogue of \textit{Mycobacterium tuberculosis} complex mutations associated with drug resistance: a genotypic analysis. \textit{The Lancet Microbe}, 3(4), e265--e273. DOI: 10.1016/S2666-5247(21)00301-3.
+\bibitem{who2023} World Health Organization (2023). \textit{Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance} (3rd ed.). \url{https://www.who.int/publications/i/item/9789240082410}.
+\bibitem{h37rv} Cole ST, Brosch R, Parkhill J, et al. (1998). Deciphering the biology of \textit{Mycobacterium tuberculosis} from the complete genome sequence. \textit{Nature}, 393, 537--544.
+\bibitem{esm2} Lin Z, Akin H, Rao R, et al. (2023). Evolutionary-scale prediction of atomic-level protein structure with a language model. \textit{Science}, 379, 1123--1130.
+\bibitem{esm1} Rives A, Meier J, Sercu T, et al. (2021). Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences. \textit{PNAS}, 118(15), e2016239118.
+\bibitem{xgboost} Chen T, Guestrin C (2016). XGBoost: a scalable tree boosting system. \textit{KDD '16}, 785--794. DOI: 10.1145/2939672.2939785.
+\bibitem{proteingym} Notin P, Kollasch AW, Ritter D, et al. (2023). ProteinGym: large-scale benchmarks for protein fitness prediction and design. \textit{NeurIPS Datasets and Benchmarks}.
+\bibitem{proteinmpnn} Dauparas J, Anishchenko I, Bennett N, et al. (2022). Robust deep learning-based protein sequence design using ProteinMPNN. \textit{Science}, 378, 49--56.
+\bibitem{harrell} Harrell FE, Lee KL, Mark DB (1996). Multivariable prognostic models: issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors. \textit{Statistics in Medicine}, 15, 361--387.
+\bibitem{bh} Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate. \textit{Journal of the Royal Statistical Society B}, 57(1), 289--300.
+\end{thebibliography}
+
+\section*{Figures and legends}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fig1_workflow.pdf}
+\caption{\textbf{Design of the leak-controlled evaluation.} (A) Cohort sizes for RIF, INH and MXF and the lineage-held-out fold design with subject grouping, HIGH-quality phenotypes and the power rule. (B) The baseline ladder B1--B7. (C) Variant-specific ESM-2: masked-position log-likelihood ratio with the H37Rv wild-type guard; B5v is the maximum disruption over carried substitutions. (D) Interval-censored MIC intervals, censored concordance, and the matched null.}
+\label{fig:workflow}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fig2_quantitative.pdf}
+\caption{\textbf{Quantitative results.} (A) B7 AUROC per held-out lineage; hatched bars are report-only folds (MXF L1, L3). (B) Fold-mean AUROC of B5 versus B5v. (C) Midpoint Spearman versus interval-censored concordance $C$ with the matched-null mean marked. (D) Within-\textit{rpoB} transfer from RIF to rifabutin versus an RFB-trained model.}
+\label{fig:quant}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fig3_findings.pdf}
+\caption{\textbf{Findings and negatives.} (A) Paired AUROC difference between the full union with B5v versus B5 (95\% subject-cluster bootstrap intervals). (B) Stage 0.5 per-assay difference in Spearman $\rho$ between the structural extractor and ESM-2; the gate failed. (C) The $n=74$ homoplasy subset, reported as a mechanics check only. (D) Frozen headline numbers.}
+\label{fig:find}
+\end{figure}
+
+\clearpage
+\section*{Supporting Information}
+
+\begin{table}[h]
+\centering
+\caption{Baseline ladder, fold-mean AUROC.}
+\label{tab:baselines}
+\input{tables/tab_baselines}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{B7 AUROC per held-out lineage. $^\dagger$Report-only (power rule).}
+\label{tab:b7folds}
+\input{tables/tab_b7_folds}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Per-fold phenotype counts and the power rule ($\ge$50 R and $\ge$50 S).}
+\label{tab:power}
+\input{tables/tab_power}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Per-residue B5 versus variant-specific B5v (fold mean), and the union before/after the swap.}
+\label{tab:b5v}
+\input{tables/tab_b5v}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Interval-censored MIC statistics and the matched null (200 permutations).}
+\label{tab:censored}
+\input{tables/tab_censored}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Within-\textit{rpoB} RIF$\to$RFB transfer versus an RFB-trained model.}
+\label{tab:transfer}
+\input{tables/tab_transfer}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Gene-agnostic S3 variant check (descriptive only).}
+\label{tab:s3}
+\input{tables/tab_s3}
+\end{table}
+
+\vspace{1em}
+{\sloppy
+\noindent\textbf{Reproducibility.} Frozen artifacts and SHA-256 hashes are listed in \texttt{analysis/results/FROZEN\_RESULTS.md}. Splits: \texttt{splits/tb\_v1/} (commit \texttt{5edec1f8}). Scripts are indexed in \texttt{submission/SCRIPT\_INDEX.md}. Code and data: \url{https://github.com/DHEDHiAly/tb-resistance-discovery}.
+\par}
+
+\end{document}
