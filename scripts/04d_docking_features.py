@@ -50,7 +50,7 @@ POCKET_RESIDUES = {
     "katG": [315],                     # INH activation site
     "embB": [306, 406, 497],          # EMB resistance cluster
     "gyrA": [90, 91, 94],             # FQ binding
-    "gyrB": [538],                    # FQ resistance
+    "gyrB": [499],                    # FQ resistance (H37Rv; was 538 in 1998 numbering)
     "pncA": [4, 7, 8, 9, 10, 11, 12, 13, 20, 49, 51, 71, 85, 96, 125, 133, 138],  # PZA active site core
     "rpsL": [43, 88],                 # STR binding
     "eis": [48, 49, 50, 51, 52, 53, 54, 57, 58, 59, 60, 63, 64, 65, 66,

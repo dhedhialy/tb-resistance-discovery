@@ -78,7 +78,7 @@ WHO_MUTATIONS = {
     "rpsL_K43R", "rpsL_K88R",
     "gyrA_D94G", "gyrA_D94Y", "gyrA_D94N",
     "gyrA_A90V", "gyrA_S91P",
-    "gyrB_N538D",
+    "gyrB_N499D",
     "pncA_L4P", "pncA_V125G", "pncA_Q10P",
     "pncA_L4S", "pncA_D12G",
 }

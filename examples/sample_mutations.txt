@@ -1,0 +1,29 @@
+# tbrank sample input: one mutation per line, "GENE MUTATION".
+# Mixed categories by design - see examples/expected/sample_results.* .
+
+# known (WHO 2023 catalogue, resistance)
+rpoB S450L
+katG S315T
+gyrA D94A
+
+# known, but WHO classifies it as susceptibility-associated (direction matters)
+inhA V78A
+
+# known, non-protein notation (rRNA) as written in the WHO catalogue
+rrs A1401G
+
+# externally supported (FDR-significant in CRyPTIC, not WHO-classified R/S... if WHO wins, the tool says so)
+inhA I194T
+rpoB Q432L
+
+# model-prioritized (on the EFM watchlist, not externally confirmed)
+gyrB Q538L
+rpoB L430M
+pncA Q10R
+
+# unresolved (outside the model panel; nonsense excluded from enumeration)
+dnaA G100W
+pncA G10*
+
+# gene-optional query (resolved when unambiguous)
+S450L

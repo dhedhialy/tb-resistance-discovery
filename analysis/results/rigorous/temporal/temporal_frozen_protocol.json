@@ -1,0 +1,93 @@
+{
+  "honesty": {
+    "first_look_was_git_frozen_before_tuning": false,
+    "n_2023_evaluated_versions_in_session": 3,
+    "versions": [
+      "0.507 first_look",
+      "0.670 boosted",
+      "0.824 quality"
+    ],
+    "primary": "first_look AUPRC 0.507 / 10 of 18 in top-20",
+    "exploratory_not_headline": [
+      "0.670",
+      "0.824"
+    ],
+    "script_authors": {
+      "22_temporal_test.py": "repo stub extended in Cursor agent session",
+      "22b_boost_temporal.py": "Cursor agent",
+      "22c_temporal_quality.py": "Cursor agent",
+      "22d_temporal_frozen_protocol.py": "Cursor agent (this file)"
+    },
+    "see_also": "analysis/results/rigorous/temporal/HONEST_REPORT.md"
+  },
+  "development_2021_only_cv": {
+    "first_look": 0.6403405604748375,
+    "spw30_nocal": 0.7002905030319926,
+    "spw50_nocal": 0.6943375349243882
+  },
+  "frozen_config_for_future_fresh_test": "spw30_nocal",
+  "paper_primary_config": "first_look",
+  "primary_2023_eval": {
+    "auprc": 0.5069273998347474,
+    "auroc": 0.9438890680425669,
+    "topk": {
+      "top_20": 10,
+      "top_50": 11,
+      "top_100": 12
+    },
+    "median_rank": 18.0,
+    "n_test": 18,
+    "score_type": "ranking_score_not_probability",
+    "one_liner": "The model's top 20 contained 10 of 18 later-confirmed residues, against 4 for the best baseline (gene_prior=4, nearest_known=4).",
+    "baselines": {
+      "gene_prior": {
+        "auprc": 0.12142697240629975,
+        "top_20": 4
+      },
+      "nearest_known_2021_R": {
+        "auprc": 0.10317898527973554,
+        "top_20": 4
+      }
+    }
+  },
+  "exploratory_cv_winner_on_same_2023": {
+    "config": "spw30_nocal",
+    "auprc": 0.6710346168835202,
+    "auroc": 0.950795442330431,
+    "warning": "Same test set already peeked; not a primary result."
+  },
+  "within_gene_shuffle_null": {
+    "all_genes": {
+      "n_permutations": 10000,
+      "observed_auprc": 0.5069273998347474,
+      "null_mean": 0.07090471652359359,
+      "null_std": 0.04059398488957002,
+      "n_exceeded": 0,
+      "p_value": 9.999000099990002e-05,
+      "p_value_report": "p \u2264 0.000100",
+      "note": "Score-fixed within-gene label shuffle. Does not refit the model. Addresses pncA dominance; not a substitute for a fresh test set."
+    },
+    "pncA_only": {
+      "n_permutations": 10000,
+      "observed_auprc": 0.6107245685983627,
+      "null_mean": 0.17963371250272472,
+      "null_std": 0.05045470655468595,
+      "n_exceeded": 0,
+      "p_value": 9.999000099990002e-05,
+      "p_value_report": "p \u2264 0.000100",
+      "note": "Score-fixed within-gene label shuffle. Does not refit the model. Addresses pncA dominance; not a substitute for a fresh test set."
+    }
+  },
+  "fresh_test_set": {
+    "who_3rd_edition": {
+      "status": "published_2026-10-30",
+      "url": "https://www.who.int/publications/i/item/9789240124653",
+      "garc_in_oxfordmmm_catalogues": false,
+      "note": "Pin Graded Mutation List + sha256 before any new test."
+    }
+  },
+  "artifact_hashes": {
+    "temporal_metrics.json": "935729f8e70ec332b42ab39421c33bbffbee2e30184937d05f10c8106c217c62",
+    "this_script": "fbc15c73ed6065a3a82b22cfdd867ce32409ecf57604766d9c649b850676d991"
+  }
+}

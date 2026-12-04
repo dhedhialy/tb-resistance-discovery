@@ -112,8 +112,10 @@ def main():
         obs = roc_auc_score(y, oof_fit(df, folds, y))
         null = []
         for _ in range(N_PERM):
-            o = oof_fit(df, folds, matched_permute(y, df, rng))
-            null.append(roc_auc_score(y, o))
+            yp = matched_permute(y, df, rng)
+            o = oof_fit(df, folds, yp)
+            # score against the permuted labels the model was fit on, not y
+            null.append(roc_auc_score(yp, o))
         null = np.array(null)
         n_ex = int((null >= obs).sum())
         out["nulls"][str(seed)] = {"observed": float(obs), "null_mean": float(null.mean()),

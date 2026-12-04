@@ -1,0 +1,211 @@
+{
+  "n": 6350,
+  "n_pos": 27,
+  "sets": {
+    "full": {
+      "n_features": 18,
+      "features": [
+        "inner_distance",
+        "homoplasy_count",
+        "homoplasy_alleles",
+        "helix_propensity",
+        "strand_propensity",
+        "hydrophobicity",
+        "volume",
+        "charge",
+        "hbond",
+        "rel_position",
+        "conservation_blosum",
+        "contact_density_seq",
+        "sasa_relative",
+        "esm2_intolerance",
+        "contact_density_3d",
+        "plddt_score",
+        "plddt_environment",
+        "drug_proximity"
+      ],
+      "auroc": 0.8787846837823116,
+      "auprc": 0.4217015550890413,
+      "auroc_ci95": [
+        0.7760852173913043,
+        0.9690092804321254
+      ],
+      "auprc_ci95": [
+        0.22893923887215112,
+        0.6179623990197937
+      ],
+      "within_gene_auroc": {
+        "mean": 0.886472277855509,
+        "min": 0.6349809885931559,
+        "n_genes": 8
+      },
+      "matched_null": {
+        "null_mean": 0.8473489640993199,
+        "null_std": 0.028101968165312435,
+        "n_exceeded": 26,
+        "n_permutations": 200,
+        "p_value": 0.13432835820895522
+      }
+    },
+    "no_inner": {
+      "n_features": 17,
+      "features": [
+        "homoplasy_count",
+        "homoplasy_alleles",
+        "helix_propensity",
+        "strand_propensity",
+        "hydrophobicity",
+        "volume",
+        "charge",
+        "hbond",
+        "rel_position",
+        "conservation_blosum",
+        "contact_density_seq",
+        "sasa_relative",
+        "esm2_intolerance",
+        "contact_density_3d",
+        "plddt_score",
+        "plddt_environment",
+        "drug_proximity"
+      ],
+      "auroc": 0.855993111567997,
+      "auprc": 0.3768351184989216,
+      "auroc_ci95": [
+        0.7425277706834723,
+        0.9526162288509462
+      ],
+      "auprc_ci95": [
+        0.1968883522341995,
+        0.6059299394923846
+      ],
+      "within_gene_auroc": {
+        "mean": 0.8736958196571226,
+        "min": 0.5190114068441065,
+        "n_genes": 8
+      },
+      "matched_null": {
+        "null_mean": 0.8414507002653451,
+        "null_std": 0.029437683127226805,
+        "n_exceeded": 58,
+        "n_permutations": 200,
+        "p_value": 0.2935323383084577
+      }
+    },
+    "no_pocket": {
+      "n_features": 16,
+      "features": [
+        "homoplasy_count",
+        "homoplasy_alleles",
+        "helix_propensity",
+        "strand_propensity",
+        "hydrophobicity",
+        "volume",
+        "charge",
+        "hbond",
+        "rel_position",
+        "conservation_blosum",
+        "contact_density_seq",
+        "sasa_relative",
+        "esm2_intolerance",
+        "contact_density_3d",
+        "plddt_score",
+        "plddt_environment"
+      ],
+      "auroc": 0.772511876101944,
+      "auprc": 0.4791790144968143,
+      "auroc_ci95": [
+        0.6444829643061678,
+        0.8924303253198339
+      ],
+      "auprc_ci95": [
+        0.27830759110448894,
+        0.6883263005924393
+      ],
+      "within_gene_auroc": {
+        "mean": 0.8493447918595016,
+        "min": 0.3650190114068441,
+        "n_genes": 8
+      },
+      "matched_null": {
+        "null_mean": 0.801951912769958,
+        "null_std": 0.03343335925453631,
+        "n_exceeded": 164,
+        "n_permutations": 200,
+        "p_value": 0.8208955223880597
+      }
+    },
+    "no_pocket_seq": {
+      "n_features": 15,
+      "features": [
+        "homoplasy_count",
+        "homoplasy_alleles",
+        "helix_propensity",
+        "strand_propensity",
+        "hydrophobicity",
+        "volume",
+        "charge",
+        "hbond",
+        "rel_position",
+        "conservation_blosum",
+        "sasa_relative",
+        "esm2_intolerance",
+        "contact_density_3d",
+        "plddt_score",
+        "plddt_environment"
+      ],
+      "auroc": 0.769975574182438,
+      "auprc": 0.3751162380337666,
+      "auroc_ci95": [
+        0.6389987966572407,
+        0.8878143046283636
+      ],
+      "auprc_ci95": [
+        0.1842030792586972,
+        0.5909252344821773
+      ],
+      "within_gene_auroc": {
+        "mean": 0.7948108962343406,
+        "min": 0.4334600760456274,
+        "n_genes": 8
+      },
+      "matched_null": {
+        "null_mean": 0.8020222907550917,
+        "null_std": 0.03322998184471673,
+        "n_exceeded": 167,
+        "n_permutations": 200,
+        "p_value": 0.835820895522388
+      }
+    },
+    "homology_only": {
+      "n_features": 4,
+      "features": [
+        "homoplasy_count",
+        "homoplasy_alleles",
+        "conservation_blosum",
+        "esm2_intolerance"
+      ],
+      "auroc": 0.7225736728346249,
+      "auprc": 0.17834363741184314,
+      "auroc_ci95": [
+        0.5710854327780899,
+        0.8602373475338906
+      ],
+      "auprc_ci95": [
+        0.06875819854366927,
+        0.36969085001524504
+      ],
+      "within_gene_auroc": {
+        "mean": 0.8013551647443857,
+        "min": 0.2870722433460076,
+        "n_genes": 8
+      },
+      "matched_null": {
+        "null_mean": 0.7853214015850424,
+        "null_std": 0.03860602298635942,
+        "n_exceeded": 189,
+        "n_permutations": 200,
+        "p_value": 0.945273631840796
+      }
+    }
+  }
+}

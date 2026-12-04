@@ -1,0 +1,78 @@
+{
+  "single_feature_auroc": {
+    "disc_worst_blosum": 0.5621979721299664,
+    "disc_mean_blosum": 0.6293016090580538,
+    "disc_mean_ddg": 0.41390631498175384,
+    "disc_max_ddg": 0.504100257144698,
+    "disc_max_abs_charge": 0.4850867790137124,
+    "disc_max_abs_size": 0.43550295511389925,
+    "disc_max_abs_hydro": 0.5321401585042262,
+    "disc_frac_hbond_loss": 0.4006068380574153
+  },
+  "mmpR5_pos_vs_bg_median": {
+    "disc_worst_blosum": {
+      "median_pos": null,
+      "median_neg": -3.0
+    },
+    "disc_mean_blosum": {
+      "median_pos": null,
+      "median_neg": -0.6666666666666666
+    },
+    "disc_frac_stop": {
+      "median_pos": null,
+      "median_neg": 0.0
+    },
+    "disc_mean_ddg": {
+      "median_pos": null,
+      "median_neg": 0.8556912150714656
+    },
+    "disc_max_ddg": {
+      "median_pos": null,
+      "median_neg": 1.6952095808383234
+    },
+    "disc_max_abs_charge": {
+      "median_pos": null,
+      "median_neg": 1.0
+    },
+    "disc_max_abs_size": {
+      "median_pos": null,
+      "median_neg": 0.467065868263473
+    },
+    "disc_max_abs_hydro": {
+      "median_pos": null,
+      "median_neg": 7.3
+    },
+    "disc_frac_hbond_loss": {
+      "median_pos": null,
+      "median_neg": 0.42857142857142855
+    },
+    "drug_proximity": {
+      "median_pos": null,
+      "median_neg": 0.8818342151675486
+    }
+  },
+  "structural_only": {
+    "mean": 0.9663222450665121,
+    "std": 0.006657434003752741
+  },
+  "struct_plus_disruption": {
+    "mean": 0.968041424312182,
+    "std": 0.006281720773366701
+  },
+  "delta_mean": 0.001719179245669844,
+  "delta_std": 0.002457884500523161,
+  "delta_per_seed": [
+    -0.0002753029797153417,
+    0.0024777268174388523,
+    0.0035262211444403446,
+    0.0005096033879840034,
+    0.004768013308263375,
+    -4.686008165377675e-05,
+    -0.000579893510464391,
+    0.004035824532424237,
+    0.005119463920665757,
+    -0.002343004082684619
+  ],
+  "n_pos": 27,
+  "n_mmpR5_pos": 0
+}

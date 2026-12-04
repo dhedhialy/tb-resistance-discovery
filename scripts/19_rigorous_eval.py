@@ -197,6 +197,9 @@ def permutation_test(df, y, folds, observed_auc, matched=False) -> dict:
         else:
             y_perm = rng.permutation(y_perm)
         oof = full_model_oof(df, y_perm, folds, n_estimators=100, calibrate=False)
+        # Score the null against the SAME labels the model was trained on.
+        # Scoring y_perm against y would just measure how well the model
+        # recovers the real labels from a shuffled fit, which is not the null.
         null.append(roc_auc_score(y_perm, oof))
     null = np.array(null)
     n_exceed = int((null >= observed_auc).sum())

@@ -367,7 +367,7 @@ if os.path.exists(rp_path):
         ("katG", 315), ("katG", 298),
         ("embB", 306), ("embB", 406), ("embB", 497),
         ("gyrA", 90), ("gyrA", 91), ("gyrA", 94),
-        ("gyrB", 538),
+        ("gyrB", 499),
         ("pncA", 10), ("pncA", 12), ("pncA", 4), ("pncA", 125),
         ("rpsL", 43), ("rpsL", 88),
     }
@@ -457,7 +457,7 @@ who_mutations = [
     "rpsL_K43R", "rpsL_K88R",
     "gyrA_D94G", "gyrA_D94Y", "gyrA_D94N",
     "gyrA_A90V", "gyrA_S91P",
-    "gyrB_N538D",
+    "gyrB_N499D",
     "pncA_L4P", "pncA_V125G", "pncA_Q10P",
     "pncA_L4S", "pncA_D12G",
 ]

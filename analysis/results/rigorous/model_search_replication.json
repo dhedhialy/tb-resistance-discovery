@@ -85,5 +85,6 @@
       "null_max": 0.9636600066775616,
       "p_value": 0.004975124378109453
     }
-  }
+  },
+  "nulls_note": "SUPERSEDED: the nulls below were computed by scoring each permuted fit against the true labels. The corrected null (scored against the permuted labels) is in model_search_matched_null.json: p=0.005, null mean 0.789 vs observed 0.971. The per-seed AUROC values in 'seeds' are unaffected: 0.966 +/- 0.007 over 10 fold seeds."
 }

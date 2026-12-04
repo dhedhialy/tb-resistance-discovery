@@ -1,0 +1,38 @@
+{
+  "selection_rule": "ensemble of top-3 uncalibrated XGB by train-only blocked CV AUPRC",
+  "train_cv_auprc": {
+    "spw30": 0.7002905030319926,
+    "spw50_d5": 0.6943375349243882,
+    "spw100": 0.693615711946223
+  },
+  "ensemble_members": [
+    "spw30",
+    "spw50_d5",
+    "spw100"
+  ],
+  "ensemble_holdout": {
+    "auprc": 0.6699664480789657,
+    "auroc": 0.9525153176394712,
+    "topk": {
+      "top_20": 11,
+      "top_50": 14,
+      "top_100": 15
+    },
+    "median_rank": 10.0
+  },
+  "baseline_reference_auprc": 0.5069,
+  "lift_auprc": 0.16306644807896564,
+  "critical_baselines": {
+    "gene_prior_auprc": 0.1214,
+    "nearest_known_auprc": 0.1032
+  },
+  "beats_gene_prior": true,
+  "beats_nearest_known": true,
+  "without_pncA": {
+    "n_test": 3,
+    "auprc": 0.5557772358925097,
+    "auroc": 0.7541305414690005
+  },
+  "no_leaky_features": true,
+  "note": "Dropped sigmoid calibration; higher scale_pos_weight. Selected by train CV only."
+}

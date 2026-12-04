@@ -39,7 +39,7 @@ RESISTANT = [
     ("rpoB", "S450L"), ("rpoB", "S450W"), ("rpoB", "D435V"),
     ("rpoB", "D435Y"), ("rpoB", "H445Y"), ("rpoB", "H445D"),
     ("rpoB", "I491F"), ("rpoB", "L430P"), ("rpoB", "V170F"),
-    ("rpoB", "L452P"), ("rpoB", "L452M"), ("gyrB", "N538D"),
+    ("rpoB", "L452P"), ("rpoB", "L452M"), ("gyrB", "N499D"),
 ]
 # CONTROL SELECTION (a reviewer will ask; state the evidence and its limits).
 # Criterion: same codon as a WHO-listed resistance codon, BLOSUM62 >= 0, and NOT

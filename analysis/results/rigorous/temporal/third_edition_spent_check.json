@@ -1,0 +1,52 @@
+{
+  "n_test": 105,
+  "n_spent": 17,
+  "pct_spent": 16.2,
+  "spent_by_gene": {},
+  "full": {
+    "name": "full",
+    "n": 6220,
+    "n_pos": 105,
+    "auprc": 0.1483516616534418,
+    "auroc": 0.6934992018066426,
+    "auprc_ci95": [
+      0.08891007153209783,
+      0.21872940080475436
+    ],
+    "auroc_ci95": [
+      0.6459562526149035,
+      0.7440263368722649
+    ],
+    "top_20": 12,
+    "top_50": 14,
+    "top_100": 15,
+    "median_rank": 1474.0
+  },
+  "clean": {
+    "name": "clean",
+    "n": 6203,
+    "n_pos": 88,
+    "auprc": 0.04539408050421993,
+    "auroc": 0.6463846353973092,
+    "auprc_ci95": [
+      0.018069783752895533,
+      0.08487908344847515
+    ],
+    "auroc_ci95": [
+      0.58907939165656,
+      0.6995582155694892
+    ],
+    "top_20": 2,
+    "top_50": 3,
+    "top_100": 4,
+    "median_rank": 1925.0
+  },
+  "spent": {
+    "name": "spent",
+    "n": 17,
+    "n_pos": 17,
+    "auprc": null,
+    "auroc": null
+  },
+  "note": "clean = third-edition test positives that were never in the spent 2023 set; it is the honest lower bound for this test."
+}

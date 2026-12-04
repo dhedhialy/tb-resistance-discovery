@@ -100,8 +100,12 @@ in-sample one.
 
 ## 9. Non-goals / explicitly blocked
 
-- WHO 2021-vs-2023 temporal test requires a pinned 2021 catalogue, which is not
-  in the repo. Script is present but gated on that file; not evaluated.
+- WHO 2021-vs-2023 temporal test: pinned catalogues under `data/who/`
+  (see `CATALOGUE_PROVENANCE.md`). **Primary report:** first-look AUPRC 0.507
+  (10/18 in top-20); see `analysis/results/rigorous/temporal/HONEST_REPORT.md`.
+  Later 0.670/0.824 runs on the same 18 residues are exploratory (test set
+  partly spent; not git-frozen before tuning). Fresh test: WHO 3rd edition
+  (Oct 2026) when a pinned GARC/Graded list is available.
 - Running the model inside Mantis is out of scope; Mantis surfaces frozen
   outputs (visualisation), consistent with `PAPER_OUTLINE.md` §5.4.
 
@@ -116,3 +120,15 @@ in-sample one.
 - No other section was edited after seeing results. Docking calibration
   (`20_docking_controls.py`, §7) was specified by the reviewer and its verdict
   follows the pre-stated rule: CI including 0.5 ⇒ illustration only.
+- **Post-hoc finding (leakage audit, `scripts/39_leakage_ablation.py`):**
+  `inner_distance`, `drug_proximity` and `contact_density_seq` are computed from
+  per-gene pocket/core residue lists that were partly assembled from known
+  resistance positions (`04d_docking_features.py` `POCKET_RESIDUES`,
+  `04_resistance_forecasting.py` `CORE_BINDING_RESIDUES`). 25/27 WHO-only
+  positives fall inside those lists, and the in-pocket positive rate (8.9%) is
+  ~300x the out-of-pocket rate (0.03%). Dropping the pocket-derived features
+  gives OOF AUROC 0.770 and, crucially, matched-null p = 0.84 instead of 0.10.
+  The headline OOF number is therefore an upper bound; §1's "no CRyPTIC
+  phenotype influences a feature" holds, but a curated known-resistance list
+  does influence these three features. The temporal headline (§9) already
+  excludes them; the third-edition test (FROZEN_ANALYSIS_PLAN.md §2) does too.

@@ -1,0 +1,466 @@
+{
+  "sources": {
+    "who_2021": {
+      "file": "data/who/raw/WHO-2021_v1.2_GARC1_RFUS.csv",
+      "url": "https://github.com/oxfordmmm/tuberculosis_amr_catalogues/blob/master/catalogues/NC_000962.3/NC_000962.3_WHO-UCN-GTB-PCI-2021.7_v1.2_GARC1_RFUS.csv",
+      "catalogue": "WHO-UCN-GTB-PCI-2021.7",
+      "version": "1.2",
+      "reference": "NC_000962.3 (H37Rv)",
+      "sha256": "1bb595e1bad81851a87e9a2acc1bc78541eef5081bc2518ebdad5ab0de614b0f",
+      "official_pub": "https://www.who.int/publications/i/item/9789240028173",
+      "paper": "https://doi.org/10.1016/S2666-5247(21)00301-3"
+    },
+    "who_2023": {
+      "file": "data/who/raw/WHO-2023_v2.1_GARC1_RFUS.csv",
+      "url": "https://github.com/oxfordmmm/tuberculosis_amr_catalogues/blob/master/catalogues/NC_000962.3/NC_000962.3_WHO-UCN-TB-2023.5_v2.1_GARC1_RFUS.csv",
+      "catalogue": "WHO-UCN-TB-2023.5",
+      "version": "2.1",
+      "reference": "NC_000962.3 (H37Rv)",
+      "sha256": "1f756526c44ca233bbf982d9e81521d6eb3509c9aa0efe1b43da1d2c21d6d440",
+      "official_pub": "https://www.who.int/publications/i/item/9789240082410"
+    },
+    "existing_who_2023_mutations_csv": {
+      "file": "data/who/who_2023_mutations.csv",
+      "sha256": "1ad9f250c3f340fad9a80823ade750fafef1078a62ed679356161774f0dbd7c4",
+      "note": "pre-existing normalized extract; compare to who_2023_mutations_from_garc.csv"
+    }
+  },
+  "efm_genes": [
+    "eis",
+    "embB",
+    "gyrA",
+    "gyrB",
+    "inhA",
+    "katG",
+    "mmpR5",
+    "pncA",
+    "rpoB",
+    "rpsL",
+    "tap",
+    "tlyA"
+  ],
+  "train_2021_R": {
+    "n_mutations": 283,
+    "n_residues": 130,
+    "per_gene_residues": {
+      "pncA": 82,
+      "rpoB": 25,
+      "gyrB": 4,
+      "rpsL": 2,
+      "embB": 7,
+      "gyrA": 4,
+      "tlyA": 3,
+      "katG": 2,
+      "inhA": 1
+    },
+    "per_gene_mutations": {
+      "pncA": 154,
+      "rpoB": 90,
+      "gyrA": 9,
+      "rpsL": 4,
+      "embB": 14,
+      "gyrB": 5,
+      "tlyA": 3,
+      "katG": 3,
+      "inhA": 1
+    }
+  },
+  "test_2023_new_R": {
+    "n_mutations": 75,
+    "n_residues": 18,
+    "per_gene_residues": {
+      "rpoB": 1,
+      "gyrA": 1,
+      "pncA": 15,
+      "gyrB": 1
+    },
+    "per_gene_mutations": {
+      "pncA": 55,
+      "gyrB": 3,
+      "rpoB": 14,
+      "katG": 2,
+      "gyrA": 1
+    },
+    "residues": [
+      {
+        "gene": "gyrA",
+        "residue_pos": 89
+      },
+      {
+        "gene": "gyrB",
+        "residue_pos": 447
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 35
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 43
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 61
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 66
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 78
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 93
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 95
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 100
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 114
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 121
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 129
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 136
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 137
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 140
+      },
+      {
+        "gene": "pncA",
+        "residue_pos": 163
+      },
+      {
+        "gene": "rpoB",
+        "residue_pos": 438
+      }
+    ],
+    "mutations": [
+      {
+        "gene": "gyrA",
+        "mutation": "D89N"
+      },
+      {
+        "gene": "gyrB",
+        "mutation": "D461H"
+      },
+      {
+        "gene": "gyrB",
+        "mutation": "N499T"
+      },
+      {
+        "gene": "gyrB",
+        "mutation": "S447F"
+      },
+      {
+        "gene": "katG",
+        "mutation": "S315I"
+      },
+      {
+        "gene": "katG",
+        "mutation": "S315R"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "A102T"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "A146E"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "A171P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "C14W"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "D129N"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "D136G"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "D136V"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "D8H"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "D8Y"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "F106L"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "F13S"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "F58C"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "F58S"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "G108E"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "G132C"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "G78D"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "G78S"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "G78V"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "H137P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "H43P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "H57L"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "H57Q"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "I31T"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "I90N"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "K96N"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "L159P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "L159V"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "L35P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "M175I"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "M175R"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "P54R"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "P54S"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "P54T"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "P62R"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "R121P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "R140P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "R154M"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "S104G"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "S66P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "T100P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "T114P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "T142P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "T160K"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "T61P"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V130M"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V139M"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V155A"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V163A"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V7F"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V93A"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "V93L"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "W119L"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "W68L"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "Y34S"
+      },
+      {
+        "gene": "pncA",
+        "mutation": "Y95D"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "D435N"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "L443S"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "L443W"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "M434R"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "M434T"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "N438H"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "P439A"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "Q436R"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "R448L"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "S431N"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "S441K"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "S441W"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "T427P"
+      },
+      {
+        "gene": "rpoB",
+        "mutation": "T444P"
+      }
+    ]
+  },
+  "gate": {
+    "min_new_residues_for_headline": 20,
+    "pass": false,
+    "note": "Collaborator asked to stop before model runs if only a handful of new residues per gene."
+  }
+}

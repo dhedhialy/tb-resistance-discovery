@@ -1,0 +1,88 @@
+{
+  "per_gene": {
+    "eis": {
+      "n": 402,
+      "n_pos": 0,
+      "evaluable": false
+    },
+    "embB": {
+      "n": 1098,
+      "n_pos": 3,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.5,
+      "struct_model_auroc": 1.0,
+      "struct_plus_pocket_auroc": 1.0
+    },
+    "gyrA": {
+      "n": 838,
+      "n_pos": 3,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.9988023952095809,
+      "struct_model_auroc": 1.0,
+      "struct_plus_pocket_auroc": 1.0
+    },
+    "gyrB": {
+      "n": 675,
+      "n_pos": 1,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.5,
+      "struct_model_auroc": 0.9985163204747775,
+      "struct_plus_pocket_auroc": 0.9985163204747775
+    },
+    "inhA": {
+      "n": 269,
+      "n_pos": 6,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.5,
+      "struct_model_auroc": 0.926489226869455,
+      "struct_plus_pocket_auroc": 0.926489226869455
+    },
+    "katG": {
+      "n": 740,
+      "n_pos": 1,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.5,
+      "struct_model_auroc": 1.0,
+      "struct_plus_pocket_auroc": 1.0
+    },
+    "mmpR5": {
+      "n": 165,
+      "n_pos": 0,
+      "evaluable": false
+    },
+    "pncA": {
+      "n": 186,
+      "n_pos": 4,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.5,
+      "struct_model_auroc": 0.9615384615384616,
+      "struct_plus_pocket_auroc": 0.9615384615384616
+    },
+    "rpoB": {
+      "n": 1166,
+      "n_pos": 7,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.918772340687785,
+      "struct_model_auroc": 0.997411561691113,
+      "struct_plus_pocket_auroc": 0.997411561691113
+    },
+    "rpsL": {
+      "n": 124,
+      "n_pos": 2,
+      "evaluable": true,
+      "blinded_pocket_alone_auroc": 0.5,
+      "struct_model_auroc": 1.0,
+      "struct_plus_pocket_auroc": 1.0
+    },
+    "tap": {
+      "n": 419,
+      "n_pos": 0,
+      "evaluable": false
+    },
+    "tlyA": {
+      "n": 268,
+      "n_pos": 0,
+      "evaluable": false
+    }
+  }
+}

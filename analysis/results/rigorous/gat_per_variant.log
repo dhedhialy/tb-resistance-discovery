@@ -1,0 +1,22 @@
+/Users/farasatdhedhi/tb-resistance-discovery/scripts/37_gat_per_variant.py:146: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pw = torch.tensor((len(tr) - yt[tr].sum()) / max(yt[tr].sum(), 1))
+fold 1/5 done  133s
+fold 2/5 done  261s
+fold 3/5 done  393s
+fold 4/5 done  518s
+fold 5/5 done  654s
+{
+  "model": "per_variant_distance_gated_gat",
+  "epochs": 100,
+  "layers": 3,
+  "hidden": 32,
+  "auroc": 0.5460526315789475,
+  "auprc": 0.7731142185317973,
+  "auroc_ci": [
+    0.42203968431837097,
+    0.6631682944474588
+  ],
+  "n_variants": 127,
+  "n_positive": 95,
+  "runtime_seconds": 654.7
+}

@@ -5,7 +5,7 @@ MIT CSAIL
 
 ---
 
-## What this project does
+## What this pipeline does
 
 This pipeline predicts which *Mycobacterium tuberculosis* drug resistance mutations are likely to emerge next -- before they appear in clinical resistance catalogs.
 
@@ -33,9 +33,40 @@ This pipeline predicts which *Mycobacterium tuberculosis* drug resistance mutati
 > new positions or mechanisms. A docking calibration with 17 WHO-resistant vs 11
 > same-codon control substitutions (identical Vina pipeline) separates them at
 > AUROC **0.500 [0.279–0.724]** — docking is illustration only
-> (`analysis/results/rigorous/docking_controls.json`). The temporal test is
-> **BLOCKED**: it needs a pinned WHO 2021 catalogue, absent from the repo
-> (`scripts/22_temporal_test.py`). Details: `analysis/results/rigorous/SUMMARY.md`.
+> (`analysis/results/rigorous/docking_controls.json`). The WHO 2021→2023 temporal
+> test is run under `analysis/results/rigorous/temporal/` (exploratory: 18 new
+> R residues, 15 pncA; see `TEMPORAL_SUMMARY.md`).
+>
+> **Leakage audit (`scripts/39_leakage_ablation.py`).** `inner_distance`,
+> `drug_proximity` and `contact_density_seq` are built from curated pocket lists
+> that contain 25/27 known positives. Dropping them: AUROC 0.770, AUPRC 0.375,
+> matched-null p 0.84 (vs 0.13 with them). Read the headline AUPRC as an upper bound.
+>
+> **WHO third-edition temporal test** (`temporal_third_edition_metrics.json`):
+> all four pre-registered criteria pass, but 17/105 test positives were already in
+> the spent 2023 set; excluding them AUPRC falls 0.148 → 0.045 (random 0.017) and
+> top-20 hits 12 → 2 (`temporal/third_edition_spent_check.json`).
+> Details also in `analysis/results/rigorous/SUMMARY.md`.
+
+---
+
+## Using the pipeline results: `tbrank`
+
+The repository ships a reproducible ranking CLI on top of the audited
+outputs. Give it mutations or a VCF; it returns ranked candidates with an
+evidence category (`known` / `externally_supported` / `model_prioritized` /
+`unresolved`), supporting evidence, uncertainty, and the caveats from the
+re-evaluation above printed in every report:
+
+```bash
+pip install -e .
+tbrank rank --file examples/sample_mutations.txt -o results
+tbrank rank --vcf your.vcf.gz -o results
+tbrank provenance --verify
+```
+
+Full documentation, evidence-category rules, data provenance (SHA-256 of
+every source file), and the model card: **`TOOL.md`**.
 
 ---
 
@@ -460,3 +491,5 @@ Pedregosa F, Varoquaux G, Gramfort A, et al. (2011). Scikit-learn: machine learn
 Chen T, Guestrin C (2016). XGBoost: a scalable tree boosting system. *KDD '16*, 785-794. DOI: 10.1145/2939672.2939785
 
 Cochrane G, Karsch-Mizrachi I, Takagi T (2016). The International Nucleotide Sequence Database Collaboration. *Nucleic Acids Research*, 44(D1): D48-D50.
+
+A review of ML-based AMR prediction from bacterial genomes (mSphere, 2026, doi:10.1128/msphere.00647-26) reports that most studies rely on internal cross-validation from the same underlying population, with comparatively few externally validated. It motivates the blocked, WHO-catalogue and temporal evaluations here, and the leakage audit above.

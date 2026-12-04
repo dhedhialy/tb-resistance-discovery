@@ -1,0 +1,15 @@
+{
+  "model": "per_variant_distance_gated_gat",
+  "epochs": 100,
+  "layers": 3,
+  "hidden": 32,
+  "auroc": 0.5460526315789475,
+  "auprc": 0.7731142185317973,
+  "auroc_ci": [
+    0.42203968431837097,
+    0.6631682944474588
+  ],
+  "n_variants": 127,
+  "n_positive": 95,
+  "runtime_seconds": 654.7
+}

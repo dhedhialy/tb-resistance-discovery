@@ -1,0 +1,48 @@
+{
+  "n": 6350,
+  "n_pos": 27,
+  "co_crystal": {
+    "genes": {
+      "rpoB": {
+        "pdb": "5UHB",
+        "ligand": "RFP",
+        "n_mapped": 1126
+      },
+      "gyrA": {
+        "pdb": "5BS8",
+        "ligand": "MFX",
+        "n_mapped": 486
+      }
+    },
+    "n_residues_covered": 1612,
+    "coverage_note": "1612/6350 panel residues are in genes with a co-crystal; the rest are set to 999.0"
+  },
+  "structure_plus_cocrystal_pocket": {
+    "n_features": 16,
+    "auroc": 0.7821123353307444,
+    "auprc": 0.30309570096277033
+  },
+  "structure_plus_blinded_proxy": {
+    "n_features": 16,
+    "auroc": 0.7618453500155224,
+    "auprc": 0.3112292398868849
+  },
+  "structure_only_no_curated": {
+    "n_features": 15,
+    "auroc": 0.7828093790453431,
+    "auprc": 0.2957049849487395
+  },
+  "cocrystal_pocket_alones": {
+    "auroc": 0.6003040047797283,
+    "auprc": 0.05612108734970041
+  },
+  "buried_concave_alone": {
+    "auroc": 0.6022721282091834,
+    "auprc": 0.0065697631401935045
+  },
+  "curated_vs_blinded": {
+    "spearman_inner_distance": 0.12516916160631034,
+    "n_pos_at_cocrystal_pocket_leq_10A": 8,
+    "n_pos_total": 27
+  }
+}

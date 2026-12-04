@@ -1,0 +1,1444 @@
+{
+  "protocol": "Davidson temporal plan steps 4\u20137; see TEMPORAL_SUMMARY.md",
+  "gate_warning": "Only 18 new R residues in the EFM feature panel (4 genes with \u22651). Dominated by pncA. Too small for a multi-gene headline \u2014 numbers below are exploratory.",
+  "catalogues": {
+    "who_2021": {
+      "path": "data/who/who_2021_mutations.csv",
+      "sha256": "02f874d0b8fde578c9325b1b4eaf117df555f9dc995546d3eed8c07e0f33c31f"
+    },
+    "who_2023": {
+      "path": "data/who/who_2023_mutations_from_garc.csv",
+      "sha256": "2f3fe4885139ba771ee468ccba2e386aec4328b4e3720ace559711f1a4f224d5"
+    },
+    "raw_inventory": "data/who/who_temporal_inventory.json"
+  },
+  "n_residues": 6350,
+  "n_train_positives_2021": 130,
+  "n_test_positives_2023_new": 18,
+  "n_new_mutations_2023": 75,
+  "missing_train_residues": [],
+  "missing_test_residues": [],
+  "per_gene_counts": [
+    {
+      "gene": "eis",
+      "n_train_2021_R_residues": 0,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    },
+    {
+      "gene": "embB",
+      "n_train_2021_R_residues": 7,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    },
+    {
+      "gene": "gyrA",
+      "n_train_2021_R_residues": 4,
+      "n_test_2023_new_R_residues": 1,
+      "n_test_2023_new_R_mutations": 1
+    },
+    {
+      "gene": "gyrB",
+      "n_train_2021_R_residues": 4,
+      "n_test_2023_new_R_residues": 1,
+      "n_test_2023_new_R_mutations": 3
+    },
+    {
+      "gene": "inhA",
+      "n_train_2021_R_residues": 1,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    },
+    {
+      "gene": "katG",
+      "n_train_2021_R_residues": 2,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 2
+    },
+    {
+      "gene": "mmpR5",
+      "n_train_2021_R_residues": 0,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    },
+    {
+      "gene": "pncA",
+      "n_train_2021_R_residues": 82,
+      "n_test_2023_new_R_residues": 15,
+      "n_test_2023_new_R_mutations": 55
+    },
+    {
+      "gene": "rpoB",
+      "n_train_2021_R_residues": 25,
+      "n_test_2023_new_R_residues": 1,
+      "n_test_2023_new_R_mutations": 14
+    },
+    {
+      "gene": "rpsL",
+      "n_train_2021_R_residues": 2,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    },
+    {
+      "gene": "tap",
+      "n_train_2021_R_residues": 0,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    },
+    {
+      "gene": "tlyA",
+      "n_train_2021_R_residues": 3,
+      "n_test_2023_new_R_residues": 0,
+      "n_test_2023_new_R_mutations": 0
+    }
+  ],
+  "features_conservative": [
+    "homoplasy_count",
+    "homoplasy_alleles",
+    "helix_propensity",
+    "strand_propensity",
+    "hydrophobicity",
+    "volume",
+    "charge",
+    "hbond",
+    "rel_position",
+    "conservation_blosum",
+    "contact_density_seq",
+    "sasa_relative",
+    "esm2_intolerance",
+    "contact_density_3d",
+    "plddt_score",
+    "plddt_environment"
+  ],
+  "features_full_leaky": [
+    "homoplasy_count",
+    "homoplasy_alleles",
+    "helix_propensity",
+    "strand_propensity",
+    "hydrophobicity",
+    "volume",
+    "charge",
+    "hbond",
+    "rel_position",
+    "conservation_blosum",
+    "contact_density_seq",
+    "sasa_relative",
+    "esm2_intolerance",
+    "contact_density_3d",
+    "plddt_score",
+    "plddt_environment",
+    "inner_distance",
+    "drug_proximity"
+  ],
+  "features_dropped_as_leaky": [
+    "drug_distance",
+    "drug_proximity",
+    "inner_distance"
+  ],
+  "labels_excluded": [
+    "is_hotspot",
+    "is_cryptic_hotspot",
+    "CRyPTIC tier labels",
+    "whitelist-derived positives beyond WHO 2021 R"
+  ],
+  "label_definition": {
+    "positive": "GARC PREDICTION == 'R' (resistance-associated)",
+    "includes": [
+      "1) Assoc w R",
+      "2) Assoc w R - Interim (included wherever the raw catalogue grades R)"
+    ],
+    "excludes": [
+      "S (susceptible)",
+      "U (uncertain)",
+      "F (failed/other)"
+    ],
+    "numbering": "NC_000962.3 / H37Rv (gyrB N499D; rpoB S450L)",
+    "scientific_claim": "Forecasting which residue sites a later WHO catalogue will confirm as resistance-associated \u2014 not clinical emergence of new mutations in patients."
+  },
+  "conservative_headline": {
+    "model": "conservative",
+    "n_eval_pool": 6220,
+    "n_test_in_pool": 18,
+    "metrics_forecast_pool": {
+      "auroc": 0.9438890680425669,
+      "auprc": 0.5069273998347474,
+      "auroc_ci95": [
+        0.8404358072922313,
+        0.9952045665545516
+      ],
+      "auprc_ci95": [
+        0.2700559447912384,
+        0.7432332141183807
+      ],
+      "n_bootstrap": 1000,
+      "random_auprc": 0.0028938906752411574,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.3025093807542938,
+        1.0
+      ],
+      "auprc_ci95_gene": [
+        0.02308639478710259,
+        1.0
+      ],
+      "n_bootstrap_gene": 993
+    },
+    "test_topk_pool": {
+      "top_20": 10,
+      "top_50": 11,
+      "top_100": 12
+    },
+    "test_topk_global": {
+      "top_20": 0,
+      "top_50": 2,
+      "top_100": 3
+    },
+    "test_median_rank_pool": 18.0,
+    "test_median_rank_global": 148.0,
+    "per_gene_pool": [
+      {
+        "gene": "pncA",
+        "n_test_residues": 15,
+        "median_rank": 17.0,
+        "min_rank": 1,
+        "in_top_20": 8,
+        "in_top_50": 9,
+        "in_top_100": 10
+      },
+      {
+        "gene": "gyrA",
+        "n_test_residues": 1,
+        "median_rank": 16.0,
+        "min_rank": 16,
+        "in_top_20": 1,
+        "in_top_50": 1,
+        "in_top_100": 1
+      },
+      {
+        "gene": "gyrB",
+        "n_test_residues": 1,
+        "median_rank": 5060.0,
+        "min_rank": 5060,
+        "in_top_20": 0,
+        "in_top_50": 0,
+        "in_top_100": 0
+      },
+      {
+        "gene": "rpoB",
+        "n_test_residues": 1,
+        "median_rank": 19.0,
+        "min_rank": 19,
+        "in_top_20": 1,
+        "in_top_50": 1,
+        "in_top_100": 1
+      }
+    ],
+    "test_ranks_pool": [
+      19,
+      16,
+      5060,
+      219,
+      6,
+      355,
+      340,
+      4,
+      17,
+      58,
+      13,
+      3,
+      24,
+      1,
+      105,
+      5,
+      2,
+      188
+    ],
+    "test_ranks_global": [
+      149,
+      146,
+      5190,
+      349,
+      136,
+      485,
+      470,
+      111,
+      147,
+      188,
+      143,
+      64,
+      154,
+      37,
+      235,
+      133,
+      41,
+      318
+    ]
+  },
+  "full_possibly_leaky": {
+    "model": "full_leaky",
+    "n_eval_pool": 6220,
+    "n_test_in_pool": 18,
+    "metrics_forecast_pool": {
+      "auroc": 0.9403507829015729,
+      "auprc": 0.574394848610912,
+      "auroc_ci95": [
+        0.827170676420972,
+        0.9961075293877083
+      ],
+      "auprc_ci95": [
+        0.3429603229737451,
+        0.7979202932253072
+      ],
+      "n_bootstrap": 1000,
+      "random_auprc": 0.0028938906752411574,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.1982323224280537,
+        1.0
+      ],
+      "auprc_ci95_gene": [
+        0.009957667625660464,
+        1.0
+      ],
+      "n_bootstrap_gene": 993
+    },
+    "test_topk_pool": {
+      "top_20": 9,
+      "top_50": 11,
+      "top_100": 12
+    },
+    "test_topk_global": {
+      "top_20": 0,
+      "top_50": 4,
+      "top_100": 6
+    },
+    "test_median_rank_pool": 17.0,
+    "test_median_rank_global": 147.0,
+    "per_gene_pool": [
+      {
+        "gene": "pncA",
+        "n_test_residues": 15,
+        "median_rank": 8.0,
+        "min_rank": 1,
+        "in_top_20": 8,
+        "in_top_50": 9,
+        "in_top_100": 10
+      },
+      {
+        "gene": "gyrA",
+        "n_test_residues": 1,
+        "median_rank": 9.0,
+        "min_rank": 9,
+        "in_top_20": 1,
+        "in_top_50": 1,
+        "in_top_100": 1
+      },
+      {
+        "gene": "gyrB",
+        "n_test_residues": 1,
+        "median_rank": 5760.0,
+        "min_rank": 5760,
+        "in_top_20": 0,
+        "in_top_50": 0,
+        "in_top_100": 0
+      },
+      {
+        "gene": "rpoB",
+        "n_test_residues": 1,
+        "median_rank": 43.0,
+        "min_rank": 43,
+        "in_top_20": 0,
+        "in_top_50": 1,
+        "in_top_100": 1
+      }
+    ],
+    "test_ranks_pool": [
+      43,
+      9,
+      5760,
+      195,
+      5,
+      311,
+      151,
+      6,
+      8,
+      55,
+      7,
+      2,
+      25,
+      3,
+      101,
+      4,
+      1,
+      144
+    ],
+    "test_ranks_global": [
+      173,
+      139,
+      5890,
+      325,
+      80,
+      441,
+      281,
+      97,
+      138,
+      185,
+      108,
+      32,
+      155,
+      37,
+      231,
+      44,
+      30,
+      274
+    ],
+    "warning": "Includes inner_distance and drug_proximity; treat as possibly leaky."
+  },
+  "baselines": {
+    "gene_prior": {
+      "model": "gene_prior",
+      "n_eval_pool": 6220,
+      "n_test_in_pool": 18,
+      "metrics_forecast_pool": {
+        "auroc": 0.9330905800996094,
+        "auprc": 0.12142697240629975,
+        "auroc_ci95": [
+          0.8529083124211974,
+          0.9926696747193254
+        ],
+        "auprc_ci95": [
+          0.06103055798651461,
+          0.19614863269398417
+        ],
+        "n_bootstrap": 1000,
+        "random_auprc": 0.0028938906752411574,
+        "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+        "auroc_ci95_gene": [
+          0.4863343747394656,
+          0.9840010039654155
+        ],
+        "auprc_ci95_gene": [
+          0.0005378532506278642,
+          0.14256413163750906
+        ],
+        "n_bootstrap_gene": 993
+      },
+      "test_topk_pool": {
+        "top_20": 4,
+        "top_50": 7,
+        "top_100": 15
+      },
+      "test_topk_global": {
+        "top_20": 2,
+        "top_50": 6,
+        "top_100": 8
+      },
+      "test_median_rank_pool": 64.5,
+      "test_median_rank_global": 130.5,
+      "per_gene_pool": [
+        {
+          "gene": "pncA",
+          "n_test_residues": 15,
+          "median_rank": 56.0,
+          "min_rank": 2,
+          "in_top_20": 4,
+          "in_top_50": 7,
+          "in_top_100": 15
+        },
+        {
+          "gene": "gyrA",
+          "n_test_residues": 1,
+          "median_rank": 3568.0,
+          "min_rank": 3568,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrB",
+          "n_test_residues": 1,
+          "median_rank": 3352.0,
+          "min_rank": 3352,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "rpoB",
+          "n_test_residues": 1,
+          "median_rank": 1222.0,
+          "min_rank": 1222,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        }
+      ],
+      "test_ranks_pool": [
+        1222,
+        3568,
+        3352,
+        62,
+        56,
+        32,
+        2,
+        8,
+        18,
+        19,
+        22,
+        31,
+        91,
+        92,
+        95,
+        93,
+        94,
+        67
+      ],
+      "test_ranks_global": [
+        1219,
+        3716,
+        3362,
+        94,
+        86,
+        17,
+        13,
+        26,
+        39,
+        36,
+        31,
+        168,
+        152,
+        182,
+        186,
+        177,
+        178,
+        109
+      ]
+    },
+    "nearest_known_2021_R": {
+      "model": "nearest_known_2021_R",
+      "n_eval_pool": 6220,
+      "n_test_in_pool": 18,
+      "metrics_forecast_pool": {
+        "auroc": 0.9839164785553048,
+        "auprc": 0.10317898527973554,
+        "auroc_ci95": [
+          0.9735716582096218,
+          0.9907637503399377
+        ],
+        "auprc_ci95": [
+          0.059563791328316656,
+          0.1571283601881998
+        ],
+        "n_bootstrap": 1000,
+        "random_auprc": 0.0028938906752411574,
+        "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+        "auroc_ci95_gene": [
+          0.9249275088569298,
+          0.9965614592190275
+        ],
+        "auprc_ci95_gene": [
+          0.006389776357827476,
+          0.14753362960655414
+        ],
+        "n_bootstrap_gene": 993
+      },
+      "test_topk_pool": {
+        "top_20": 4,
+        "top_50": 5,
+        "top_100": 11
+      },
+      "test_topk_global": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_median_rank_pool": 97.5,
+      "test_median_rank_global": 174.5,
+      "per_gene_pool": [
+        {
+          "gene": "pncA",
+          "n_test_residues": 15,
+          "median_rank": 98.0,
+          "min_rank": 4,
+          "in_top_20": 4,
+          "in_top_50": 4,
+          "in_top_100": 9
+        },
+        {
+          "gene": "gyrA",
+          "n_test_residues": 1,
+          "median_rank": 72.0,
+          "min_rank": 72,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 1
+        },
+        {
+          "gene": "gyrB",
+          "n_test_residues": 1,
+          "median_rank": 593.0,
+          "min_rank": 593,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "rpoB",
+          "n_test_residues": 1,
+          "median_rank": 47.0,
+          "min_rank": 47,
+          "in_top_20": 0,
+          "in_top_50": 1,
+          "in_top_100": 1
+        }
+      ],
+      "test_ranks_pool": [
+        47,
+        72,
+        593,
+        4,
+        5,
+        13,
+        15,
+        158,
+        110,
+        111,
+        143,
+        145,
+        121,
+        98,
+        97,
+        99,
+        69,
+        81
+      ],
+      "test_ranks_global": [
+        212,
+        132,
+        730,
+        135,
+        140,
+        131,
+        156,
+        273,
+        188,
+        187,
+        289,
+        301,
+        168,
+        172,
+        173,
+        174,
+        175,
+        220
+      ]
+    },
+    "homoplasy_alleles": {
+      "model": "homoplasy_alleles",
+      "n_eval_pool": 6220,
+      "n_test_in_pool": 18,
+      "metrics_forecast_pool": {
+        "auroc": 0.6503502454405388,
+        "auprc": 0.006733727957795262,
+        "auroc_ci95": [
+          0.5363522649148269,
+          0.7710377256799482
+        ],
+        "auprc_ci95": [
+          0.0027648765752527203,
+          0.016373516710878076
+        ],
+        "n_bootstrap": 1000,
+        "random_auprc": 0.0028938906752411574,
+        "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+        "auroc_ci95_gene": [
+          0.45218529572762195,
+          0.8470168577871643
+        ],
+        "auprc_ci95_gene": [
+          0.0002804743241669662,
+          0.028318876646848484
+        ],
+        "n_bootstrap_gene": 993
+      },
+      "test_topk_pool": {
+        "top_20": 0,
+        "top_50": 1,
+        "top_100": 1
+      },
+      "test_topk_global": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 1
+      },
+      "test_median_rank_pool": 731.0,
+      "test_median_rank_global": 917.0,
+      "per_gene_pool": [
+        {
+          "gene": "pncA",
+          "n_test_residues": 15,
+          "median_rank": 743.0,
+          "min_rank": 32,
+          "in_top_20": 0,
+          "in_top_50": 1,
+          "in_top_100": 1
+        },
+        {
+          "gene": "gyrA",
+          "n_test_residues": 1,
+          "median_rank": 528.0,
+          "min_rank": 528,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrB",
+          "n_test_residues": 1,
+          "median_rank": 580.0,
+          "min_rank": 580,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "rpoB",
+          "n_test_residues": 1,
+          "median_rank": 4621.0,
+          "min_rank": 4621,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        }
+      ],
+      "test_ranks_pool": [
+        4621,
+        528,
+        580,
+        719,
+        521,
+        745,
+        743,
+        502,
+        795,
+        852,
+        32,
+        374,
+        839,
+        855,
+        856,
+        469,
+        388,
+        862
+      ],
+      "test_ranks_global": [
+        4719,
+        620,
+        789,
+        1162,
+        332,
+        1167,
+        1125,
+        327,
+        1034,
+        937,
+        66,
+        290,
+        951,
+        943,
+        897,
+        285,
+        287,
+        969
+      ]
+    },
+    "esm2_intolerance": {
+      "model": "esm2_intolerance",
+      "n_eval_pool": 6220,
+      "n_test_in_pool": 18,
+      "metrics_forecast_pool": {
+        "auroc": 0.4985040667884912,
+        "auprc": 0.003010698699378687,
+        "auroc_ci95": [
+          0.3625556181437024,
+          0.6214805682205944
+        ],
+        "auprc_ci95": [
+          0.0018130191023831056,
+          0.005503030810202554
+        ],
+        "n_bootstrap": 1000,
+        "random_auprc": 0.0028938906752411574,
+        "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+        "auroc_ci95_gene": [
+          0.06733637474923955,
+          0.5689560221634088
+        ],
+        "auprc_ci95_gene": [
+          0.00023380604693084363,
+          0.013160775250721053
+        ],
+        "n_bootstrap_gene": 993
+      },
+      "test_topk_pool": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_topk_global": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_median_rank_pool": 3033.0,
+      "test_median_rank_global": 3057.5,
+      "per_gene_pool": [
+        {
+          "gene": "pncA",
+          "n_test_residues": 15,
+          "median_rank": 2677.0,
+          "min_rank": 584,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrA",
+          "n_test_residues": 1,
+          "median_rank": 5909.0,
+          "min_rank": 5909,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrB",
+          "n_test_residues": 1,
+          "median_rank": 3983.0,
+          "min_rank": 3983,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "rpoB",
+          "n_test_residues": 1,
+          "median_rank": 5542.0,
+          "min_rank": 5542,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        }
+      ],
+      "test_ranks_pool": [
+        5542,
+        5909,
+        3983,
+        2677,
+        1769,
+        584,
+        690,
+        6012,
+        3472,
+        926,
+        1315,
+        1580,
+        3058,
+        4665,
+        3008,
+        2217,
+        4106,
+        4643
+      ],
+      "test_ranks_global": [
+        5634,
+        6019,
+        4023,
+        2698,
+        1779,
+        588,
+        694,
+        6128,
+        3508,
+        932,
+        1325,
+        1590,
+        3083,
+        4727,
+        3032,
+        2231,
+        4146,
+        4705
+      ]
+    },
+    "drug_distance": {
+      "model": "drug_distance",
+      "n_eval_pool": 6220,
+      "n_test_in_pool": 18,
+      "metrics_forecast_pool": {
+        "auroc": 0.8775126303343007,
+        "auprc": 0.014476162606196174,
+        "auroc_ci95": [
+          0.8200163855507069,
+          0.9223611436950147
+        ],
+        "auprc_ci95": [
+          0.007242997208534048,
+          0.025263168721523968
+        ],
+        "n_bootstrap": 1000,
+        "random_auprc": 0.0028938906752411574,
+        "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+        "auroc_ci95_gene": [
+          0.5122720429046945,
+          0.9410845575709438
+        ],
+        "auprc_ci95_gene": [
+          0.00050415477432198,
+          0.06531257779364552
+        ],
+        "n_bootstrap_gene": 993
+      },
+      "test_topk_pool": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_topk_global": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_median_rank_pool": 492.5,
+      "test_median_rank_global": 728.5,
+      "per_gene_pool": [
+        {
+          "gene": "pncA",
+          "n_test_residues": 15,
+          "median_rank": 425.0,
+          "min_rank": 310,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrA",
+          "n_test_residues": 1,
+          "median_rank": 1173.0,
+          "min_rank": 1173,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrB",
+          "n_test_residues": 1,
+          "median_rank": 2747.0,
+          "min_rank": 2747,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "rpoB",
+          "n_test_residues": 1,
+          "median_rank": 1656.0,
+          "min_rank": 1656,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        }
+      ],
+      "test_ranks_pool": [
+        1656,
+        1173,
+        2747,
+        995,
+        310,
+        1346,
+        1186,
+        557,
+        424,
+        428,
+        370,
+        895,
+        396,
+        383,
+        382,
+        689,
+        375,
+        425
+      ],
+      "test_ranks_global": [
+        1780,
+        1277,
+        2874,
+        1080,
+        461,
+        1459,
+        1290,
+        882,
+        430,
+        558,
+        575,
+        974,
+        156,
+        115,
+        129,
+        920,
+        130,
+        206
+      ]
+    },
+    "drug_proximity": {
+      "model": "drug_proximity",
+      "n_eval_pool": 6220,
+      "n_test_in_pool": 18,
+      "metrics_forecast_pool": {
+        "auroc": 0.8775126303343007,
+        "auprc": 0.014476162606196174,
+        "auroc_ci95": [
+          0.8200163855507069,
+          0.9223611436950147
+        ],
+        "auprc_ci95": [
+          0.007242997208534048,
+          0.025263168721523968
+        ],
+        "n_bootstrap": 1000,
+        "random_auprc": 0.0028938906752411574,
+        "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+        "auroc_ci95_gene": [
+          0.5122720429046945,
+          0.9410845575709438
+        ],
+        "auprc_ci95_gene": [
+          0.00050415477432198,
+          0.06531257779364552
+        ],
+        "n_bootstrap_gene": 993
+      },
+      "test_topk_pool": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_topk_global": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "test_median_rank_pool": 492.5,
+      "test_median_rank_global": 728.5,
+      "per_gene_pool": [
+        {
+          "gene": "pncA",
+          "n_test_residues": 15,
+          "median_rank": 425.0,
+          "min_rank": 310,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrA",
+          "n_test_residues": 1,
+          "median_rank": 1173.0,
+          "min_rank": 1173,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "gyrB",
+          "n_test_residues": 1,
+          "median_rank": 2747.0,
+          "min_rank": 2747,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        },
+        {
+          "gene": "rpoB",
+          "n_test_residues": 1,
+          "median_rank": 1656.0,
+          "min_rank": 1656,
+          "in_top_20": 0,
+          "in_top_50": 0,
+          "in_top_100": 0
+        }
+      ],
+      "test_ranks_pool": [
+        1656,
+        1173,
+        2747,
+        995,
+        310,
+        1346,
+        1186,
+        557,
+        424,
+        428,
+        370,
+        895,
+        396,
+        383,
+        382,
+        689,
+        375,
+        425
+      ],
+      "test_ranks_global": [
+        1780,
+        1277,
+        2874,
+        1080,
+        461,
+        1459,
+        1290,
+        882,
+        430,
+        558,
+        575,
+        974,
+        156,
+        115,
+        129,
+        920,
+        130,
+        206
+      ]
+    },
+    "random_ranking": {
+      "model": "random_ranking",
+      "metrics_forecast_pool": {
+        "auprc_mean": 0.0042503608571254235,
+        "auprc_ci95": [
+          0.0022844948719283717,
+          0.010490974384263661
+        ],
+        "random_auprc": 0.0028938906752411574
+      }
+    }
+  },
+  "subset_without_pncA": {
+    "conservative": {
+      "n_pool": 6116,
+      "n_test": 3,
+      "auroc": 0.7298107857571297,
+      "auprc": 0.3890906645143933,
+      "random_auprc": 0.0004905166775670373,
+      "topk": {
+        "top_20": 2,
+        "top_50": 2,
+        "top_100": 2
+      },
+      "median_rank": 3.0,
+      "test_ranks": [
+        3,
+        2,
+        4956
+      ],
+      "auroc_ci95": [
+        0.18724448078495504,
+        1.0
+      ],
+      "auprc_ci95": [
+        0.00020172576903303898,
+        1.0
+      ],
+      "n_bootstrap": 958,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.15814453098139464,
+        1.0
+      ],
+      "auprc_ci95_gene": [
+        0.00023969871752856613,
+        1.0
+      ],
+      "n_bootstrap_gene": 978
+    },
+    "gene_prior": {
+      "n_pool": 6116,
+      "n_test": 3,
+      "auroc": 0.6436555973608158,
+      "auprc": 0.0008273300504364103,
+      "random_auprc": 0.0004905166775670373,
+      "topk": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "median_rank": 3175.0,
+      "test_ranks": [
+        1085,
+        3506,
+        3175
+      ],
+      "auroc_ci95": [
+        0.5047385145263552,
+        0.9085954714421057
+      ],
+      "auprc_ci95": [
+        0.00026602819898909286,
+        0.0023979755193327384
+      ],
+      "n_bootstrap": 958,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.41980580667030315,
+        0.9063118097189203
+      ],
+      "auprc_ci95_gene": [
+        0.0003505082369435682,
+        0.0014903129657228018
+      ],
+      "n_bootstrap_gene": 978
+    },
+    "nearest_known_2021_R": {
+      "n_pool": 6116,
+      "n_test": 3,
+      "auroc": 0.9700365341621681,
+      "auprc": 0.02757152757152757,
+      "random_auprc": 0.0004905166775670373,
+      "topk": {
+        "top_20": 0,
+        "top_50": 1,
+        "top_100": 2
+      },
+      "median_rank": 52.0,
+      "test_ranks": [
+        37,
+        52,
+        495
+      ],
+      "auroc_ci95": [
+        0.9164288634505314,
+        0.9968095941171847
+      ],
+      "auprc_ci95": [
+        0.0019191100227237629,
+        0.08333333333333333
+      ],
+      "n_bootstrap": 958,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.8943624580028463,
+        0.9971661484834644
+      ],
+      "auprc_ci95_gene": [
+        0.0020045594295280407,
+        0.08333333333333333
+      ],
+      "n_bootstrap_gene": 978
+    },
+    "drug_proximity": {
+      "n_pool": 6116,
+      "n_test": 3,
+      "auroc": 0.7126342766781177,
+      "auprc": 0.0011162676512712117,
+      "random_auprc": 0.0004905166775670373,
+      "topk": {
+        "top_20": 0,
+        "top_50": 0,
+        "top_100": 0
+      },
+      "median_rank": 1552.0,
+      "test_ranks": [
+        1552,
+        1081,
+        2643
+      ],
+      "auroc_ci95": [
+        0.5645743680107931,
+        0.8260384300899427
+      ],
+      "auprc_ci95": [
+        0.0003767791075404783,
+        0.0028867158327109768
+      ],
+      "n_bootstrap": 958,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.410260177010579,
+        0.883744816759595
+      ],
+      "auprc_ci95_gene": [
+        0.00035983476939093357,
+        0.005100178342476912
+      ],
+      "n_bootstrap_gene": 978
+    }
+  },
+  "subset_pncA_only": {
+    "conservative": {
+      "n_pool": 104,
+      "n_test": 15,
+      "auroc": 0.8059925093632958,
+      "auprc": 0.6107245685983627,
+      "random_auprc": 0.14423076923076922,
+      "topk": {
+        "top_20": 9,
+        "top_50": 12,
+        "top_100": 15
+      },
+      "median_rank": 15.0,
+      "test_ranks": [
+        54,
+        6,
+        76,
+        73,
+        4,
+        15,
+        25,
+        13,
+        3,
+        18,
+        1,
+        35,
+        5,
+        2,
+        49
+      ],
+      "auroc_ci95": [
+        0.6642953852021358,
+        0.9218805594569288
+      ],
+      "auprc_ci95": [
+        0.3656712680353985,
+        0.8175741943241943
+      ],
+      "n_bootstrap": 1000,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.8059925093632958,
+        0.8059925093632958
+      ],
+      "auprc_ci95_gene": [
+        0.6107245685983627,
+        0.6107245685983627
+      ],
+      "n_bootstrap_gene": 1000
+    },
+    "gene_prior": {
+      "n_pool": 104,
+      "n_test": 15,
+      "auroc": 0.5,
+      "auprc": 0.14423076923076922,
+      "random_auprc": 0.14423076923076922,
+      "topk": {
+        "top_20": 6,
+        "top_50": 8,
+        "top_100": 15
+      },
+      "median_rank": 41.0,
+      "test_ranks": [
+        61,
+        64,
+        98,
+        96,
+        90,
+        53,
+        52,
+        23,
+        15,
+        11,
+        5,
+        4,
+        3,
+        2,
+        41
+      ],
+      "auroc_ci95": [
+        0.5,
+        0.5
+      ],
+      "auprc_ci95": [
+        0.08653846153846154,
+        0.21177884615384593
+      ],
+      "n_bootstrap": 1000,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.5,
+        0.5
+      ],
+      "auprc_ci95_gene": [
+        0.14423076923076922,
+        0.14423076923076922
+      ],
+      "n_bootstrap_gene": 1000
+    },
+    "nearest_known_2021_R": {
+      "n_pool": 104,
+      "n_test": 15,
+      "auroc": 0.5629213483146067,
+      "auprc": 0.161644623346751,
+      "random_auprc": 0.14423076923076922,
+      "topk": {
+        "top_20": 6,
+        "top_50": 10,
+        "top_100": 15
+      },
+      "median_rank": 43.0,
+      "test_ranks": [
+        50,
+        49,
+        67,
+        73,
+        93,
+        16,
+        43,
+        75,
+        80,
+        8,
+        4,
+        3,
+        2,
+        19,
+        34
+      ],
+      "auroc_ci95": [
+        0.4368292923319535,
+        0.6591086647727273
+      ],
+      "auprc_ci95": [
+        0.09158688656378845,
+        0.24924585131035323
+      ],
+      "n_bootstrap": 1000,
+      "ci_note": "gene-cluster bootstrap; preferred when test positives share genes",
+      "auroc_ci95_gene": [
+        0.5629213483146067,
+        0.5629213483146067
+      ],
+      "auprc_ci95_gene": [
+        0.161644623346751,
+        0.161644623346751
+      ],
+      "n_bootstrap_gene": 1000
+    }
+  },
+  "label_shuffle_null_conservative": {
+    "n_shuffles": 200,
+    "null_mean_auprc": 0.002891368766629945,
+    "null_std_auprc": 0.001033612723765747,
+    "observed_auprc": 0.5069273998347474,
+    "n_exceeded": 0,
+    "p_value": 0.004975124378109453,
+    "p_value_report": "p \u2264 0.0050",
+    "note": "With N shuffles the smallest attainable p is 1/(N+1); report \u2264 when n_exceeded=0."
+  },
+  "exploratory_flags": {
+    "auprc_ci_lower_gt_random": true,
+    "auprc_beats_single_feature_baselines": true,
+    "auprc_beats_gene_prior": true,
+    "auprc_beats_nearest_known": true,
+    "auprc_beats_all_baselines_including_critical": true,
+    "label_shuffle_p_lt_005": true,
+    "n_test_residues": 18,
+    "sufficient_for_headline": false,
+    "note": "Headline bar requires beating gene_prior AND nearest_known, plus non-pncA evidence. sufficient_for_headline stays False at n=18."
+  }
+}

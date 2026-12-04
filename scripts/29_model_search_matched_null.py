@@ -99,8 +99,11 @@ def main():
     for i in range(N_PERM):
         yp = matched_permute(y, df, rng)
         o = oof_fit(df, folds, yp)
-        null_raw.append(roc_auc_score(y, o))
-        null_rn.append(roc_auc_score(y, rank_pool(o, folds)))
+        # Score against the permuted labels the model was actually fit on;
+        # scoring y (the real labels) would reward recovering the truth from
+        # a shuffled fit, not measure the null.
+        null_raw.append(roc_auc_score(yp, o))
+        null_rn.append(roc_auc_score(yp, rank_pool(o, folds)))
         if (i + 1) % 25 == 0:
             print(f"  {i+1}/{N_PERM}")
 

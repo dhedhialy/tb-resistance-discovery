@@ -115,7 +115,7 @@ KNOWN_RES_MUTATIONS = {
     "embB_G406D", "embB_G406A", "embB_Q497R",
     "rpsL_K43R", "rpsL_K88R",
     "gyrA_D94G", "gyrA_D94Y", "gyrA_D94N",
-    "gyrA_A90V", "gyrA_S91P", "gyrB_N538D",
+    "gyrA_A90V", "gyrA_S91P", "gyrB_N499D",
     "pncA_L4P", "pncA_V125G", "pncA_Q10P",
     "pncA_L4S", "pncA_D12G",
 }
@@ -125,7 +125,7 @@ KNOWN_HOTSPOTS = {
     ("rpoB", 450), ("rpoB", 452), ("rpoB", 491),
     ("katG", 315), ("embB", 306), ("embB", 406), ("embB", 497),
     ("gyrA", 90), ("gyrA", 91), ("gyrA", 94),
-    ("gyrB", 538), ("pncA", 4), ("pncA", 10), ("pncA", 12),
+    ("gyrB", 499), ("pncA", 4), ("pncA", 10), ("pncA", 12),
     ("pncA", 125), ("rpsL", 43), ("rpsL", 88),
 }
 

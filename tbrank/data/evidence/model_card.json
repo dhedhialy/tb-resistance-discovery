@@ -1,0 +1,280 @@
+{
+  "protocol": "PROTOCOL.md",
+  "source_files": {
+    "rigorous_metrics": "analysis/results/rigorous/rigorous_metrics.json",
+    "docking_controls": "analysis/results/rigorous/docking_controls.json"
+  },
+  "n_residues": 6350,
+  "n_positives_who_only": 27,
+  "labels_sha256": "73538376417b3eb603068c2cc838fbceef3fe263f505a98913e27a6c78bded54",
+  "folds": "StratifiedGroupKFold(5) groups=(gene, pos//5)",
+  "n_homoplasy_genomes": 1037,
+  "oof_performance": {
+    "full_model": {
+      "model": "full (xgb+calibrated)",
+      "pooled_auroc": 0.8647500893270307,
+      "pooled_auprc": 0.46909614392977267,
+      "fold_auroc_mean": 0.9756957212324338,
+      "fold_auroc_std": 0.023862100880997918,
+      "fold_auprc_mean": 0.4955918430003349,
+      "fold_auprc_std": 0.24056141600049732,
+      "auroc_ci95": [
+        0.7695344437499813,
+        0.9527143329924104
+      ],
+      "auprc_ci95": [
+        0.2748484582048114,
+        0.6644186911061354
+      ],
+      "random_auprc": 0.004251968503937008,
+      "who_positives_in_topK": {
+        "top_20": 11,
+        "top_32": 14,
+        "top_50": 16,
+        "top_100": 18
+      },
+      "who_positive_oof_ranks": [
+        {
+          "gene": "rpsL",
+          "residue_pos": 43,
+          "oof_rank": 1
+        },
+        {
+          "gene": "embB",
+          "residue_pos": 306,
+          "oof_rank": 2
+        },
+        {
+          "gene": "rpsL",
+          "residue_pos": 88,
+          "oof_rank": 3
+        },
+        {
+          "gene": "katG",
+          "residue_pos": 315,
+          "oof_rank": 4
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 445,
+          "oof_rank": 5
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 450,
+          "oof_rank": 6
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 435,
+          "oof_rank": 7
+        },
+        {
+          "gene": "embB",
+          "residue_pos": 497,
+          "oof_rank": 11
+        },
+        {
+          "gene": "pncA",
+          "residue_pos": 10,
+          "oof_rank": 14
+        },
+        {
+          "gene": "inhA",
+          "residue_pos": 94,
+          "oof_rank": 15
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 430,
+          "oof_rank": 20
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 491,
+          "oof_rank": 21
+        },
+        {
+          "gene": "gyrA",
+          "residue_pos": 90,
+          "oof_rank": 31
+        },
+        {
+          "gene": "embB",
+          "residue_pos": 406,
+          "oof_rank": 32
+        },
+        {
+          "gene": "pncA",
+          "residue_pos": 12,
+          "oof_rank": 37
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 452,
+          "oof_rank": 38
+        },
+        {
+          "gene": "gyrA",
+          "residue_pos": 94,
+          "oof_rank": 60
+        },
+        {
+          "gene": "inhA",
+          "residue_pos": 203,
+          "oof_rank": 75
+        },
+        {
+          "gene": "pncA",
+          "residue_pos": 4,
+          "oof_rank": 191
+        },
+        {
+          "gene": "gyrA",
+          "residue_pos": 91,
+          "oof_rank": 216
+        },
+        {
+          "gene": "inhA",
+          "residue_pos": 103,
+          "oof_rank": 305
+        },
+        {
+          "gene": "pncA",
+          "residue_pos": 125,
+          "oof_rank": 2772
+        },
+        {
+          "gene": "inhA",
+          "residue_pos": 21,
+          "oof_rank": 3862
+        },
+        {
+          "gene": "rpoB",
+          "residue_pos": 170,
+          "oof_rank": 3882
+        },
+        {
+          "gene": "inhA",
+          "residue_pos": 95,
+          "oof_rank": 3887
+        },
+        {
+          "gene": "gyrB",
+          "residue_pos": 538,
+          "oof_rank": 3951
+        },
+        {
+          "gene": "inhA",
+          "residue_pos": 99,
+          "oof_rank": 4020
+        }
+      ]
+    },
+    "homoplasy_only": {
+      "model": "homoplasy_only",
+      "pooled_auroc": 0.8484310658911323,
+      "pooled_auprc": 0.20042473815818743,
+      "fold_auroc_mean": 0.8281761143063457,
+      "fold_auroc_std": 0.1956974217825486,
+      "fold_auprc_mean": 0.2678489204733802,
+      "fold_auprc_std": 0.19632678493109285,
+      "auroc_ci95": [
+        0.7555587718715909,
+        0.937626360804089
+      ],
+      "auprc_ci95": [
+        0.08009671124088012,
+        0.36119675771892523
+      ],
+      "random_auprc": 0.004251968503937008
+    },
+    "pocket_distance_only": {
+      "model": "pocket_distance_only",
+      "pooled_auroc": 0.8846744102951599,
+      "pooled_auprc": 0.018501265035610014,
+      "fold_auroc_mean": 0.8844714155534549,
+      "fold_auroc_std": 0.016770472848243193,
+      "fold_auprc_mean": 0.022197201943834684,
+      "fold_auprc_std": 0.007694722651897687,
+      "auroc_ci95": [
+        0.861508026442636,
+        0.9080227192677052
+      ],
+      "auprc_ci95": [
+        0.012050643363023566,
+        0.03218120563721928
+      ],
+      "random_auprc": 0.004251968503937008
+    }
+  },
+  "significance": {
+    "permutation_test": {
+      "kind": "permutation",
+      "n_permutations": 200,
+      "null_mean": 0.47789587982732057,
+      "null_std": 0.07667431545411699,
+      "null_max": 0.6507986715166851,
+      "n_exceeded": 0,
+      "p_value": 0.004975124378109453
+    },
+    "matched_null": {
+      "kind": "matched_null",
+      "n_permutations": 200,
+      "null_mean": 0.8183568951681397,
+      "null_std": 0.035944676573793924,
+      "null_max": 0.9036556721200087,
+      "n_exceeded": 19,
+      "p_value": 0.09950248756218906
+    }
+  },
+  "claim_checks": {
+    "who_positives_in_oof_top32": 14,
+    "same_codon_rule": {
+      "evaluated": true,
+      "n_novel_considered": 24,
+      "n_at_known_who_codon": 17,
+      "pct_at_known_who_codon": 70.8,
+      "note": "these candidates are recoverable by the same-codon rule alone"
+    },
+    "overlap_check": {
+      "n_homoplasy_vcf_genomes": 117,
+      "n_homoplasy_assemblies": 920,
+      "n_cryptic_validation_isolates": 12287,
+      "n_normalised_overlap": 49,
+      "pct_vcf_overlap": 41.9,
+      "examples": [
+        "site.05.subj.PTAN-0245.lab.TAN-555.iso.1",
+        "site.03.subj.GB-93630025.lab.IML-02047.iso.1",
+        "site.14.subj.4174.lab.4174.iso.1",
+        "site.05.subj.CA-0035.lab.CO-05853-18.iso.1",
+        "site.06.subj.N270.lab.06MIL1581.iso.1"
+      ],
+      "verdict": "VALIDATION-CONTAMINATED: homoplasy genomes overlap the CRyPTIC validation set; homoplasy baseline is not independent until the overlapping isolates are excluded from feature construction."
+    }
+  },
+  "docking_calibration": {
+    "auroc": 0.5,
+    "ci95": [
+      0.2789115646258503,
+      0.7239716198979591
+    ],
+    "verdict": "no detectable separation between known-resistant and matched control substitutions at n=17/11 (CI includes 0.5); docking cannot be called structural support and is illustration only"
+  },
+  "success_criteria": {
+    "auprc_ci_lower_gt_random": true,
+    "auprc_beats_best_baseline": true,
+    "permutation_p_lt_005": true,
+    "matched_null_p_lt_005": false,
+    "all_pass": false
+  },
+  "defensible_claim": "the model forecasts new substitutions at already-known resistance codons; it does not establish new resistance positions or mechanisms",
+  "caveats": [
+    "Pre-registered matched-null test fails (p=0.0995 > 0.05; gene x homoplasy-decile matched, 200 permutations). Model-prioritized scores are hypothesis-generating, not independently significant.",
+    "Validation contamination: 49/117 homoplasy VCF genomes (41.9%) overlap the CRyPTIC validation isolates, so 'externally supported' evidence is not fully independent of the homoplasy features.",
+    "Docking is not calibrated as structural support: separation AUROC 0.50 [0.28-0.72] on 17 known-resistant vs 11 matched controls. Docking scores are therefore excluded from tbrank evidence.",
+    "Same-codon rule recovers 70.8% of the published novel top-24 candidates; most 'novel' substitutions are new variants at known codons.",
+    "Out-of-fold performance is the audited headline: AUROC 0.865 [0.770-0.953], AUPRC 0.469 [0.275-0.664] vs random 0.0043. In-sample 'all 32 in top-32' rankings were training fit and are withdrawn.",
+    "Scope: single-nucleotide substitutions in the 12-gene panel, scored against the H37Rv reference; indels, promoter variants and within-codon compound SNVs are out of scope for model scores."
+  ]
+}

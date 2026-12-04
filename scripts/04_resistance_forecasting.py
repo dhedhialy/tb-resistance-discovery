@@ -162,7 +162,7 @@ KNOWN_RES_MUTATIONS = {
     "rpsL_K43R": "streptomycin", "rpsL_K88R": "streptomycin",
     "gyrA_D94G": "fluoroquinolones", "gyrA_D94Y": "fluoroquinolones",
     "gyrA_D94N": "fluoroquinolones", "gyrA_A90V": "fluoroquinolones",
-    "gyrA_S91P": "fluoroquinolones", "gyrB_N538D": "fluoroquinolones",
+    "gyrA_S91P": "fluoroquinolones", "gyrB_N499D": "fluoroquinolones",
     "pncA_L4P": "pyrazinamide", "pncA_V125G": "pyrazinamide",
     "pncA_Q10P": "pyrazinamide",     "pncA_L4S": "pyrazinamide",
     "pncA_D12G": "pyrazinamide",
