@@ -70,3 +70,11 @@ external/ProteinMPNN/
 # manifest with counts and hashes is committed)
 data/mrsa/*.csv
 data/mrsa/pages/
+
+# Raw fetched data (reproducible via scripts; manifests/hashes are committed)
+data/mrsa/*.csv.gz
+data/mrsa/*.log
+data/bace1/*.csv
+data/phylogeny_local/
+data/structures/
+data/who/raw/

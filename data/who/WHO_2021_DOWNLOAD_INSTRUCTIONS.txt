@@ -1,0 +1,14 @@
+WHO 2021 catalogue is now pinned locally (see CATALOGUE_PROVENANCE.md).
+
+Files:
+  raw/WHO-2021_v1.2_GARC1_RFUS.csv   — GARC extract, NC_000962.3 / H37Rv
+  who_2021_mutations.csv            — normalized protein AA substitutions
+
+Source URL:
+  https://raw.githubusercontent.com/oxfordmmm/tuberculosis_amr_catalogues/master/catalogues/NC_000962.3/NC_000962.3_WHO-UCN-GTB-PCI-2021.7_v1.2_GARC1_RFUS.csv
+
+Official:
+  https://www.who.int/publications/i/item/9789240028173
+  https://doi.org/10.1016/S2666-5247(21)00301-3
+
+SHA-256 of pinned raw file: see who_temporal_inventory.json / CATALOGUE_PROVENANCE.md
