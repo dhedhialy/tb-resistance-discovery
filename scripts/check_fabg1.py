@@ -27,6 +27,11 @@ BASE = Path(__file__).resolve().parents[1]
 SPLITS = BASE / "splits" / "tb_v1"
 RAW = BASE / "data" / "cryptic" / "MUTATIONS.csv.gz"
 OUT = BASE / "analysis" / "results" / "fabg1_check.json"
+# Near-universal lineage markers excluded by the pre-registration.
+LINEAGE_MARKERS = {
+    ("gyrA", "E21Q"), ("gyrA", "G668D"), ("gyrA", "S95T"),
+    ("katG", "R463L"),
+}
 
 
 def main() -> int:
@@ -42,9 +47,13 @@ def main() -> int:
 
     m = pd.read_parquet(
         SPLITS / "s3_s4_cohort_mutations.parquet",
-        columns=["UNIQUEID", "GENE", "model_eligible"],
+        columns=["UNIQUEID", "GENE", "MUTATION", "model_eligible"],
     )
     m = m[m["GENE"].isin(["katG", "inhA"]) & m["model_eligible"]]
+    # Pre-registered definition: lineage markers do not count as resistance
+    # variants (katG R463L alone explains nothing).
+    m = m[[(g, mu) not in LINEAGE_MARKERS
+           for g, mu in zip(m["GENE"], m["MUTATION"])]]
     with_variant = set(m["UNIQUEID"])
     unexplained = resistant - with_variant
     print(f"INH R isolates {len(resistant):,}; with katG/inhA variant "

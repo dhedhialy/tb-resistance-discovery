@@ -22,23 +22,22 @@ or where it falls short.
 **What I did.** I built a leak-controlled benchmark on the CRyPTIC cohort:
 four folds that each hold out one major lineage (L1-L4), subject grouping so no
 subject straddles a fold, HIGH-quality phenotypes only, and a protocol frozen
-before any model was fit. I separated *where* resistance arises (hotspot) from
+before the baselines in this paper were fit. I separated *where* resistance arises (hotspot) from
 *which substitution* causes it (variant), compared language-model scores with
 catalogue and evolutionary baselines, stratified by whether a held-out variant
 was seen in training, and evaluated MIC agreement with interval-censored
 statistics rather than midpoints.
 
 **What I found.** The combined baseline reaches fold-mean AUROC 0.967 for
-rifampicin, 0.930 for isoniazid and 0.930 on powered moxifloxacin folds, but the
-homoplasy proxy alone ties it on two rifampicin folds, and variant-specific
-ESM-2 improves the standalone sequence feature (0.966 vs 0.960) without moving
-the union (+0.0006). Interval-censored concordance is 0.785, 0.750 and 0.598,
-well above midpoint correlation for moxifloxacin (0.598 vs 0.329), and above a
-matched null that already reaches 0.745 from lineage and mutation burden alone.
-Within *rpoB*, rifampicin-trained predictions transfer to rifabutin almost
-losslessly (0.958 vs 0.961). Most isoniazid resistance that initially had no
-target-gene variant is explained by the fabG1 promoter: 7.1% unexplained falls
-to 2.0%.
+rifampicin and 0.930 on powered moxifloxacin folds, but the homoplasy proxy
+alone ties it on two rifampicin folds, and variant-specific ESM-2 improves the
+standalone sequence feature (0.966 vs 0.960) without moving the union
+(+0.0006). Interval-censored concordance (tie-aware, pooled across folds; see
+footnote) is 0.785 for RIF and 0.598 for MXF
+(powered folds), the latter well above its midpoint correlation (0.329), and
+both exceed a matched null that already reaches 0.745 for RIF from lineage and
+mutation burden alone. Within *rpoB*, rifampicin-trained predictions transfer to
+rifabutin almost losslessly (0.958 vs 0.961).
 
 **What it means.** Protein language models locate the hotspot; they do not
 reliably resolve which substitution matters or how resistant it is. The
@@ -102,4 +101,12 @@ artifact in this repo, so they are left out of the abstract above:
 - within-hotspot Spearman +0.11 (CI -0.40 to +0.59, n=20), and L430P
 - unseen-variant comparison: variant-specific ESM-2 0.84 vs textbook hotspot rule 0.87
 - share of held-out resistance involving novel variants (0.6-4%)
-- no-target-gene-variant shares: RIF 2.6%, MXF 5.1% (INH superseded: 7.1% -> 2.0% after fabG1)
+- no-target-gene-variant shares: RIF 2.6%, MXF 5.1%; INH 11.6% (513/4,437), of
+  which fabG1 explains 165, leaving 7.8% -- INH is excluded from the abstract
+  until the fabG1 amendment rerun (`INH_FABG1_AMENDMENT.md`) is complete
+- one-line QRDR rule on MXF: 0.935 (above B7's 0.930)
+
+Also pending for the statistics: a strict within-fold censored C sensitivity
+check. The reported C counts score ties as 0.5 and pools comparable pairs
+across folds; the midpoint correlation and C measure different things and
+should not be compared as if they were one statistic.
