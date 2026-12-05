@@ -1,0 +1,11 @@
+{
+  "inh_R_high_s1": 4437,
+  "with_katG_inhA_variant": 4123,
+  "unexplained_before": 314,
+  "unexplained_share_before": 0.07076853729997747,
+  "unexplained_with_fabG1": 224,
+  "unexplained_with_inhA_promoter": 0,
+  "unexplained_with_either": 224,
+  "unexplained_share_after": 0.02028397565922921,
+  "raw_mutations_present": true
+}
