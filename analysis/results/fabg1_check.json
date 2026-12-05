@@ -3,9 +3,11 @@
   "with_katG_inhA_variant": 3924,
   "unexplained_before": 513,
   "unexplained_share_before": 0.11561866125760649,
-  "unexplained_with_fabG1": 348,
-  "unexplained_with_inhA_promoter": 0,
-  "unexplained_with_either": 348,
-  "unexplained_share_after": 0.03718728870858688,
+  "explained_by_fabG1_promoter": 323,
+  "explained_by_fabG1_c15t": 285,
+  "explained_by_inhA_promoter": 0,
+  "explained_by_either": 323,
+  "remaining_unexplained": 190,
+  "remaining_share": 0.04282172639170611,
   "raw_mutations_present": true
 }

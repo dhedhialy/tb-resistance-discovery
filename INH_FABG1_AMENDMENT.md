@@ -14,13 +14,19 @@ annotated as `fabG1`. Consequently:
 
 - 513 of 4,437 HIGH-quality INH-resistant isolates (11.6%) carry no
   marker-excluded `katG`/`inhA` variant;
-- 165 of those 513 carry a `fabG1` promoter variant that the frozen INH
-  models never saw;
-- after counting `fabG1`, 348 isolates (7.8%) remain unexplained.
+- 323 of those 513 carry a **non-synonymous fabG1 promoter** variant
+  (285 of them `c-15t`) that the frozen INH models never saw;
+- 190 isolates (4.3%) remain unexplained after that.
 
-The earlier "7.1% -> 2.0%" figure was computed without the pre-registered
-lineage-marker exclusion (`katG` R463L) and is withdrawn. The
-marker-excluded numbers are 11.6% -> 7.8%.
+> **Correction (post-review).** Earlier versions of this document and its
+> summary reported "165 explained / 348 remaining" and then "348 explained /
+> 165 remaining", and before that "7.1% -> 2.0%". All are withdrawn. The
+> script's output key `unexplained_with_fabG1` counted isolates that *have*
+> fabG1, and the first count included synonymous coding fabG1 variants
+> (e.g. L203L, G241G) and any fabG1 row rather than promoter-only. The
+> corrected run (`analysis/results/fabg1_check.json`) reports 323 explained,
+> 190 remaining. The numbers are corrected here in a separate commit so the
+> pre-rerun record stays visible.
 
 The INH baseline numbers (B1-B7, including B7 fold mean 0.930) were therefore
 estimated on an incomplete variant set. They should not be cited as final
@@ -40,6 +46,25 @@ until the rerun below.
    power rule and bootstrap settings.
 5. Report INH before vs after (B3, B4, B6, B7 per fold and fold mean). No
    threshold, feature or fold may be changed after seeing the result.
+
+**How each baseline handles the new feature (pre-specified).**
+
+- **B3 (catalogue carrier):** the WHO-2021 INH R rows for fabG1 in the frozen
+  catalogue are used as-is. If the catalogue has no fabG1 INH R row, B3 is
+  unchanged; fabG1 promoter variants enter only through B4/B6.
+- **B4 (recurrence):** promoter variants use their nucleotide `POSITION`
+  (negative upstream), so recurrence is computed at those promoter positions
+  exactly as for existing promoter rows.
+- **B5 (ESM-2):** promoter variants have no protein residue and contribute
+  0.0, consistent with `INH_MXF_AMENDMENT.md`.
+- **B6 (position one-hot):** promoter positions are added as ordinary
+  position columns, training-present only.
+
+**What counts as "changes a conclusion" (fixed before the rerun).** A
+conclusion changes only if the B7 fold-mean moves outside the paired
+subject-cluster bootstrap 95% interval of the before-minus-after difference,
+or if the sign of a powered-fold B7-minus-B3 comparison flips. Anything
+smaller is reported as "no material change".
 
 ## 3. Expected reporting
 

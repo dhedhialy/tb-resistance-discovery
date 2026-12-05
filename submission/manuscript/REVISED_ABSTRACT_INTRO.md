@@ -102,8 +102,9 @@ artifact in this repo, so they are left out of the abstract above:
 - unseen-variant comparison: variant-specific ESM-2 0.84 vs textbook hotspot rule 0.87
 - share of held-out resistance involving novel variants (0.6-4%)
 - no-target-gene-variant shares: RIF 2.6%, MXF 5.1%; INH 11.6% (513/4,437), of
-  which fabG1 explains 165, leaving 7.8% -- INH is excluded from the abstract
-  until the fabG1 amendment rerun (`INH_FABG1_AMENDMENT.md`) is complete
+  which non-synonymous fabG1 promoter variants explain 323 (285 c-15t),
+  leaving 190 (4.3%) -- INH is excluded from the abstract until the fabG1
+  amendment rerun (`INH_FABG1_AMENDMENT.md`) is complete
 - one-line QRDR rule on MXF: 0.935 (above B7's 0.930)
 
 Also pending for the statistics: a strict within-fold censored C sensitivity

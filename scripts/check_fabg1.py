@@ -60,31 +60,42 @@ def main() -> int:
           f"{len(resistant & with_variant):,}; unexplained {len(unexplained):,} "
           f"({len(unexplained)/len(resistant):.1%})")
 
-    fabg1: set[str] = set()
+    fabg1_prom: set[str] = set()
+    fabg1_c15t: set[str] = set()
     inhA_prom: set[str] = set()
     if unexplained and RAW.exists():
         with gzip.open(RAW, "rt") as f:
             for chunk in pd.read_csv(
-                f, usecols=["UNIQUEID", "GENE", "MUTATION", "IN_PROMOTER"],
+                f, usecols=["UNIQUEID", "GENE", "MUTATION", "IN_PROMOTER",
+                            "IS_SYNONYMOUS"],
                 chunksize=1_000_000, dtype=str, low_memory=False,
             ):
                 sel = chunk[chunk["UNIQUEID"].isin(unexplained)]
-                fabg1 |= set(sel.loc[sel["GENE"].eq("fabG1"), "UNIQUEID"])
+                fab = sel[
+                    sel["GENE"].eq("fabG1")
+                    & sel["IN_PROMOTER"].eq("True")
+                    & ~sel["IS_SYNONYMOUS"].eq("True")
+                ]
+                fabg1_prom |= set(fab["UNIQUEID"])
+                fabg1_c15t |= set(
+                    fab.loc[fab["MUTATION"].eq("c-15t"), "UNIQUEID"])
                 inhA_prom |= set(
                     sel.loc[sel["GENE"].eq("inhA")
                             & sel["IN_PROMOTER"].eq("True"), "UNIQUEID"]
                 )
-    explained = unexplained & (fabg1 | inhA_prom)
+    explained = unexplained & (fabg1_prom | inhA_prom)
+    remaining = unexplained - explained
     out = {
         "inh_R_high_s1": len(resistant),
         "with_katG_inhA_variant": len(resistant & with_variant),
         "unexplained_before": len(unexplained),
         "unexplained_share_before": len(unexplained) / len(resistant),
-        "unexplained_with_fabG1": len(unexplained & fabg1),
-        "unexplained_with_inhA_promoter": len(unexplained & inhA_prom),
-        "unexplained_with_either": len(explained),
-        "unexplained_share_after": (len(unexplained) - len(explained))
-        / len(resistant),
+        "explained_by_fabG1_promoter": len(unexplained & fabg1_prom),
+        "explained_by_fabG1_c15t": len(unexplained & fabg1_c15t),
+        "explained_by_inhA_promoter": len(unexplained & inhA_prom),
+        "explained_by_either": len(explained),
+        "remaining_unexplained": len(remaining),
+        "remaining_share": len(remaining) / len(resistant),
         "raw_mutations_present": RAW.exists(),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
