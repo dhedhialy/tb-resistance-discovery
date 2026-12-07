@@ -99,9 +99,14 @@ Leave-pncA-out: gyrA 89 and rpoB 438 **improve or hold** pool rank when all pncA
 
 ## 5. Second clinical split (CRyPTIC)
 
-`scripts/18_cryptic_temporal_split.py` + enrichment table.
+Two related artifacts — do not conflate them:
 
-**Pocket-gene prospective set** (WHO-2021 train; FDR q<0.05 resistance-enriched residues in rpoB/gyrA/gyrB/embB/inhA/eis/rpsL that are *not* in WHO 2021):
+1. **`scripts/18_cryptic_temporal_split.py`** writes `cryptic_temporal_metrics.json` (small time-ordered split; near-null pool AUPRC). That is a diagnostic, not the paper headline.
+2. **Pocket-gene prospective set** (authoritative non-pncA check) is in `cryptic_pocket_metrics.json` / `cryptic_pocket_test*.csv`: WHO-2021 train; FDR q<0.05 resistance-enriched residues in pocket genes *not* in WHO 2021.
+
+`cryptic_prospective_test_non_pnca.csv` excludes katG (n=70). The previous katG-flooded dump is kept as `cryptic_prospective_test_all_fdr_incl_katG.csv` for audit only.
+
+**Pocket-gene prospective set** (headline non-pncA check):
 
 | | |
 |--|--|

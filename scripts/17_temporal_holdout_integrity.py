@@ -293,6 +293,7 @@ def main():
     # Keep raw (non-z) drug proximity for the baseline from df0
     df["drug_proximity_raw"] = df0["drug_proximity"].values
     df["inner_distance_raw"] = df0["inner_distance"].values
+    df["homoplasy_count_raw"] = df0["homoplasy_count"].values
 
     # --- Global metrics on full table (test vs all non-test; train may dominate top) ---
     def metrics_block(y, s, label):
@@ -394,7 +395,8 @@ def main():
                 "n_gene_residues": int((df.gene == g).sum()),
                 "inner_distance": int(row["inner_distance_raw"]),
                 "drug_proximity": float(row["drug_proximity_raw"]),
-                "homoplasy_count": int(row["homoplasy_count"]),
+                # Raw (pre–within-gene-z) count so distribution-shift tables stay auditable
+                "homoplasy_count": int(row["homoplasy_count_raw"]),
                 "primary_test": g != "katG",
                 "report_class": "statistic" if g == "pncA" else "anecdote",
             }
@@ -552,7 +554,8 @@ See `leave_pnca_out_non_pnca_hits.csv`. If non-pncA pool ranks barely move, gene
 
 Only a few test residues enter the global top-50 because the 2021 training positives occupy the top of the full list. **Always report pool ranks alongside global ranks** (`test_residue_ranks.csv`).
 """
-    (OUT / "HOLDOUT_INTEGRITY_REPORT.md").write_text(summary)
+    # Do not clobber the paper-ready HOLDOUT_INTEGRITY_REPORT.md (hand-curated).
+    (OUT / "HOLD_OUT_RUN_SUMMARY.md").write_text(summary)
 
     metrics_out = {
         "train_n": len(train_pos),

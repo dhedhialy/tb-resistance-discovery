@@ -80,6 +80,11 @@ Visual: open `review_visual.html` in a browser.
    stay sole-author after any future `main` rewrite.
 5. **Frozen CV metrics on `main`** — do not re-quote Stage-2 AUROC/AUPRC from
    the freeze as if they were the temporal holdout result.
+6. **CRyPTIC** — headline non-pncA numbers come from `cryptic_pocket_metrics.json`
+   (n=70). Do not use the katG-inclusive FDR dump or the near-null
+   `cryptic_temporal_metrics.json` as the paper lead.
+7. **Re-run safety** — `scripts/17_*.py` writes `HOLD_OUT_RUN_SUMMARY.md` and must
+   **not** overwrite the hand-curated `HOLDOUT_INTEGRITY_REPORT.md`.
 
 ---
 
