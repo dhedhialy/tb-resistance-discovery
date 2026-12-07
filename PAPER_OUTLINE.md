@@ -2,7 +2,7 @@
 
 **Working title:** *Emergence Forecasting Model for protein hotspots: residue-level mutation forecasting validated in M. tuberculosis drug resistance*
 
-**Authors:** Aly Dhedhi, Manolis Kellis (Kellis Lab, MIT)
+**Authors:** Aly Dhedhi
 
 **Authoritative metrics:** `analysis/results/PUBLICATION_METRICS.md` · regenerate: `python scripts/13_final_publication_audit.py`
 

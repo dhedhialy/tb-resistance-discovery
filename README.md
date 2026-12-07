@@ -1,7 +1,8 @@
 # Forecasting Emerging Tuberculosis Drug Resistance
 
-Aly Dhedhi, Manolis Kellis
-Kellis Lab, MIT CSAIL
+Aly Dhedhi
+
+**Code review / holdout visual:** see [`CODE_REVIEW.md`](CODE_REVIEW.md) and open [`review_visual.html`](review_visual.html) (serve from repo root). Holdout artifacts live in `analysis/results/holdout_integrity/`.
 
 ---
 

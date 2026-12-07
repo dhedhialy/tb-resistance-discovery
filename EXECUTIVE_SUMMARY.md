@@ -1,7 +1,7 @@
 # Executive Summary — TB Resistance Emergence Forecasting Pipeline
 
 **Project:** Forecasting Emerging Tuberculosis Drug Resistance  
-**Authors:** Aly Dhedhi, Manolis Kellis (Kellis Lab, MIT)  
+**Authors:** Aly Dhedhi  
 **Repository:** `tb-resistance-discovery`  
 **Last updated:** June 2026  
 
